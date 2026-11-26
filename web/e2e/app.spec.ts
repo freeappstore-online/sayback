@@ -1,0 +1,7 @@
+﻿import {test, expect} from '@playwright/test';
+test('filter, play and pause at mobile size', async ({page})=>{
+ await page.addInitScript(()=>{ class FakeUtterance { text:string; lang=''; voice: unknown; onend: (()=>void)|null=null; constructor(text:string){this.text=text;} } Object.defineProperty(window,'SpeechSynthesisUtterance',{value:FakeUtterance}); Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[{lang:'en-US',localService:true},{lang:'zh-CN',localService:true}],speak:()=>{},pause:()=>{},resume:()=>{},cancel:()=>{},speaking:true}}); });
+ await page.goto('/'); await page.getByRole('button',{name:'food',exact:true}).click(); await expect(page.locator('.card')).toContainText('Water'); await page.getByRole('button',{name:/Play/}).click(); await expect(page.locator('.status')).toHaveText('Speaking source'); await page.getByRole('button',{name:/Pause/}).click(); await expect(page.getByRole('button',{name:'Resume'})).toBeVisible(); expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+});
+test('app shell and phrase pack reload offline', async ({page,context})=>{ await page.goto('/'); await page.evaluate(()=>navigator.serviceWorker.ready); await page.reload(); await context.setOffline(true); await page.reload(); await expect(page.getByRole('heading',{name:'Sayback'})).toBeVisible(); await expect(page.locator('.card')).toContainText('Hello'); });
+

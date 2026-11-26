@@ -1,0 +1,1 @@
+import {expect,test} from 'vitest'; import {loadPack} from '../data/packLoader'; import {filterEntries} from './filters'; test('filters combine',()=>{const result=filterEntries(loadPack().entries,'food','beginner','word'); expect(result.length).toBeGreaterThan(0); expect(result.every(e=>e.topic==='food'&&e.difficulty==='beginner'&&e.type==='word')).toBe(true);});

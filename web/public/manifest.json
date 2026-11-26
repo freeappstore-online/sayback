@@ -1,6 +1,6 @@
 {
-  "name": "sayback",
-  "short_name": "sayback",
+  "name": "Sayback",
+  "short_name": "Sayback",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
