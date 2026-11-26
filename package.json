@@ -1,0 +1,21 @@
+{
+  "name": "sayback",
+  "private": true,
+  "packageManager": "pnpm@10.30.3",
+  "engines": {
+    "node": ">=22"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
+  },
+  "scripts": {
+    "dev": "pnpm --filter @sayback/web dev",
+    "build": "pnpm --filter @sayback/web build",
+    "preview": "pnpm --filter @sayback/web preview",
+    "typecheck": "pnpm --filter @sayback/web exec tsc -b",
+    "test": "pnpm --filter @sayback/web test"
+  }
+}
