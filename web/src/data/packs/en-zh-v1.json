@@ -9,8 +9,8 @@
     {
       "id": "hello",
       "en": "Hello",
-      "zh": "??",
-      "pinyin": "n? h?o",
+      "zh": "你好",
+      "pinyin": "nǐ hǎo",
       "topic": "greetings",
       "difficulty": "beginner",
       "type": "phrase"
@@ -18,8 +18,8 @@
     {
       "id": "good-morning",
       "en": "Good morning",
-      "zh": "???",
-      "pinyin": "z?oshang h?o",
+      "zh": "早上好",
+      "pinyin": "zǎoshang hǎo",
       "topic": "greetings",
       "difficulty": "beginner",
       "type": "phrase"
@@ -27,8 +27,8 @@
     {
       "id": "good-evening",
       "en": "Good evening",
-      "zh": "???",
-      "pinyin": "w?nshang h?o",
+      "zh": "晚上好",
+      "pinyin": "wǎnshang hǎo",
       "topic": "greetings",
       "difficulty": "beginner",
       "type": "phrase"
@@ -36,8 +36,8 @@
     {
       "id": "goodbye",
       "en": "Goodbye",
-      "zh": "??",
-      "pinyin": "z?iji?n",
+      "zh": "再见",
+      "pinyin": "zàijiàn",
       "topic": "greetings",
       "difficulty": "beginner",
       "type": "phrase"
@@ -45,8 +45,8 @@
     {
       "id": "thank-you",
       "en": "Thank you",
-      "zh": "??",
-      "pinyin": "xi?xie",
+      "zh": "谢谢",
+      "pinyin": "xièxie",
       "topic": "greetings",
       "difficulty": "beginner",
       "type": "phrase"
@@ -54,8 +54,8 @@
     {
       "id": "youre-welcome",
       "en": "You are welcome",
-      "zh": "???",
-      "pinyin": "b? k?qi",
+      "zh": "不客气",
+      "pinyin": "bú kèqi",
       "topic": "greetings",
       "difficulty": "beginner",
       "type": "phrase"
@@ -63,8 +63,8 @@
     {
       "id": "excuse-me",
       "en": "Excuse me",
-      "zh": "????",
-      "pinyin": "b? h?oy?si",
+      "zh": "不好意思",
+      "pinyin": "bù hǎoyìsi",
       "topic": "greetings",
       "difficulty": "beginner",
       "type": "phrase"
@@ -72,8 +72,8 @@
     {
       "id": "where-station",
       "en": "Where is the station?",
-      "zh": "??????",
-      "pinyin": "ch?zh?n z?i n?li?",
+      "zh": "车站在哪里？",
+      "pinyin": "chēzhàn zài nǎli?",
       "topic": "travel",
       "difficulty": "beginner",
       "type": "phrase"
@@ -81,8 +81,8 @@
     {
       "id": "where-bathroom",
       "en": "Where is the bathroom?",
-      "zh": "???????",
-      "pinyin": "x?sh?uji?n z?i n?li?",
+      "zh": "洗手间在哪里？",
+      "pinyin": "xǐshǒujiān zài nǎli?",
       "topic": "travel",
       "difficulty": "beginner",
       "type": "phrase"
@@ -90,8 +90,8 @@
     {
       "id": "how-much",
       "en": "How much is it?",
-      "zh": "????",
-      "pinyin": "du?shao qi?n?",
+      "zh": "多少钱？",
+      "pinyin": "duōshao qián?",
       "topic": "travel",
       "difficulty": "beginner",
       "type": "phrase"
@@ -99,8 +99,8 @@
     {
       "id": "one-ticket",
       "en": "One ticket, please",
-      "zh": "??????",
-      "pinyin": "q?ng g?i w? y? zh?ng pi?o",
+      "zh": "请给我一张票",
+      "pinyin": "qǐng gěi wǒ yì zhāng piào",
       "topic": "travel",
       "difficulty": "beginner",
       "type": "phrase"
@@ -108,8 +108,8 @@
     {
       "id": "turn-left",
       "en": "Turn left",
-      "zh": "???",
-      "pinyin": "xi?ng zu? zhu?n",
+      "zh": "向左转",
+      "pinyin": "xiàng zuǒ zhuǎn",
       "topic": "travel",
       "difficulty": "beginner",
       "type": "phrase"
@@ -117,8 +117,8 @@
     {
       "id": "turn-right",
       "en": "Turn right",
-      "zh": "???",
-      "pinyin": "xi?ng y?u zhu?n",
+      "zh": "向右转",
+      "pinyin": "xiàng yòu zhuǎn",
       "topic": "travel",
       "difficulty": "beginner",
       "type": "phrase"
@@ -126,8 +126,8 @@
     {
       "id": "i-am-lost",
       "en": "I am lost",
-      "zh": "????",
-      "pinyin": "w? m?l? le",
+      "zh": "我迷路了",
+      "pinyin": "wǒ mílù le",
       "topic": "travel",
       "difficulty": "intermediate",
       "type": "phrase"
@@ -135,8 +135,8 @@
     {
       "id": "water",
       "en": "Water",
-      "zh": "?",
-      "pinyin": "shu?",
+      "zh": "水",
+      "pinyin": "shuǐ",
       "topic": "food",
       "difficulty": "beginner",
       "type": "word"
@@ -144,8 +144,8 @@
     {
       "id": "tea",
       "en": "Tea",
-      "zh": "?",
-      "pinyin": "ch?",
+      "zh": "茶",
+      "pinyin": "chá",
       "topic": "food",
       "difficulty": "beginner",
       "type": "word"
@@ -153,8 +153,8 @@
     {
       "id": "rice",
       "en": "Rice",
-      "zh": "??",
-      "pinyin": "m?f?n",
+      "zh": "米饭",
+      "pinyin": "mǐfàn",
       "topic": "food",
       "difficulty": "beginner",
       "type": "word"
@@ -162,8 +162,8 @@
     {
       "id": "menu-please",
       "en": "The menu, please",
-      "zh": "?????",
-      "pinyin": "q?ng g?i w? c?id?n",
+      "zh": "请给我菜单",
+      "pinyin": "qǐng gěi wǒ càidān",
       "topic": "food",
       "difficulty": "beginner",
       "type": "phrase"
@@ -171,8 +171,8 @@
     {
       "id": "no-peanuts",
       "en": "No peanuts, please",
-      "zh": "?????",
-      "pinyin": "q?ng b? y?o hu?sh?ng",
+      "zh": "请不要花生",
+      "pinyin": "qǐng bú yào huāshēng",
       "topic": "food",
       "difficulty": "intermediate",
       "type": "phrase"
@@ -180,8 +180,8 @@
     {
       "id": "delicious",
       "en": "Delicious",
-      "zh": "??",
-      "pinyin": "h?och?",
+      "zh": "好吃",
+      "pinyin": "hǎochī",
       "topic": "food",
       "difficulty": "beginner",
       "type": "word"
@@ -189,8 +189,8 @@
     {
       "id": "one",
       "en": "One",
-      "zh": "?",
-      "pinyin": "y?",
+      "zh": "一",
+      "pinyin": "yī",
       "topic": "numbers",
       "difficulty": "beginner",
       "type": "word"
@@ -198,8 +198,8 @@
     {
       "id": "two",
       "en": "Two",
-      "zh": "?",
-      "pinyin": "?r",
+      "zh": "二",
+      "pinyin": "èr",
       "topic": "numbers",
       "difficulty": "beginner",
       "type": "word"
@@ -207,8 +207,8 @@
     {
       "id": "three",
       "en": "Three",
-      "zh": "?",
-      "pinyin": "s?n",
+      "zh": "三",
+      "pinyin": "sān",
       "topic": "numbers",
       "difficulty": "beginner",
       "type": "word"
@@ -216,8 +216,8 @@
     {
       "id": "four",
       "en": "Four",
-      "zh": "?",
-      "pinyin": "s?",
+      "zh": "四",
+      "pinyin": "sì",
       "topic": "numbers",
       "difficulty": "beginner",
       "type": "word"
@@ -225,8 +225,8 @@
     {
       "id": "five",
       "en": "Five",
-      "zh": "?",
-      "pinyin": "w?",
+      "zh": "五",
+      "pinyin": "wǔ",
       "topic": "numbers",
       "difficulty": "beginner",
       "type": "word"
@@ -234,8 +234,8 @@
     {
       "id": "ten",
       "en": "Ten",
-      "zh": "?",
-      "pinyin": "sh?",
+      "zh": "十",
+      "pinyin": "shí",
       "topic": "numbers",
       "difficulty": "beginner",
       "type": "word"
@@ -243,8 +243,8 @@
     {
       "id": "help",
       "en": "Help!",
-      "zh": "???",
-      "pinyin": "ji?m?ng!",
+      "zh": "救命！",
+      "pinyin": "jiùmìng!",
       "topic": "emergency",
       "difficulty": "beginner",
       "type": "phrase"
@@ -252,8 +252,8 @@
     {
       "id": "call-police",
       "en": "Call the police",
-      "zh": "???",
-      "pinyin": "q?ng b?oj?ng",
+      "zh": "请报警",
+      "pinyin": "qǐng bàojǐng",
       "topic": "emergency",
       "difficulty": "beginner",
       "type": "phrase"
@@ -261,8 +261,8 @@
     {
       "id": "need-doctor",
       "en": "I need a doctor",
-      "zh": "?????",
-      "pinyin": "w? x?y?o y?sh?ng",
+      "zh": "我需要医生",
+      "pinyin": "wǒ xūyào yīshēng",
       "topic": "emergency",
       "difficulty": "beginner",
       "type": "phrase"
@@ -270,8 +270,8 @@
     {
       "id": "hospital",
       "en": "Where is the hospital?",
-      "zh": "??????",
-      "pinyin": "y?yu?n z?i n?li?",
+      "zh": "医院在哪里？",
+      "pinyin": "yīyuàn zài nǎli?",
       "topic": "emergency",
       "difficulty": "beginner",
       "type": "phrase"
@@ -279,8 +279,8 @@
     {
       "id": "i-am-sick",
       "en": "I am sick",
-      "zh": "????",
-      "pinyin": "w? sh?ngb?ng le",
+      "zh": "我生病了",
+      "pinyin": "wǒ shēngbìng le",
       "topic": "emergency",
       "difficulty": "beginner",
       "type": "phrase"
@@ -288,8 +288,8 @@
     {
       "id": "call-ambulance",
       "en": "Call an ambulance",
-      "zh": "?????",
-      "pinyin": "q?ng ji?o ji?h?ch?",
+      "zh": "请叫救护车",
+      "pinyin": "qǐng jiào jiùhùchē",
       "topic": "emergency",
       "difficulty": "intermediate",
       "type": "phrase"

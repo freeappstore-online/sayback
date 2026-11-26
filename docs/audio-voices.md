@@ -1,5 +1,7 @@
 # Audio and voice status
 
-Fixture mode uses device-local Web Speech voices selected by language (English and Mandarin). No voice has been audited for pronunciation; availability and offline behavior depend on the device. Do not treat this as native-verified or a finished audio pack.
+The bundled Ogg recordings were generated locally using Kokoro v1.0 ONNX, the engine used by the Books narration workflow. English uses `af_heart` with `en-us`; Mandarin uses `zf_xiaobei` with `cmn`. The original phrase texts are in the versioned pack. Run `scripts/generate-audio.py` with model assets from the Books workflow to reproduce. Model files are not committed. No account, grant, paid product, or Books dataset upload is required.
 
-Books scripts/audio/engine.py uses Kokoro ONNX and maps zh to cmn; its workflow requires model and voice assets and an actual listening review. No representative Mandarin voice comparison has been completed in this environment, so production recordings are not supplied. Tone sandhi, polyphonic characters, pacing and naturalness remain unreviewed. No new credential, grant or paid product was added.
+The engine exposes eight Mandarin voice IDs. A meaningful listening comparison has not been completed: tone sandhi, polyphonic characters, pacing, naturalness and intelligibility have not been audited. The recordings are explicitly labelled unreviewed and must not be described as native-verified or a finished audio pack until they are evaluated.
+
+Kokoro is distributed under the Apache 2.0 license: https://github.com/hexgrad/kokoro/blob/main/LICENSE . The ONNX conversion and voice files used by Books are from https://github.com/thewh1teagle/kokoro-onnx .

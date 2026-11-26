@@ -14,3 +14,5 @@ dist
 
 web/test-results/
 web/playwright-report/
+
+.audio-venv/

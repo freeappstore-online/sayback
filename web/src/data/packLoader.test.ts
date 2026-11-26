@@ -1,1 +1,2 @@
 import { expect, test } from 'vitest'; import { loadPack } from './packLoader'; test('pack has unique complete entries',()=>{const p=loadPack(); expect(p.entries.length).toBeGreaterThanOrEqual(30); expect(new Set(p.entries.map(e=>e.id)).size).toBe(p.entries.length); for(const e of p.entries) for(const k of ['id','en','zh','pinyin','topic','difficulty','type'] as const) expect(e[k]).toBeTruthy();});
+test('preserves Mandarin script and tone marks',()=>{const e=loadPack().entries[0];expect(e.zh).toBe('\u4f60\u597d');expect(e.pinyin).toBe('n\u01d0 h\u01ceo');});
