@@ -219,11 +219,8 @@ def main():
     asr = whisper.load_model(args.whisper)
     samples = load_samples()
     if args.g2p == 'misaki':
-        from misaki import zh
-        g2p = zh.ZHG2P(version='1.0')  # Kokoro v1.0 phoneme set
-
-        def render(text, voice):
-            return kokoro.create(g2p(text)[0], voice=voice, lang='cmn', is_phonemes=True, speed=1.0)
+        from kokoro_zh import mandarin_renderer  # the front end generate-audio.py uses
+        render = mandarin_renderer(kokoro)
     else:
         def render(text, voice):
             return kokoro.create(text, voice=voice, lang='cmn', speed=1.0)

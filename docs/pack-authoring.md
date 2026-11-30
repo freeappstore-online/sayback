@@ -100,6 +100,7 @@ Watch the polyphonic characters in particular: 行 (xíng/háng), 长 (cháng/zh
    ```sh
    export KOKORO_MODELS=/path/to/models        # kokoro-v1.0.onnx and voices-v1.0.bin
    python scripts/generate-audio.py            # add --lang zh, --shard K/N, or --force as needed
+   # Mandarin needs misaki and its dependencies too (install lines in scripts/compare-voices.py)
    ```
 
    The voices come from `web/src/audio/config.json`, the same file `scripts/community.mjs` uses. After a voice or text

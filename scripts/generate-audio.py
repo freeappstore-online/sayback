@@ -9,13 +9,15 @@ processes can share a large batch. The voice of each language comes from web/src
 the same file scripts/community.mjs reads, so the bundled fallback and the platform recordings share a voice.
 
 Set KOKORO_MODELS to a directory containing kokoro-v1.0.onnx and voices-v1.0.bin.
-Install kokoro-onnx==0.6.1 and soundfile==0.14.0, and have ffmpeg on PATH. Each clip is written as WAV, then
+Install kokoro-onnx==0.6.1, soundfile==0.14.0 and, for Mandarin, misaki with jieba, cn2an, pypinyin,
+pypinyin-dict and ordered-set (install lines in compare-voices.py), and have ffmpeg on PATH. Each clip is written as WAV, then
 encoded to mono 24 kHz AAC-LC at 32 kbps (the format the platform runners produce). Recordings require listening review.
 """
 import argparse, json, os, subprocess, tempfile
 from pathlib import Path
 import soundfile as sf
 from kokoro_onnx import Kokoro
+from kokoro_zh import mandarin_renderer
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument('--lang', choices=['en', 'zh'], help='render one language only')
@@ -26,21 +28,21 @@ shard, shards = (int(x) for x in args.shard.split('/'))
 config = json.loads((root / 'web/src/audio/config.json').read_text(encoding='utf8'))
 if config['engine'] != 'kokoro':
     raise SystemExit(f"generate-audio.py renders Kokoro only, config.json names {config['engine']}")
-# Kokoro's phonemizer language for each pack language.
-phonemizer = {'en': 'en-us', 'zh': 'cmn'}
-voices = [(lang, config['sets'][lang]['voice'], phonemizer[lang]) for lang in ('en', 'zh') if args.lang in (None, lang)]
+voices = [(lang, config['sets'][lang]['voice']) for lang in ('en', 'zh') if args.lang in (None, lang)]
 models = Path(os.environ['KOKORO_MODELS'])
 pack = json.loads((root / 'web/src/data/packs/en-zh-v1.json').read_text(encoding='utf8'))
 out = root / 'web/public/audio/en-zh-v1'
 out.mkdir(parents=True, exist_ok=True)
-todo = [(entry, lang, voice, code, out / f"{entry['id']}-{lang}.m4a") for entry in pack['entries'] for lang, voice, code in voices]
+todo = [(entry, lang, voice, out / f"{entry['id']}-{lang}.m4a") for entry in pack['entries'] for lang, voice in voices]
 todo = [t for t in todo if args.force or not t[4].exists() or t[4].stat().st_size == 0]
 todo = todo[shard::shards]
 print(f'{len(todo)} of {len(pack["entries"]) * len(voices)} recordings to render in this shard', flush=True)
 if todo:
     k = Kokoro(str(models / 'kokoro-v1.0.onnx'), str(models / 'voices-v1.0.bin'))
-for entry, lang, voice, code, path in todo:
-    samples, sr = k.create(entry[lang], voice=voice, lang=code, speed=1.0)
+    # English goes through kokoro-onnx's espeak front end; Mandarin through misaki's ZHG2P (scripts/kokoro_zh.py).
+    render = {'en': lambda text, voice: k.create(text, voice=voice, lang='en-us', speed=1.0), 'zh': mandarin_renderer(k)}
+for entry, lang, voice, path in todo:
+    samples, sr = render[lang](entry[lang], voice)
     if not len(samples): raise ValueError(f'Empty audio: {path}')
     with tempfile.TemporaryDirectory() as tmp:
         wav = Path(tmp) / 'clip.wav'
