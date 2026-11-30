@@ -43,6 +43,8 @@ export default function Practice({settings,position,setPosition,controls}:{setti
 
  useEffect(()=>{
   const ended=()=>{
+   // A tapped queue item (sayback#20) plays once outside a session.
+   if(!active.current){ setStatus('Ready'); return; }
    const s=session.current;
    // Repeat the phrase before moving on, unless the session is stopping or the time is up.
    if(active.current&&!s.expired&&s.plays+1<live.current.repeatCount){ s.plays++; run(s.order[s.cursor]); return; }
@@ -90,14 +92,15 @@ export default function Practice({settings,position,setPosition,controls}:{setti
   return ()=>document.removeEventListener('visibilitychange',hidden);
  },[player]);
 
- function run(i:number){
+ /** Plays entry `i`; a `preview` (a tapped queue item, sayback#20) plays the pattern once, without listening or the delay. */
+ function run(i:number,preview=false){
   const e=items.current[i]; if(!e)return; const s=live.current; setTargetSpoken(false); stopListening(); awaiting.current=false; resetCheck();
   void player.playSequence(e,{reverse:s.reverse,steps:stepsFor(s.patternId,s.customSteps),rates:{source:s.sourceRate,target:s.targetRate},thinkingPauseMs:s.thinkingSec*1000,practicePauseMs:s.practiceSec*1000,
    // No wait after the phrase that ends the session.
-   delayMs,
+   delayMs:preview?()=>0:delayMs,
    // After the last repeat the app takes over: it checks the pronunciation and/or waits for a spoken command. Not while audio plays: listening starts with the practice pause.
-   awaitCommand:()=>session.current.plays+1>=live.current.repeatCount&&(checkOn()||wantsCommand()),
-   onState:(state)=>{setStatus(state);if(state==='Speaking target')setTargetSpoken(true);if(state==='Practice aloud'&&check.current.state==='idle'&&checkOn()&&session.current.plays+1>=live.current.repeatCount)startCheck();},
+   awaitCommand:()=>!preview&&session.current.plays+1>=live.current.repeatCount&&(checkOn()||wantsCommand()),
+   onState:(state)=>{setStatus(state);if(state==='Speaking target')setTargetSpoken(true);if(!preview&&state==='Practice aloud'&&check.current.state==='idle'&&checkOn()&&session.current.plays+1>=live.current.repeatCount)startCheck();},
    // A pattern with more steps after its first practice pause: the check ends there, so it never listens while Sayback audio plays.
    onPracticeEnd:(last)=>{ if(!last&&check.current.state==='listening')settleCheck(); },onSource:setSource});
  }
@@ -166,7 +169,7 @@ export default function Practice({settings,position,setPosition,controls}:{setti
  }
  function choose(i:number){
   player.skip(); pausedRef.current=false; setPaused(false);
-  if(active.current){ session.current.order=buildOrder(items.current.length,i,live.current.shuffle); session.current.cursor=0; go(i); } else setIndex(i);
+  if(active.current){ session.current.order=buildOrder(items.current.length,i,live.current.shuffle); session.current.cursor=0; go(i); } else { setIndex(i); run(i,true); }
  }
  latest.current={
   command:(c)=>{ stopListening(); awaiting.current=false; if(c==='next')advance.current(); else if(c==='repeat')move(0); else if(c==='back')move(-1); else stop(); },

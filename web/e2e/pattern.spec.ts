@@ -104,3 +104,16 @@ test('hide target reveals the text at the first target step', async ({ page }) =
   // Reverse quiz starts with the target, so it is shown from the first step.
   await expect(card).toContainText('你好');
 });
+
+test('tapping a queue item shows its card and plays it once', async ({ page }) => {
+  await trackClips(page);
+  await seed(page, { thinkingSec: 0, practiceSec: 0, delaySec: 5 });
+  await page.goto('/');
+  const item = page.locator('ol li button').nth(1);
+  const en = await item.locator('span').first().textContent();
+  await item.click();
+  await expect(page.locator('.card .english')).toHaveText(en!);
+  await expect.poll(async () => (await clips(page)).map(lang), { timeout: 15000 }).toEqual(['en', 'zh']);
+  await expect(page.locator('.status')).toHaveText('Ready', { timeout: 10000 });
+  await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible();
+});
