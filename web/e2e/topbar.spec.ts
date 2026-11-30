@@ -81,7 +81,7 @@ test('the filter sheet traps focus, closes on Escape, applies and shows a badge'
     await page.keyboard.press('Tab');
     expect(await page.evaluate(() => !!document.activeElement?.closest('[role=dialog]'))).toBe(true);
   }
-  await sheet.getByRole('group', { name: 'Topic' }).getByRole('button', { name: 'food', exact: true }).click();
+  await sheet.getByRole('group', { name: 'Topic' }).getByRole('button', { name: 'Food and drink', exact: true }).click();
   await sheet.getByRole('group', { name: 'Type' }).getByRole('button', { name: 'word', exact: true }).click();
   // Nothing changes until it is applied.
   await expect(page.getByTestId('topbar-progress')).toHaveText(/^1\/(\d+)$/);

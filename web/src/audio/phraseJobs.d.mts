@@ -1,5 +1,5 @@
 export function clipKey(id: string, lang: string): string;
 export function phraseJobs(
-  entries: Array<Record<string, string>>,
+  entries: Array<{ id: string } & Record<string, unknown>>,
   lang: string,
 ): Array<{ key: string; input: { text: string } }>;

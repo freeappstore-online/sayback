@@ -8,7 +8,8 @@ import { loadPack } from './data/packLoader';
 import { PatternSettings } from './PatternSettings';
 import { IconButton } from './ui/IconButton';
 import { TrashIcon } from './ui/icons';
-import { difficulties, topics, types } from './ui/filters';
+import { difficulties, topicLabel, topics, types } from './ui/filters';
+import { OfflineDownload } from './OfflineDownload';
 
 const pack = loadPack();
 const label = (value: string) => (value === 'all' ? 'All' : value);
@@ -56,10 +57,11 @@ export function PracticeSettings({ settings, onChange }: { settings: Settings; o
         <label className="check"><input type="checkbox" checked={s.shuffle} onChange={(e) => update({ shuffle: e.target.checked })} /> Shuffle</label>
         <label className="check"><input type="checkbox" checked={s.showPinyin} onChange={(e) => update({ showPinyin: e.target.checked })} /> Show pinyin</label>
         <label className="check"><input type="checkbox" checked={s.hideTarget} onChange={(e) => update({ hideTarget: e.target.checked })} /> Hide the target text until it has been spoken</label>
-        <label className="field">Default topic<select value={s.defaultTopic} onChange={(e) => update({ defaultTopic: e.target.value })}>{topics.map((t) => <option key={t} value={t}>{label(t)}</option>)}</select></label>
+        <label className="field">Default topic<select value={s.defaultTopic} onChange={(e) => update({ defaultTopic: e.target.value })}>{topics.map((t) => <option key={t} value={t}>{topicLabel(t)}</option>)}</select></label>
         <label className="field">Default difficulty<select value={s.defaultDifficulty} onChange={(e) => update({ defaultDifficulty: e.target.value })}>{difficulties.map((d) => <option key={d} value={d}>{label(d)}</option>)}</select></label>
         <label className="field">Default type<select value={s.defaultType} onChange={(e) => update({ defaultType: e.target.value })}>{types.map((t) => <option key={t} value={t}>{label(t)}</option>)}</select></label>
       </form>
+      <OfflineDownload />
       <h3 id="speech-heading">Speech recognition</h3>
       {!supported ? (
         <p data-testid="handsfree-unsupported">Hands-free mode and the pronunciation check need speech recognition, which this browser does not provide (Firefox and some iOS versions do not). Sayback keeps moving on by itself here. Chrome, Edge and Safari on recent systems support it.</p>

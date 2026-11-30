@@ -1,0 +1,57 @@
+import { loadPack, type Entry } from '../data/packLoader';
+import { resolveClip, type Takes } from './clips';
+
+/** Cache of the bundled recordings that are not precached (filled on demand and by "Download all for offline"). */
+export const BUNDLED_CACHE = 'sayback-audio-v1';
+/** Cache of the platform recordings; the same name the service worker's runtime route uses. */
+export const COMMUNITY_CACHE = 'sayback-community-audio-v1';
+
+export type Wanted = { url: string; cache: string };
+export type Progress = { done: number; total: number; bytes: number; failed: number };
+
+/** The recording each entry plays in both languages: the platform one when there is one, else the bundled one. */
+export function wantedClips(takes: Takes, entries: Entry[] = loadPack().entries): Wanted[] {
+  return entries.flatMap((e) =>
+    (['en', 'zh'] as const).map((lang) => {
+      const clip = resolveClip(e.id, lang, takes);
+      return { url: clip.url, cache: clip.source === 'community' ? COMMUNITY_CACHE : BUNDLED_CACHE };
+    }),
+  );
+}
+
+/** How many of the wanted recordings are already stored on this device (precached ones included). */
+export async function countSaved(wanted: Wanted[], store: CacheStorage = caches): Promise<number> {
+  const found = await Promise.all(wanted.map(async (w) => Boolean(await store.match(w.url))));
+  return found.filter(Boolean).length;
+}
+
+/** Fetch and store every wanted recording that is not saved yet, a few at a time, reporting progress. A failed file is counted and skipped. */
+export async function downloadAll(
+  wanted: Wanted[],
+  onProgress: (p: Progress) => void,
+  { fetcher = fetch, store = caches, parallel = 4 }: { fetcher?: typeof fetch; store?: CacheStorage; parallel?: number } = {},
+): Promise<Progress> {
+  const todo: Wanted[] = [];
+  for (const w of wanted) if (!(await store.match(w.url))) todo.push(w);
+  const p: Progress = { done: wanted.length - todo.length, total: wanted.length, bytes: 0, failed: 0 };
+  onProgress({ ...p });
+  let next = 0;
+  const worker = async () => {
+    while (next < todo.length) {
+      const w = todo[next++];
+      try {
+        const response = await fetcher(w.url);
+        if (!response.ok) throw new Error(String(response.status));
+        const blob = await response.blob();
+        await (await store.open(w.cache)).put(w.url, new Response(blob, { headers: response.headers }));
+        p.bytes += blob.size;
+        p.done++;
+      } catch {
+        p.failed++;
+      }
+      onProgress({ ...p });
+    }
+  };
+  await Promise.all(Array.from({ length: parallel }, worker));
+  return p;
+}

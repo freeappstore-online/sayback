@@ -1,0 +1,39 @@
+import { expect, test, vi } from 'vitest';
+import { countSaved, downloadAll, wantedClips, BUNDLED_CACHE, COMMUNITY_CACHE } from './offline';
+
+const entries = [
+  { id: 'a', en: 'A', zh: '一', pinyin: 'yī', topic: 't', difficulty: 'beginner', type: 'word' },
+  { id: 'b', en: 'B', zh: '二', pinyin: 'èr', topic: 't', difficulty: 'beginner', type: 'word' },
+];
+
+function fakeStore(saved: string[] = []) {
+  const files = new Map<string, string>(saved.map((u) => [u, 'precache']));
+  const store = {
+    match: async (url: string) => (files.has(url) ? new Response('x') : undefined),
+    open: async (name: string) => ({ put: async (url: string) => void files.set(url, name) }),
+  } as unknown as CacheStorage;
+  return { files, store };
+}
+
+test('wants the platform recording where there is one, else the bundled one', () => {
+  const wanted = wantedClips(new Map([['a-zh', 'https://api.test/x?v=1']]), entries);
+  expect(wanted).toEqual([
+    { url: '/audio/en-zh-v1/a-en.m4a', cache: BUNDLED_CACHE },
+    { url: 'https://api.test/x?v=1', cache: COMMUNITY_CACHE },
+    { url: '/audio/en-zh-v1/b-en.m4a', cache: BUNDLED_CACHE },
+    { url: '/audio/en-zh-v1/b-zh.m4a', cache: BUNDLED_CACHE },
+  ]);
+});
+
+test('downloads only what is not saved, counts failures, and reports progress', async () => {
+  const wanted = wantedClips(new Map(), entries);
+  const { files, store } = fakeStore(['/audio/en-zh-v1/a-en.m4a']);
+  const fetcher = vi.fn(async (url: string) => (url.endsWith('b-zh.m4a') ? new Response('', { status: 404 }) : new Response('1234')));
+  const seen: number[] = [];
+  const result = await downloadAll(wanted, (p) => seen.push(p.done), { fetcher: fetcher as unknown as typeof fetch, store });
+  expect(fetcher).toHaveBeenCalledTimes(3);
+  expect(result).toEqual({ done: 3, total: 4, bytes: 8, failed: 1 });
+  expect(files.get('/audio/en-zh-v1/a-zh.m4a')).toBe(BUNDLED_CACHE);
+  expect(seen[0]).toBe(1);
+  expect(await countSaved(wanted, store)).toBe(3);
+});

@@ -77,7 +77,7 @@ test('practice settings are saved on the device and still applied after a reload
   await page.goto('/');
   await expect(page.getByRole('button', { name: 'Filters, 3 active' })).toBeVisible();
   await page.getByRole('button', { name: /^Filters/ }).click();
-  for (const [group, value] of [['Topic', 'food'], ['Difficulty', 'beginner'], ['Type', 'word']]) await expect(page.getByRole('group', { name: group }).getByRole('button', { name: value, exact: true })).toHaveAttribute('aria-pressed', 'true');
+  for (const [group, value] of [['Topic', 'Food and drink'], ['Difficulty', 'beginner'], ['Type', 'word']]) await expect(page.getByRole('group', { name: group }).getByRole('button', { name: value, exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.keyboard.press('Escape');
   await expect(page.locator('ol li button span').first()).toHaveText('水');
   await expect(card(page)).not.toContainText('shuǐ');
@@ -85,7 +85,7 @@ test('practice settings are saved on the device and still applied after a reload
 
 test('the Profile page is reachable by keyboard and Practice keeps its place', async ({ page }) => {
   await page.goto('/');
-  await applyFilters(page, { topic: 'food' });
+  await applyFilters(page, { topic: 'Food and drink' });
   await page.locator('ol li button').nth(1).click();
   const place = await page.getByTestId('topbar-progress').textContent();
   expect(place?.trim().startsWith('2/')).toBe(true);

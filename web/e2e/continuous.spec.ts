@@ -79,12 +79,12 @@ test('session timer lets the current phrase finish, then stops', async ({ page }
 
 test('loop restarts from the first entry and the queue ends without it', async ({ page }) => {
   await page.goto('/');
-  await applyFilters(page, { topic: 'numbers' });
+  await applyFilters(page, { topic: 'Numbers' });
   const count = await page.locator('ol li').count();
   expect(count).toBeGreaterThan(1);
   await page.evaluate((max) => localStorage.setItem('fas:sayback:settings', JSON.stringify({ thinkingSec: 0, practiceSec: 0, delaySec: 0, maxPhrases: max, loop: true })), count + 1);
   await page.reload();
-  await applyFilters(page, { topic: 'numbers' });
+  await applyFilters(page, { topic: 'Numbers' });
   await play(page);
   await expect(page.locator('.progress')).toContainText(`Phrase ${count + 1} of ${count + 1}`, { timeout: 60000 });
   await expect(page.locator('.status')).toHaveText('Session complete: maximum phrases reached', { timeout: 20000 });
@@ -93,7 +93,7 @@ test('loop restarts from the first entry and the queue ends without it', async (
 test('without loop the session ends at the end of the queue', async ({ page }) => {
   await seed(page, pauses(0, 0, 0));
   await page.goto('/');
-  await applyFilters(page, { topic: 'emergency' });
+  await applyFilters(page, { topic: 'Emergency' });
   await play(page);
   await expect(page.locator('.status')).toHaveText('Queue complete', { timeout: 60000 });
 });

@@ -1,5 +1,6 @@
 import config from './config.json';
 import { clipKey } from './phraseJobs.mjs';
+import { loadPack } from '../data/packLoader';
 
 export type Lang = 'en' | 'zh';
 export type ClipSource = 'community' | 'bundled';
@@ -56,7 +57,12 @@ export async function loadTakes(fetcher: typeof fetch = fetch, urls: string[] = 
   return takes;
 }
 
-/** Fetch every platform recording once so the service worker caches it and it plays offline. */
-export async function warmTakes(takes: Takes, fetcher: typeof fetch = fetch): Promise<void> {
-  await Promise.all([...takes.values()].map((url) => fetcher(url).catch(() => undefined)));
+/** Job keys (`hello-zh`) of the core entries: the ones precached with the app, so the only ones warmed on load. */
+export const coreKeys: Set<string> = new Set(
+  loadPack().entries.filter((e) => e.core).flatMap((e) => (['en', 'zh'] as const).map((lang) => clipKey(e.id, lang))),
+);
+
+/** Fetch the platform recordings of the core entries once so the service worker caches them for offline use. */
+export async function warmTakes(takes: Takes, only: Set<string> = coreKeys, fetcher: typeof fetch = fetch): Promise<void> {
+  await Promise.all([...takes].filter(([key]) => only.has(key)).map(([, url]) => fetcher(url).catch(() => undefined)));
 }

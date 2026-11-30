@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import { createPortal } from 'react-dom';
-import { loadTakes, warmTakes, type ClipSource } from './audio/clips'; import { loadPack } from './data/packLoader'; import { filterEntries } from './ui/filters'; import { IconButton } from './ui/IconButton'; import { OverflowMenu } from './ui/OverflowMenu'; import { FilterSheet, activeFilters } from './ui/FilterSheet'; import { FilterIcon, NextIcon, PauseIcon, PlayIcon, PreviousIcon, ReplayIcon, StopIcon } from './ui/icons'; import { Player } from './audio/player';
+import { coreKeys, loadTakes, warmTakes, type ClipSource } from './audio/clips'; import { loadPack } from './data/packLoader'; import { filterEntries } from './ui/filters'; import { IconButton } from './ui/IconButton'; import { OverflowMenu } from './ui/OverflowMenu'; import { FilterSheet, activeFilters } from './ui/FilterSheet'; import { FilterIcon, NextIcon, PauseIcon, PlayIcon, PreviousIcon, ReplayIcon, StopIcon } from './ui/icons'; import { Player } from './audio/player';
 import { listenForCommand, listenForPhrase, type PhraseListener } from './speech/listener'; import type { CheckResult, Level } from './speech/compare'; import { addSession } from './history'; import { commandWords, type Command } from './speech/commands'; import { isRecognitionSupported } from './speech/recognizer';
 import { stepsFor } from './audio/pattern';
 import { buildOrder, formatClock, stopMessages, stopReason, type Settings } from './session';
@@ -36,7 +36,7 @@ export default function Practice({settings,position,setPosition,controls}:{setti
  const check=useRef({evaluation:null as Promise<CheckView>|null,state:'idle' as 'idle'|'listening'|'done'|'failed',listener:null as PhraseListener|null,alts:[] as string[],atEnd:false,grace:undefined as ReturnType<typeof setTimeout>|undefined,token:0,replayed:false,records:new Map<string,Level>()});
  const session=useRef({order:[] as number[],cursor:0,completed:0,plays:0,leftMs:null as number|null,expired:false});
 
- useEffect(()=>{ let on=true; void loadTakes().then(t=>{if(on){player.takes=t;void warmTakes(t);}}); return ()=>{on=false;}; },[player]);
+ useEffect(()=>{ let on=true; void loadTakes().then(t=>{if(on){player.takes=t;void warmTakes(t,coreKeys);}}); return ()=>{on=false;}; },[player]);
 
  useEffect(()=>{
   const ended=()=>{

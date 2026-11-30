@@ -5,6 +5,28 @@
     "en",
     "zh"
   ],
+  "topics": [
+    {
+      "id": "greetings",
+      "label": "Greetings"
+    },
+    {
+      "id": "numbers",
+      "label": "Numbers"
+    },
+    {
+      "id": "emergency",
+      "label": "Emergency"
+    },
+    {
+      "id": "travel",
+      "label": "Travel"
+    },
+    {
+      "id": "food",
+      "label": "Food and drink"
+    }
+  ],
   "entries": [
     {
       "id": "hello",
@@ -13,7 +35,8 @@
       "pinyin": "nǐ hǎo",
       "topic": "greetings",
       "difficulty": "beginner",
-      "type": "phrase"
+      "type": "phrase",
+      "core": true
     },
     {
       "id": "good-morning",
@@ -22,7 +45,8 @@
       "pinyin": "zǎoshang hǎo",
       "topic": "greetings",
       "difficulty": "beginner",
-      "type": "phrase"
+      "type": "phrase",
+      "core": true
     },
     {
       "id": "good-evening",
@@ -31,7 +55,8 @@
       "pinyin": "wǎnshang hǎo",
       "topic": "greetings",
       "difficulty": "beginner",
-      "type": "phrase"
+      "type": "phrase",
+      "core": true
     },
     {
       "id": "goodbye",
@@ -40,7 +65,8 @@
       "pinyin": "zàijiàn",
       "topic": "greetings",
       "difficulty": "beginner",
-      "type": "phrase"
+      "type": "phrase",
+      "core": true
     },
     {
       "id": "thank-you",
@@ -49,7 +75,8 @@
       "pinyin": "xièxie",
       "topic": "greetings",
       "difficulty": "beginner",
-      "type": "phrase"
+      "type": "phrase",
+      "core": true
     },
     {
       "id": "youre-welcome",
@@ -58,7 +85,8 @@
       "pinyin": "bú kèqi",
       "topic": "greetings",
       "difficulty": "beginner",
-      "type": "phrase"
+      "type": "phrase",
+      "core": true
     },
     {
       "id": "excuse-me",
@@ -67,7 +95,8 @@
       "pinyin": "bù hǎoyìsi",
       "topic": "greetings",
       "difficulty": "beginner",
-      "type": "phrase"
+      "type": "phrase",
+      "core": true
     },
     {
       "id": "where-station",
@@ -76,7 +105,8 @@
       "pinyin": "chēzhàn zài nǎli?",
       "topic": "travel",
       "difficulty": "beginner",
-      "type": "phrase"
+      "type": "phrase",
+      "core": true
     },
     {
       "id": "where-bathroom",
@@ -85,7 +115,8 @@
       "pinyin": "xǐshǒujiān zài nǎli?",
       "topic": "travel",
       "difficulty": "beginner",
-      "type": "phrase"
+      "type": "phrase",
+      "core": true
     },
     {
       "id": "how-much",
@@ -94,7 +125,8 @@
       "pinyin": "duōshao qián?",
       "topic": "travel",
       "difficulty": "beginner",
-      "type": "phrase"
+      "type": "phrase",
+      "core": true
     },
     {
       "id": "one-ticket",
@@ -103,7 +135,8 @@
       "pinyin": "qǐng gěi wǒ yì zhāng piào",
       "topic": "travel",
       "difficulty": "beginner",
-      "type": "phrase"
+      "type": "phrase",
+      "core": true
     },
     {
       "id": "turn-left",
@@ -112,7 +145,8 @@
       "pinyin": "xiàng zuǒ zhuǎn",
       "topic": "travel",
       "difficulty": "beginner",
-      "type": "phrase"
+      "type": "phrase",
+      "core": true
     },
     {
       "id": "turn-right",
@@ -121,7 +155,8 @@
       "pinyin": "xiàng yòu zhuǎn",
       "topic": "travel",
       "difficulty": "beginner",
-      "type": "phrase"
+      "type": "phrase",
+      "core": true
     },
     {
       "id": "i-am-lost",
@@ -130,7 +165,8 @@
       "pinyin": "wǒ mílù le",
       "topic": "travel",
       "difficulty": "intermediate",
-      "type": "phrase"
+      "type": "phrase",
+      "core": true
     },
     {
       "id": "water",
@@ -139,7 +175,8 @@
       "pinyin": "shuǐ",
       "topic": "food",
       "difficulty": "beginner",
-      "type": "word"
+      "type": "word",
+      "core": true
     },
     {
       "id": "tea",
@@ -148,7 +185,8 @@
       "pinyin": "chá",
       "topic": "food",
       "difficulty": "beginner",
-      "type": "word"
+      "type": "word",
+      "core": true
     },
     {
       "id": "rice",
@@ -157,7 +195,8 @@
       "pinyin": "mǐfàn",
       "topic": "food",
       "difficulty": "beginner",
-      "type": "word"
+      "type": "word",
+      "core": true
     },
     {
       "id": "menu-please",
@@ -166,7 +205,8 @@
       "pinyin": "qǐng gěi wǒ càidān",
       "topic": "food",
       "difficulty": "beginner",
-      "type": "phrase"
+      "type": "phrase",
+      "core": true
     },
     {
       "id": "no-peanuts",
@@ -175,7 +215,8 @@
       "pinyin": "qǐng bú yào huāshēng",
       "topic": "food",
       "difficulty": "intermediate",
-      "type": "phrase"
+      "type": "phrase",
+      "core": true
     },
     {
       "id": "delicious",
@@ -184,7 +225,8 @@
       "pinyin": "hǎochī",
       "topic": "food",
       "difficulty": "beginner",
-      "type": "word"
+      "type": "word",
+      "core": true
     },
     {
       "id": "one",
@@ -193,7 +235,8 @@
       "pinyin": "yī",
       "topic": "numbers",
       "difficulty": "beginner",
-      "type": "word"
+      "type": "word",
+      "core": true
     },
     {
       "id": "two",
@@ -202,7 +245,8 @@
       "pinyin": "èr",
       "topic": "numbers",
       "difficulty": "beginner",
-      "type": "word"
+      "type": "word",
+      "core": true
     },
     {
       "id": "three",
@@ -211,7 +255,8 @@
       "pinyin": "sān",
       "topic": "numbers",
       "difficulty": "beginner",
-      "type": "word"
+      "type": "word",
+      "core": true
     },
     {
       "id": "four",
@@ -220,7 +265,8 @@
       "pinyin": "sì",
       "topic": "numbers",
       "difficulty": "beginner",
-      "type": "word"
+      "type": "word",
+      "core": true
     },
     {
       "id": "five",
@@ -229,7 +275,8 @@
       "pinyin": "wǔ",
       "topic": "numbers",
       "difficulty": "beginner",
-      "type": "word"
+      "type": "word",
+      "core": true
     },
     {
       "id": "ten",
@@ -238,7 +285,8 @@
       "pinyin": "shí",
       "topic": "numbers",
       "difficulty": "beginner",
-      "type": "word"
+      "type": "word",
+      "core": true
     },
     {
       "id": "help",
@@ -247,7 +295,8 @@
       "pinyin": "jiùmìng!",
       "topic": "emergency",
       "difficulty": "beginner",
-      "type": "phrase"
+      "type": "phrase",
+      "core": true
     },
     {
       "id": "call-police",
@@ -256,7 +305,8 @@
       "pinyin": "qǐng bàojǐng",
       "topic": "emergency",
       "difficulty": "beginner",
-      "type": "phrase"
+      "type": "phrase",
+      "core": true
     },
     {
       "id": "need-doctor",
@@ -265,7 +315,8 @@
       "pinyin": "wǒ xūyào yīshēng",
       "topic": "emergency",
       "difficulty": "beginner",
-      "type": "phrase"
+      "type": "phrase",
+      "core": true
     },
     {
       "id": "hospital",
@@ -274,7 +325,8 @@
       "pinyin": "yīyuàn zài nǎli?",
       "topic": "emergency",
       "difficulty": "beginner",
-      "type": "phrase"
+      "type": "phrase",
+      "core": true
     },
     {
       "id": "i-am-sick",
@@ -283,7 +335,8 @@
       "pinyin": "wǒ shēngbìng le",
       "topic": "emergency",
       "difficulty": "beginner",
-      "type": "phrase"
+      "type": "phrase",
+      "core": true
     },
     {
       "id": "call-ambulance",
@@ -292,7 +345,8 @@
       "pinyin": "qǐng jiào jiùhùchē",
       "topic": "emergency",
       "difficulty": "intermediate",
-      "type": "phrase"
+      "type": "phrase",
+      "core": true
     }
   ]
 }

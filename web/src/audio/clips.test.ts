@@ -39,13 +39,13 @@ test('a manifest that cannot be fetched leaves no platform recordings', async ()
   expect((await loadTakes(fetcher as unknown as typeof fetch, ['https://x.test/manifest'])).size).toBe(0);
 });
 
-test('loads the manifest, and warming fetches each recording once', async () => {
+test('loads the manifest, and warming fetches each wanted recording once', async () => {
   const fetcher = vi.fn(async (url: string) =>
     url.endsWith('/manifest') ? new Response(JSON.stringify(manifest)) : new Response('audio'),
   );
   const takes = await loadTakes(fetcher as unknown as typeof fetch, ['https://x.test/manifest']);
   expect(takes.size).toBe(2);
   expect(fetcher).toHaveBeenCalledTimes(1);
-  await warmTakes(takes, fetcher as unknown as typeof fetch);
+  await warmTakes(takes, new Set(takes.keys()), fetcher as unknown as typeof fetch);
   expect(fetcher).toHaveBeenCalledTimes(3);
 });
