@@ -1,9 +1,144 @@
-﻿// @vitest-environment happy-dom
-import {beforeEach,expect,test,vi} from 'vitest'; import {Player} from './player'; import {loadPack} from '../data/packLoader';
-let clips: FakeAudio[];
-class FakeAudio { onended?:()=>void; onerror?:()=>void; paused=false; crossOrigin?:string; constructor(public src=''){clips.push(this);} play=vi.fn(async()=>{this.paused=false;}); pause=vi.fn(()=>{this.paused=true;}); }
-beforeEach(()=>{vi.useFakeTimers();clips=[];vi.stubGlobal('Audio',FakeAudio);});
-test('plays source and target around both configured gaps',async()=>{const p=new Player(), ended=vi.fn();p.addEventListener('ended',ended);const done=p.playSequence(loadPack().entries[0],{reverse:false,thinkingPauseMs:1000,practicePauseMs:2000});await vi.waitFor(()=>expect(clips).toHaveLength(1));expect(clips[0].src).toContain('hello-en.m4a');clips[0].onended?.();await vi.advanceTimersByTimeAsync(999);expect(clips).toHaveLength(1);await vi.advanceTimersByTimeAsync(1);expect(clips[1].src).toContain('hello-zh.m4a');clips[1].onended?.();await vi.advanceTimersByTimeAsync(1999);expect(ended).not.toHaveBeenCalled();await vi.advanceTimersByTimeAsync(1);await done;expect(ended).toHaveBeenCalledOnce();});
-test('pause and resume freeze a gap',async()=>{const p=new Player();void p.playSequence(loadPack().entries[0],{reverse:false,thinkingPauseMs:1000,practicePauseMs:0});await vi.waitFor(()=>expect(clips).toHaveLength(1));clips[0].onended?.();await vi.advanceTimersByTimeAsync(400);p.pause();await vi.advanceTimersByTimeAsync(5000);expect(clips).toHaveLength(1);p.resume();await vi.advanceTimersByTimeAsync(600);expect(clips).toHaveLength(2);p.stop();});
-test('pause resume and skip control audio',async()=>{const p=new Player();void p.playSequence(loadPack().entries[0],{reverse:true,thinkingPauseMs:0,practicePauseMs:0});await vi.waitFor(()=>expect(clips).toHaveLength(1));p.pause();expect(clips[0].pause).toHaveBeenCalled();p.resume();expect(clips[0].play).toHaveBeenCalledTimes(2);p.skip();expect(clips[0].pause).toHaveBeenCalledTimes(2);});
-test('reports a recording failure',async()=>{const p=new Player(),error=vi.fn();p.addEventListener('error',error);const done=p.playSequence(loadPack().entries[0],{reverse:false,thinkingPauseMs:0,practicePauseMs:0});await vi.waitFor(()=>expect(clips).toHaveLength(1));clips[0].onerror?.();await done;expect(error).toHaveBeenCalledOnce();});
+// @vitest-environment happy-dom
+import { beforeEach, expect, test, vi } from 'vitest';
+import { Player } from './player';
+import { loadPack } from '../data/packLoader';
+
+let elements: FakeAudio[];
+let played: string[];
+class FakeAudio {
+  onended?: (() => void) | null;
+  onerror?: (() => void) | null;
+  src = '';
+  crossOrigin?: string;
+  constructor() { elements.push(this); }
+  removeAttribute = vi.fn();
+  play = vi.fn(async () => { played.push(this.src); });
+  pause = vi.fn();
+}
+/** The one element every recording plays on. */
+const el = () => elements[0];
+const entry = () => loadPack().entries[0];
+beforeEach(() => { vi.useFakeTimers(); elements = []; played = []; vi.stubGlobal('Audio', FakeAudio); });
+
+test('plays source and target around both configured gaps', async () => {
+  const p = new Player(), ended = vi.fn();
+  p.addEventListener('ended', ended);
+  const done = p.playSequence(entry(), { reverse: false, thinkingPauseMs: 1000, practicePauseMs: 2000 });
+  await vi.waitFor(() => expect(played).toHaveLength(1));
+  expect(played[0]).toContain('hello-en.m4a');
+  el().onended?.();
+  await vi.advanceTimersByTimeAsync(999);
+  expect(played).toHaveLength(1);
+  await vi.advanceTimersByTimeAsync(1);
+  expect(played[1]).toContain('hello-zh.m4a');
+  el().onended?.();
+  await vi.advanceTimersByTimeAsync(1999);
+  expect(ended).not.toHaveBeenCalled();
+  await vi.advanceTimersByTimeAsync(1);
+  await done;
+  expect(ended).toHaveBeenCalledOnce();
+});
+
+test('every recording plays on one element so a timer-started clip stays allowed on iOS', async () => {
+  const p = new Player();
+  void p.playSequence(entry(), { reverse: false, thinkingPauseMs: 0, practicePauseMs: 0 });
+  await vi.waitFor(() => expect(played).toHaveLength(1));
+  el().onended?.();
+  await vi.waitFor(() => expect(played).toHaveLength(2));
+  el().onended?.();
+  void p.playSequence(loadPack().entries[1], { reverse: false, thinkingPauseMs: 0, practicePauseMs: 0 });
+  await vi.waitFor(() => expect(played).toHaveLength(3));
+  expect(elements).toHaveLength(1);
+});
+
+test('the delay between phrases comes after the practice pause and before ended', async () => {
+  const p = new Player(), ended = vi.fn(), delayMs = vi.fn(() => 1500);
+  p.addEventListener('ended', ended);
+  void p.playSequence(entry(), { reverse: false, thinkingPauseMs: 0, practicePauseMs: 500, delayMs });
+  await vi.waitFor(() => expect(played).toHaveLength(1));
+  el().onended?.();
+  await vi.waitFor(() => expect(played).toHaveLength(2));
+  el().onended?.();
+  await vi.advanceTimersByTimeAsync(499);
+  expect(delayMs).not.toHaveBeenCalled();
+  await vi.advanceTimersByTimeAsync(1);
+  expect(delayMs).toHaveBeenCalledOnce();
+  await vi.advanceTimersByTimeAsync(1499);
+  expect(ended).not.toHaveBeenCalled();
+  await vi.advanceTimersByTimeAsync(1);
+  expect(ended).toHaveBeenCalledOnce();
+});
+
+test('a delay of zero ends the phrase straight after the practice pause', async () => {
+  const p = new Player(), ended = vi.fn();
+  p.addEventListener('ended', ended);
+  void p.playSequence(entry(), { reverse: false, thinkingPauseMs: 0, practicePauseMs: 0, delayMs: () => 0 });
+  await vi.waitFor(() => expect(played).toHaveLength(1));
+  el().onended?.();
+  await vi.waitFor(() => expect(played).toHaveLength(2));
+  el().onended?.();
+  await vi.waitFor(() => expect(ended).toHaveBeenCalledOnce());
+});
+
+test('pause and resume freeze a gap', async () => {
+  const p = new Player();
+  void p.playSequence(entry(), { reverse: false, thinkingPauseMs: 1000, practicePauseMs: 0 });
+  await vi.waitFor(() => expect(played).toHaveLength(1));
+  el().onended?.();
+  await vi.advanceTimersByTimeAsync(400);
+  p.pause();
+  await vi.advanceTimersByTimeAsync(5000);
+  expect(played).toHaveLength(1);
+  p.resume();
+  await vi.advanceTimersByTimeAsync(600);
+  expect(played).toHaveLength(2);
+  p.stop();
+});
+
+test('pause resume and skip control audio', async () => {
+  const p = new Player();
+  void p.playSequence(entry(), { reverse: true, thinkingPauseMs: 0, practicePauseMs: 0 });
+  await vi.waitFor(() => expect(played).toHaveLength(1));
+  p.pause();
+  expect(el().pause).toHaveBeenCalled();
+  p.resume();
+  expect(el().play).toHaveBeenCalledTimes(2);
+  p.skip();
+  expect(el().pause).toHaveBeenCalledTimes(2);
+});
+
+test('a skipped phrase does not touch the next one', async () => {
+  const p = new Player(), ended = vi.fn();
+  p.addEventListener('ended', ended);
+  void p.playSequence(entry(), { reverse: false, thinkingPauseMs: 0, practicePauseMs: 0 });
+  await vi.waitFor(() => expect(played).toHaveLength(1));
+  p.skip();
+  void p.playSequence(loadPack().entries[1], { reverse: false, thinkingPauseMs: 0, practicePauseMs: 0 });
+  await vi.waitFor(() => expect(played).toHaveLength(2));
+  expect(played[1]).toContain('good-morning-en.m4a');
+  el().onended?.();
+  await vi.waitFor(() => expect(played).toHaveLength(3));
+  expect(ended).not.toHaveBeenCalled();
+});
+
+test('reports a recording failure', async () => {
+  const p = new Player(), error = vi.fn();
+  p.addEventListener('error', error);
+  const done = p.playSequence(entry(), { reverse: false, thinkingPauseMs: 0, practicePauseMs: 0 });
+  await vi.waitFor(() => expect(played).toHaveLength(1));
+  el().onerror?.();
+  await done;
+  expect(error).toHaveBeenCalledOnce();
+});
+
+test('a pause while play() is still starting is not a recording failure', async () => {
+  const p = new Player(), error = vi.fn();
+  p.addEventListener('error', error);
+  vi.stubGlobal('Audio', class extends FakeAudio {
+    play = vi.fn(async () => { throw Object.assign(new Error('interrupted by pause()'), { name: 'AbortError' }); });
+  });
+  void p.playSequence(entry(), { reverse: false, thinkingPauseMs: 0, practicePauseMs: 0 });
+  await vi.advanceTimersByTimeAsync(10);
+  expect(error).not.toHaveBeenCalled();
+  p.stop();
+});
