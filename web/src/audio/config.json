@@ -1,15 +1,22 @@
 {
-  "engine": "kokoro",
-  "sets": {
-    "en": {
+  "sets": [
+    {
+      "id": "en-kokoro-heart",
       "language": "en",
+      "model": "kokoro",
+      "modelVersion": "v1.0",
       "voice": "af_heart",
+      "label": "Kokoro v1.0 · af_heart",
       "communitySet": "8b5402a5-193a-444f-98d6-afa5b71660e3"
     },
-    "zh": {
+    {
+      "id": "zh-kokoro-yunxi",
       "language": "zh",
+      "model": "kokoro",
+      "modelVersion": "v1.0",
       "voice": "zm_yunxi",
+      "label": "Kokoro v1.0 · zm_yunxi",
       "communitySet": "df8b0e6b-0da6-4cb8-a0f3-d15592f73135"
     }
-  }
+  ]
 }

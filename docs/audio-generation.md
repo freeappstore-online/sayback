@@ -36,7 +36,9 @@ Sayback uses it.
 
 ## Sayback's sets
 
-`web/src/audio/config.json` names the sets (`communitySet` is the platform's set id):
+`web/src/audio/config.json` lists the sets: `id` (Sayback's name for it), `language`, `model`, `modelVersion`, `voice`,
+`label` (shown on the card) and `communitySet` (the platform's set id, written by the workflow). **Within a language
+the list is ordered best first**: the app plays the first set that has the recording and falls down the list.
 
 | Language | `language` | Model | Voice |
 |---|---|---|---|
@@ -60,7 +62,8 @@ same. Nothing else is needed to request audio. Run it after every pack change th
 - **New entries** (a batch, conversations): add them to the pack, push, then run the workflow.
 - **Changed wording** of an existing entry: its key's input changes, which the platform refuses (`409`) while the old
   artifact stands. Give the entry a new id (ids are never reused) or have the owner withdraw the old artifact first.
-- **Another voice or model** (for example to compare recordings, #23): a different set. Pick it from the catalogue
+- **Another voice or model** (a lower-quality fallback, or to compare recordings, #23): add a set to the list at its
+  place in the quality order, with an empty `communitySet`. Pick it from the catalogue
   (`kokoro` `v1.0`, `kokoro` `v1.1-zh` with 103 Mandarin voices, `melotts` `zh_en`) and check each runtime's
   `status`: a set for a model no runner supports is accepted but never generated. Add the set and queue its jobs; the
   app reads each set's manifest.
@@ -74,12 +77,22 @@ same. Nothing else is needed to request audio. Run it after every pack change th
 Status on 2026-12-01: English 117 of 1,280 accepted; Mandarin (`zm_yunxi`) 0 of 1,280. Mandarin needs contributors
 running the phone or desktop apps.
 
-## What the app plays meanwhile
+## What the app plays (fallback chain, #25)
+
+For every clip the player tries, in order, and the card shows which one plays (`Audio: …`):
+
+1. the platform recordings of that language's sets, best first (`Kokoro v1.0 · zm_yunxi (platform)`);
+2. the bundled recording (`bundled recording`), see below;
+3. the browser's own speech synthesis (`browser voice <name>`), at the step's speed. It always works where the browser
+   has a voice for the language, so text the platform has not generated yet (new entries) still plays.
+
+A recording that is missing or unreachable falls through to the next. The code is `clipsFor` in
+`web/src/audio/clips.ts` and `Player.play` in `web/src/audio/player.ts`.
 
 The repository holds 2,560 recordings in `web/public/audio/en-zh-v1/` that were rendered locally before this rule. They
 stay only as the fallback for entries the platform has not generated yet (`resolveClip`: platform artifact first,
 otherwise the bundled file), and the 32 `core` entries' files are precached for offline use. They are never added to or
-regenerated. Entries added from now on have no bundled file: they play once the platform has their artifact.
+regenerated. Entries added from now on have no bundled file: they play the browser voice until the platform has their artifact.
 
 The local tools that made those files (`generate-audio.py`, `kokoro_zh.py`, `compare-voices.py`) were removed in #24;
 they remain in git history for the record of `docs/audio-voices.md`.

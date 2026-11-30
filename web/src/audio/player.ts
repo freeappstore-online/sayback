@@ -1,7 +1,7 @@
-import type { Entry } from '../data/packLoader'; import { planSteps, presets, type Side, type Step } from './pattern'; import { bundledUrl, resolveClip, type ClipSource, type Takes } from './clips';
+import type { Entry } from '../data/packLoader'; import { planSteps, presets, type Side, type Step } from './pattern'; import { clipsFor, type ClipSource, type Lang, type SetTakes } from './clips';
 export type Options = { reverse: boolean; /** The pattern to play (sayback#13); the listen-and-repeat preset when not given. */ steps?: Step[]; /** Called after a practice pause; `last` when no clip or pause follows. */ onPracticeEnd?: (last: boolean) => void; /** Playback speed of the source and target recordings, 1 is normal. */ rates?: Record<Side, number>; thinkingPauseMs: number; practicePauseMs: number; /** Silence after the practice pause, read when it starts so the app can skip it before the last phrase. */ delayMs?: () => number; onState?: (state: string) => void; onSource?: (source: ClipSource) => void; /** Read after the practice pause: true to emit `practiced` and wait for the app (a spoken command) instead of the delay and `ended`. */ awaitCommand?: () => boolean };
 export class Player extends EventTarget {
- takes: Takes = new Map();
+ takes: SetTakes = new Map();
  private generation = 0;
  private timer: ReturnType<typeof setTimeout> | undefined;
  private remaining = 0;
@@ -17,6 +17,8 @@ export class Player extends EventTarget {
  private audio?: HTMLAudioElement;
  private rate = 1;
  private clip = false;
+ /** A browser-voice utterance is in progress (the last fallback, sayback#25). */
+ private speaking = false;
  private waiting = false;
  private emit(name: string) { this.dispatchEvent(new Event(name)); }
  private async ready() { if (this.paused) await new Promise<void>((r) => { this.gate = r; }); }
@@ -33,15 +35,35 @@ export class Player extends EventTarget {
  private async play(entry: Entry, lang: 'en' | 'zh', token: number, onSource?: (source: ClipSource) => void) {
   await this.ready();
   if (token !== this.generation) return;
-  const clip = resolveClip(entry.id, lang, this.takes);
-  onSource?.(clip.source);
-  try { await this.playUrl(clip.url, entry, lang, token); }
-  catch (e) {
-   if (clip.source !== 'community' || token !== this.generation) throw e;
-   // The platform file is not reachable (offline and never cached): play the bundled recording.
-   onSource?.('bundled');
-   await this.playUrl(bundledUrl(entry.id, lang), entry, lang, token);
+  // Best platform model first, then lower ones, then the bundled file; a recording that is missing or unreachable falls through (sayback#25).
+  for (const clip of clipsFor(entry.id, lang, this.takes)) {
+   onSource?.({ kind: clip.kind, label: clip.label });
+   try { await this.playUrl(clip.url, entry, lang, token); return; }
+   catch { this.clip = false; if (token !== this.generation) return; }
   }
+  if (typeof speechSynthesis === 'undefined') throw new Error(`Recording unavailable: ${entry.id} (${lang})`);
+  await this.speak(lang === 'zh' ? entry.zh : entry.en, lang, token, onSource);
+ }
+ /** The last fallback: the browser's own voice for the language, at the step's speed. */
+ private async speak(text: string, lang: Lang, token: number, onSource?: (source: ClipSource) => void) {
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = lang === 'zh' ? 'zh-CN' : 'en-US';
+  const voice = speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith(lang));
+  if (voice) utterance.voice = voice;
+  utterance.rate = this.rate;
+  onSource?.({ kind: 'browser', label: voice ? `browser voice ${voice.name}` : 'browser voice' });
+  await new Promise<void>((resolve, reject) => {
+   utterance.onend = () => resolve();
+   // stop() cancels the utterance, which is not a failure.
+   utterance.onerror = (e) => (e.error === 'interrupted' || e.error === 'canceled' ? resolve() : reject(new Error(`Browser voice failed: ${e.error}`)));
+   this.wake = resolve;
+   this.speaking = true;
+   speechSynthesis.cancel();
+   speechSynthesis.speak(utterance);
+  });
+  if (token !== this.generation) return;
+  this.speaking = false;
+  this.wake = undefined;
  }
  private async playUrl(url: string, entry: Entry, lang: 'en' | 'zh', token: number) {
   const audio = (this.audio ??= new Audio());
@@ -108,12 +130,14 @@ export class Player extends EventTarget {
   this.paused = true;
   if (this.timer) { clearTimeout(this.timer); this.timer = undefined; this.remaining = Math.max(0, this.remaining - (Date.now() - this.started)); }
   this.audio?.pause();
+  if (this.speaking) speechSynthesis.pause();
   this.emit('paused');
  }
  resume() {
   if (!this.paused) return;
   this.paused = false;
   if (this.clip) void this.audio?.play().catch((e) => { if (e?.name !== 'AbortError') this.dispatchEvent(new CustomEvent('error', { detail: String(e) })); });
+  if (this.speaking) speechSynthesis.resume();
   if (this.waiting) this.startTimer();
   this.gate?.();
   this.gate = undefined;
@@ -127,6 +151,7 @@ export class Player extends EventTarget {
   this.waiting = false;
   if (this.audio) { this.audio.pause(); this.audio.onended = this.audio.onerror = null; }
   this.clip = false;
+  if (this.speaking) { this.speaking = false; speechSynthesis.cancel(); }
   this.wake?.();
   this.wake = undefined;
   this.gate?.();

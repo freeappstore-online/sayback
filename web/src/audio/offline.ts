@@ -1,5 +1,5 @@
 import { loadPack, type Entry } from '../data/packLoader';
-import { resolveClip, type Takes } from './clips';
+import { clipsFor, type SetTakes } from './clips';
 
 /** Cache of the bundled recordings that are not precached (filled on demand and by "Download all for offline"). */
 export const BUNDLED_CACHE = 'sayback-audio-v1';
@@ -9,12 +9,12 @@ export const COMMUNITY_CACHE = 'sayback-community-audio-v1';
 export type Wanted = { url: string; cache: string };
 export type Progress = { done: number; total: number; bytes: number; failed: number };
 
-/** The recording each entry plays in both languages: the platform one when there is one, else the bundled one. */
-export function wantedClips(takes: Takes, entries: Entry[] = loadPack().entries): Wanted[] {
+/** The recording each entry plays first in both languages: the best platform one when there is one, else the bundled one. */
+export function wantedClips(takes: SetTakes, entries: Entry[] = loadPack().entries): Wanted[] {
   return entries.flatMap((e) =>
     (['en', 'zh'] as const).map((lang) => {
-      const clip = resolveClip(e.id, lang, takes);
-      return { url: clip.url, cache: clip.source === 'community' ? COMMUNITY_CACHE : BUNDLED_CACHE };
+      const clip = clipsFor(e.id, lang, takes)[0];
+      return { url: clip.url, cache: clip.kind === 'platform' ? COMMUNITY_CACHE : BUNDLED_CACHE };
     }),
   );
 }

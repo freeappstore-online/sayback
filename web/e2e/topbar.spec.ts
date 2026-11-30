@@ -151,8 +151,10 @@ test('the controls stay in view while the queue scrolls', async ({ page }) => {
   await expect(play).toBeInViewport();
   await expect(header(page).getByRole('button', { name: 'Filters', exact: true })).toBeInViewport();
   // The last queue row is not hidden behind the bottom bar.
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  await page.waitForFunction(() => window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1);
+  await expect.poll(async () => {
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    return page.evaluate(() => window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1);
+  }).toBe(true);
   const last = (await page.locator('.practice > footer').boundingBox())!, bar = (await page.locator('.bottom-bar').boundingBox())!;
   expect(last.y + last.height).toBeLessThanOrEqual(bar.y);
 });

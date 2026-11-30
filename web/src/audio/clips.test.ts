@@ -1,5 +1,5 @@
 import { expect, test, vi } from 'vitest';
-import { bundledUrl, loadTakes, manifestUrls, resolveClip, takesFromManifest, warmTakes } from './clips';
+import { bundledUrl, clipsFor, loadTakes, manifestUrls, takesFromManifest, warmTakes, type AudioSet } from './clips';
 
 const manifest = {
   artifacts: [
@@ -18,34 +18,46 @@ test('manifest artifacts become absolute URLs by job key', () => {
   expect(takesFromManifest(null).size).toBe(0);
 });
 
-test('plays the platform recording when there is one, else the bundled one', () => {
-  const takes = takesFromManifest(manifest);
-  expect(resolveClip('hello', 'zh', takes)).toEqual({
-    url: 'https://api.freeappstore.online/v1/apps/sayback/generation/artifacts/job1?v=abc',
-    source: 'community',
-  });
-  expect(resolveClip('hello', 'en', takes)).toEqual({ url: bundledUrl('hello', 'en'), source: 'bundled' });
+const sets: AudioSet[] = [
+  { id: 'zh-best', language: 'zh', label: 'Best', communitySet: 'set-1' },
+  { id: 'zh-lower', language: 'zh', label: 'Lower', communitySet: 'set-2' },
+  { id: 'en-best', language: 'en', label: 'English', communitySet: '' },
+];
+
+test('tries the platform sets of the language best first, then the bundled recording', () => {
+  const takes = new Map([
+    ['zh-best', takesFromManifest({ artifacts: [{ key: 'hello-zh', url: '/a/best' }] })],
+    ['zh-lower', takesFromManifest({ artifacts: [{ key: 'hello-zh', url: '/a/lower' }, { key: 'bye-zh', url: '/a/bye' }] })],
+  ]);
+  expect(clipsFor('hello', 'zh', takes, sets)).toEqual([
+    { url: 'https://api.freeappstore.online/a/best', kind: 'platform', label: 'Best (platform)' },
+    { url: 'https://api.freeappstore.online/a/lower', kind: 'platform', label: 'Lower (platform)' },
+    { url: bundledUrl('hello', 'zh'), kind: 'bundled', label: 'bundled recording' },
+  ]);
+  expect(clipsFor('bye', 'zh', takes, sets).map((c) => c.label)).toEqual(['Lower (platform)', 'bundled recording']);
+  expect(clipsFor('hello', 'en', takes, sets)).toEqual([{ url: bundledUrl('hello', 'en'), kind: 'bundled', label: 'bundled recording' }]);
   expect(bundledUrl('hello', 'en')).toBe('/audio/en-zh-v1/hello-en.m4a');
 });
 
-test('only languages with a recorded set id have a manifest URL', () => {
-  expect(manifestUrls({ en: { communitySet: '' }, zh: { communitySet: 'set-1' } })).toEqual([
-    'https://api.freeappstore.online/v1/apps/sayback/generation/sets/set-1/manifest',
+test('only sets with a platform set id have a manifest URL', () => {
+  expect(manifestUrls(sets)).toEqual([
+    { id: 'zh-best', url: 'https://api.freeappstore.online/v1/apps/sayback/generation/sets/set-1/manifest' },
+    { id: 'zh-lower', url: 'https://api.freeappstore.online/v1/apps/sayback/generation/sets/set-2/manifest' },
   ]);
 });
 
 test('a manifest that cannot be fetched leaves no platform recordings', async () => {
   const fetcher = vi.fn().mockRejectedValue(new Error('offline'));
-  expect((await loadTakes(fetcher as unknown as typeof fetch, ['https://x.test/manifest'])).size).toBe(0);
+  expect((await loadTakes(fetcher as unknown as typeof fetch, [{ id: 'a', url: 'https://x.test/manifest' }])).size).toBe(0);
 });
 
 test('loads the manifest, and warming fetches each wanted recording once', async () => {
   const fetcher = vi.fn(async (url: string) =>
     url.endsWith('/manifest') ? new Response(JSON.stringify(manifest)) : new Response('audio'),
   );
-  const takes = await loadTakes(fetcher as unknown as typeof fetch, ['https://x.test/manifest']);
-  expect(takes.size).toBe(2);
+  const takes = await loadTakes(fetcher as unknown as typeof fetch, [{ id: 'a', url: 'https://x.test/manifest' }]);
+  expect(takes.get('a')?.size).toBe(2);
   expect(fetcher).toHaveBeenCalledTimes(1);
-  await warmTakes(takes, new Set(takes.keys()), fetcher as unknown as typeof fetch);
+  await warmTakes(takes, new Set(['hello-zh', 'goodbye-en']), fetcher as unknown as typeof fetch);
   expect(fetcher).toHaveBeenCalledTimes(3);
 });

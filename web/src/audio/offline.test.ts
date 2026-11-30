@@ -16,7 +16,7 @@ function fakeStore(saved: string[] = []) {
 }
 
 test('wants the platform recording where there is one, else the bundled one', () => {
-  const wanted = wantedClips(new Map([['a-zh', 'https://api.test/x?v=1']]), entries);
+  const wanted = wantedClips(new Map([['zh-kokoro-yunxi', new Map([['a-zh', 'https://api.test/x?v=1']])]]), entries);
   expect(wanted).toEqual([
     { url: '/audio/en-zh-v1/a-en.m4a', cache: BUNDLED_CACHE },
     { url: 'https://api.test/x?v=1', cache: COMMUNITY_CACHE },

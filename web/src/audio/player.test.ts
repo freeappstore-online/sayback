@@ -168,3 +168,26 @@ test('awaitCommand: after the practice pause the player emits practiced and not 
   expect(ended).not.toHaveBeenCalled();
   expect(states.at(-1)).toBe('Listening');
 });
+
+// sayback#25: platform best first, then the bundled file, then the browser's own voice.
+test('falls through unreachable recordings to the browser voice, reporting each source', async () => {
+  const spoken: { text: string; lang: string; rate: number }[] = [];
+  const synth = {
+    getVoices: () => [{ name: 'Tingting', lang: 'zh-CN' }],
+    cancel: vi.fn(), pause: vi.fn(), resume: vi.fn(),
+    speak: vi.fn((u: { text: string; lang: string; rate: number; onend?: () => void }) => { spoken.push({ text: u.text, lang: u.lang, rate: u.rate }); setTimeout(() => u.onend?.(), 10); }),
+  };
+  vi.stubGlobal('speechSynthesis', synth);
+  vi.stubGlobal('SpeechSynthesisUtterance', class { text: string; lang = ''; rate = 1; voice?: unknown; onend?: () => void; onerror?: () => void; constructor(t: string) { this.text = t; } });
+  const p = new Player(), sources: string[] = [];
+  p.takes = new Map([['zh-kokoro-yunxi', new Map([['hello-zh', 'https://api.test/zh']])]]);
+  const done = p.playSequence(entry(), { reverse: true, steps: [{ side: 'source', rate: 0.75, pauseAfter: 'none' }], thinkingPauseMs: 0, practicePauseMs: 0, onSource: (s) => sources.push(`${s.kind}:${s.label}`) });
+  for (let i = 0; i < 2; i++) { await vi.waitFor(() => expect(played).toHaveLength(i + 1)); el().onerror?.(); }
+  await vi.waitFor(() => expect(spoken).toHaveLength(1));
+  expect(played).toEqual(['https://api.test/zh', '/audio/en-zh-v1/hello-zh.m4a']);
+  expect(spoken[0]).toEqual({ text: entry().zh, lang: 'zh-CN', rate: 0.75 });
+  expect(sources).toEqual(['platform:Kokoro v1.0 · zm_yunxi (platform)', 'bundled:bundled recording', 'browser:browser voice Tingting']);
+  await vi.advanceTimersByTimeAsync(10);
+  await done;
+  vi.unstubAllGlobals();
+});

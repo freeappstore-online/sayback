@@ -1,6 +1,6 @@
 ﻿import {test, expect, type Page} from '@playwright/test'; import {readFileSync} from 'node:fs';
 import {applyFilters} from './filters';
-const config=JSON.parse(readFileSync(new URL('../src/audio/config.json',import.meta.url),'utf8')) as {sets:Record<string,{communitySet:string}>};
+const config=JSON.parse(readFileSync(new URL('../src/audio/config.json',import.meta.url),'utf8')) as {sets:{communitySet:string}[]};
 // No test reaches the real platform: by default the manifests are empty, so the bundled recordings play.
 test.beforeEach(({page})=>page.route('**/v1/apps/sayback/generation/sets/*/manifest',route=>route.fulfill({json:{artifacts:[]},headers:{'access-control-allow-origin':'*'}})));
 test('recorded audio plays, filters and pauses at mobile size', async ({page})=>{
@@ -14,7 +14,7 @@ test('real audio advances through source, thinking, target and practice', async 
 
 // Platform recordings (sayback#2). The manifest and the recording are mocked, so these run once
 // the community-generation workflow has recorded the sets' ids in src/audio/config.json.
-const sets = Object.values(config.sets).filter((set) => set.communitySet);
+const sets = config.sets.filter((set) => set.communitySet);
 const artifact = 'https://api.freeappstore.online/v1/apps/sayback/generation/artifacts/job-hello-en?v=1';
 const cors = { 'access-control-allow-origin': '*' };
 
@@ -37,7 +37,7 @@ test.describe('platform recordings', () => {
     await fetched;
     await page.getByRole('button', { name: 'Play', exact: true }).click();
     await expect(page.locator('.status')).toHaveText('Speaking source');
-    await expect(page.locator('.source')).toHaveText('Audio: platform recording');
+    await expect(page.locator('.source')).toHaveText('Audio: Kokoro v1.0 · af_heart (platform)');
     await expect(page.locator('.status')).toHaveText('Speaking target', { timeout: 15000 });
     await expect(page.locator('.source')).toHaveText('Audio: bundled recording');
   });
@@ -50,6 +50,29 @@ test.describe('platform recordings', () => {
     await expect(page.locator('.status')).toHaveText('Think', { timeout: 15000 });
     await expect(page.locator('.source')).toHaveText('Audio: bundled recording');
   });
+
+  // sayback#25: with no platform recording and no bundled file, the browser's own voice speaks the text.
+  // The service worker would serve the precached bundled file past the route, so it is blocked here.
+  test.describe(() => { test.use({ serviceWorkers: 'block' }); test('falls back to the browser voice when no recording can be played', async ({ page }) => {
+    await mockPlatform(page, []);
+    await page.route('**/audio/en-zh-v1/hello-*.m4a', (route) => route.fulfill({ status: 404 }));
+    await page.addInitScript(() => {
+      const spoken: string[] = [];
+      (window as unknown as { __spoken: string[] }).__spoken = spoken;
+      Object.defineProperty(window, 'speechSynthesis', { value: {
+        // A plain object cannot be assigned as utterance.voice, so the mock offers none.
+        getVoices: () => [],
+        cancel() {}, pause() {}, resume() {},
+        speak(u: SpeechSynthesisUtterance) { spoken.push(`${u.lang}:${u.text}`); setTimeout(() => u.onend?.(new Event('end') as SpeechSynthesisEvent), 300); },
+      } });
+    });
+    await page.addInitScript(() => localStorage.setItem('fas:sayback:settings', JSON.stringify({ thinkingSec: 0, practiceSec: 0, delaySec: 0, maxPhrases: 1 })));
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Play', exact: true }).click();
+    await expect(page.locator('.source')).toHaveText('Audio: browser voice');
+    await expect(page.locator('.status')).toHaveText('Session complete: maximum phrases reached', { timeout: 15000 });
+    expect(await page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken)).toEqual(['en-US:Hello', 'zh-CN:你好']);
+  }); });
 });
 
 // Download all for offline (sayback#10): a recording that is not precached is saved by the Profile action and then plays offline.
