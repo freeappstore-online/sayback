@@ -1,4 +1,7 @@
-﻿import {test, expect} from '@playwright/test';
+﻿import {test, expect, type Page} from '@playwright/test'; import {readFileSync} from 'node:fs';
+const config=JSON.parse(readFileSync(new URL('../src/audio/config.json',import.meta.url),'utf8')) as {sets:Record<string,{communitySet:string}>};
+// No test reaches the real platform: by default the manifests are empty, so the bundled recordings play.
+test.beforeEach(({page})=>page.route('**/v1/apps/sayback/generation/sets/*/manifest',route=>route.fulfill({json:{artifacts:[]},headers:{'access-control-allow-origin':'*'}})));
 test('recorded audio plays, filters and pauses at mobile size', async ({page})=>{
  await page.goto('/'); await page.getByRole('button',{name:'food',exact:true}).click(); await expect(page.locator('.card')).toContainText('Water'); await expect(page.locator('.card')).toContainText('水');
  const response=page.waitForResponse(r=>r.url().includes('/audio/en-zh-v1/water-en.ogg') && r.ok()); await page.getByRole('button',{name:'Play',exact:true}).click(); await response; await expect(page.locator('.status')).toHaveText('Speaking source'); await page.getByRole('button',{name:'Pause',exact:true}).click(); await expect(page.getByRole('button',{name:'Resume'})).toBeVisible(); expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
@@ -6,4 +9,45 @@ test('recorded audio plays, filters and pauses at mobile size', async ({page})=>
 test('app shell, phrase pack and recordings reload offline', async ({page,context})=>{ await page.goto('/'); await page.evaluate(()=>navigator.serviceWorker.ready); await page.reload(); await context.setOffline(true); await page.reload(); await expect(page.getByRole('heading',{name:'Sayback'})).toBeVisible(); await expect(page.locator('.card')).toContainText('你好'); const status=await page.evaluate(async()=> (await fetch('/audio/en-zh-v1/hello-zh.ogg')).status); expect(status).toBe(200); });
 test('real audio advances through source, thinking, target and practice', async ({page})=>{
  await page.goto('/'); await page.locator('input[type=range]').nth(0).fill('1'); await page.locator('input[type=range]').nth(1).fill('1'); await page.getByRole('button',{name:'Play',exact:true}).click(); await expect(page.locator('.status')).toHaveText('Speaking source'); await expect(page.locator('.status')).toHaveText('Think', {timeout:10000}); await expect(page.locator('.status')).toHaveText('Speaking target', {timeout:10000}); await expect(page.locator('.status')).toHaveText('Practice aloud', {timeout:10000}); await expect(page.locator('.card')).toContainText('Good morning', {timeout:10000});
+});
+
+// Platform recordings (sayback#2). The manifest and the recording are mocked, so these run once
+// the community-generation workflow has recorded the sets' ids in src/audio/config.json.
+const sets = Object.values(config.sets).filter((set) => set.communitySet);
+const artifact = 'https://api.freeappstore.online/v1/apps/sayback/generation/artifacts/job-hello-en?v=1';
+const cors = { 'access-control-allow-origin': '*' };
+
+async function mockPlatform(page: Page, artifacts: unknown[]) {
+  await page.route('**/v1/apps/sayback/generation/sets/*/manifest', (route) =>
+    route.fulfill({ json: { artifacts }, headers: cors }),
+  );
+}
+
+test.describe('platform recordings', () => {
+  test.skip(sets.length === 0, 'no community job set ids recorded yet');
+
+  test('plays a platform recording when the manifest has one, else the bundled one', async ({ page }) => {
+    await mockPlatform(page, [{ key: 'hello-en', url: artifact }]);
+    await page.route(artifact, (route) =>
+      route.fulfill({ body: readFileSync(new URL('../public/audio/en-zh-v1/hello-en.ogg', import.meta.url)), contentType: 'audio/ogg', headers: cors }),
+    );
+    const fetched = page.waitForResponse((r) => r.url() === artifact && r.ok());
+    await page.goto('/');
+    await fetched;
+    await page.getByRole('button', { name: 'Play', exact: true }).click();
+    await expect(page.locator('.status')).toHaveText('Speaking source');
+    await expect(page.locator('.source')).toHaveText('Audio: platform recording');
+    await expect(page.locator('.status')).toHaveText('Speaking target', { timeout: 15000 });
+    await expect(page.locator('.source')).toHaveText('Audio: bundled recording');
+    await expect(page.locator('.notice')).toContainText('has not yet been reviewed');
+  });
+
+  test('falls back to the bundled recording when the platform file is unreachable', async ({ page }) => {
+    await mockPlatform(page, [{ key: 'hello-en', url: artifact }]);
+    await page.route(artifact, (route) => route.abort());
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Play', exact: true }).click();
+    await expect(page.locator('.status')).toHaveText('Think', { timeout: 15000 });
+    await expect(page.locator('.source')).toHaveText('Audio: bundled recording');
+  });
 });

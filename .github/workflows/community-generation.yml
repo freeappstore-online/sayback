@@ -1,0 +1,56 @@
+name: Community generation jobs
+
+# Queues every phrase recording as a community generation job (sayback#2). Signed-in users'
+# devices generate them with Kokoro, the platform verifies each upload, and the app plays the
+# accepted recording and falls back to the bundled one. Authenticates with this run's GitHub OIDC
+# token, accepted only from main of this repository. The first run creates the English and
+# Mandarin job sets, commits their ids to web/src/audio/config.json, and redeploys so the app can
+# read them. dry_run lists the jobs and calls nothing.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only list the jobs; create and send nothing
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: community-generation
+  cancel-in-progress: false
+
+jobs:
+  enqueue:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Queue phrase recordings
+        env:
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node scripts/community.mjs $DRY_RUN
+      - name: Commit the new job sets and redeploy
+        if: ${{ !cancelled() && !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet web/src/audio/config.json && exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git commit -qm "Register the phrase audio job sets
+
+          Refs #2" web/src/audio/config.json
+          git pull -q --rebase && git push -q
+          # A push with the workflow token starts no workflow, so deploy by hand.
+          gh workflow run deploy.yml --ref main

@@ -1,0 +1,7 @@
+{
+  "engine": "kokoro",
+  "sets": {
+    "en": { "language": "en", "voice": "af_heart", "communitySet": "" },
+    "zh": { "language": "zh", "voice": "zf_xiaobei", "communitySet": "" }
+  }
+}
