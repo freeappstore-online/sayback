@@ -185,17 +185,18 @@ html { touch-action: manipulation; }
 
 @layer components {
 .topbar-slot { display: contents; }
-.topbar-controls { display: flex; align-items: center; gap: 0.25rem; }
+.topbar-controls { display: flex; flex-wrap: nowrap; align-items: center; gap: 0.25rem; }
 .topbar-inline { display: none; gap: 0.25rem; }
 .topbar-progress { font-size: 0.8rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-/* The queue count has up to four digits now (1/1280): tighten the row on the narrowest phones. */
-@media (max-width: 380px) { .topbar-controls { gap: 0; } .topbar-progress { font-size: 0.72rem; margin-left: 0.15rem; } }
+@media (max-width: 380px) { .topbar-controls { gap: 0; } }
 .overflow-menu { position: relative; }
 .overflow-panel { position: absolute; right: 0; top: 100%; z-index: 60; display: flex; gap: 0.25rem; padding: 0.35rem; margin-top: 0.25rem; background: var(--popover); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: var(--shadow-lg); }
 /* On a phone the app name gives its room to the controls, so the bar stays on one row. */
 @media (max-width: 639px) {
   header:has(.topbar-slot) > div:first-child { display: none; }
-  header:has(.topbar-slot) { justify-content: flex-end; }
+  header:has(.topbar-slot) { justify-content: flex-end; flex-wrap: nowrap; }
+  /* The queue count and time left stay on wider screens only, so the bar never wraps. */
+  .topbar-progress { display: none; }
 }
 @media (min-width: 640px) {
   .topbar-inline { display: inline-flex; }
