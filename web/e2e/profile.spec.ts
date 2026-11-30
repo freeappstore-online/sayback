@@ -103,7 +103,7 @@ test('the Profile page is reachable by keyboard and Practice keeps its place', a
   await expect(card(page).locator('.english')).toHaveText(english!);
 
   // Browser Back returns to the same place too.
-  await page.getByRole('link', { name: 'Profile' }).click();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Profile' }).click();
   await page.goBack();
   await expect(card(page).locator('.english')).toHaveText(english!);
 });
@@ -114,12 +114,12 @@ test('playback stops when Profile opens', async ({ page }) => {
   await page.goto('/');
   await play(page);
   await expect(page.locator('.status')).toHaveText('Speaking source');
-  await page.getByRole('link', { name: 'Profile' }).click();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Profile' }).click();
   await expect(page.getByRole('heading', { name: 'Profile' })).toBeVisible();
   const states = await page.evaluate(() => (window as unknown as { __audio: HTMLMediaElement[] }).__audio.map((a) => a.paused));
   expect(states.length).toBeGreaterThan(0);
   expect(states.every(Boolean)).toBe(true);
-  await page.getByRole('link', { name: 'Practice' }).click();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Practice' }).click();
   await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible();
 });
 
@@ -153,7 +153,7 @@ test('the practice screen has no settings and Profile has them all', async ({ pa
   await expect(page.locator('input[type=range], input[type=number], input[type=checkbox]')).toHaveCount(0);
   await expect(page.getByLabel('Language direction')).toHaveCount(0);
   await expect(page.getByLabel('Loop the queue')).toHaveCount(0);
-  await page.getByRole('link', { name: 'Profile' }).click();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Profile' }).click();
   await expect(page.locator('.practice-settings input[type=range]')).toHaveCount(4);
   await expect(page.locator('.practice-settings input[type=number]')).toHaveCount(3);
   await expect(page.locator('.practice-settings input[type=checkbox]')).toHaveCount(5); // four plus the hands-free toggle (shown where the browser has speech recognition)
