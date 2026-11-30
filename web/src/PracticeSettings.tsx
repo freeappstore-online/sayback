@@ -3,8 +3,11 @@ import { useToast } from '@freeappstore/sdk/ui';
 import type { Settings } from './session';
 import { isRecognitionSupported, requestMicrophone } from './speech/recognizer';
 import type { CommandLangs } from './speech/commands';
+import { loadHistory, clearHistory } from './history';
+import { loadPack } from './data/packLoader';
 import { difficulties, topics, types } from './ui/filters';
 
+const pack = loadPack();
 const label = (value: string) => (value === 'all' ? 'All' : value);
 
 /** The Practice section of Profile. Every change is saved on this device as it is made. */
@@ -16,14 +19,16 @@ export function PracticeSettings({ settings, onChange }: { settings: Settings; o
   const s = settings;
   const supported = isRecognitionSupported();
   const [asking, setAsking] = useState(false);
-  // The microphone is requested here, when the mode is turned on, and not before.
-  const toggleHandsFree = async (on: boolean) => {
-    if (!on) { update({ handsFree: false }); return; }
+  const [history, setHistory] = useState(loadHistory);
+  // Both speech features share one microphone permission: it is requested when the first of them is turned on, and not before.
+  const toggleSpeech = async (key: 'handsFree' | 'checkPronunciation', on: boolean, name: string) => {
+    if (!on) { update({ [key]: false }); return; }
+    if (s.handsFree || s.checkPronunciation) { update({ [key]: true }); return; }
     setAsking(true);
     const granted = await requestMicrophone();
     setAsking(false);
-    if (granted) update({ handsFree: true });
-    else toast.show('Microphone access was refused, so hands-free mode stays off', { variant: 'error' });
+    if (granted) update({ [key]: true });
+    else toast.show(`Microphone access was refused, so ${name} stays off`, { variant: 'error' });
   };
   return (
     <section className="practice-settings" aria-labelledby="practice-heading">
@@ -51,20 +56,36 @@ export function PracticeSettings({ settings, onChange }: { settings: Settings; o
         <label className="field">Default difficulty<select value={s.defaultDifficulty} onChange={(e) => update({ defaultDifficulty: e.target.value })}>{difficulties.map((d) => <option key={d} value={d}>{label(d)}</option>)}</select></label>
         <label className="field">Default type<select value={s.defaultType} onChange={(e) => update({ defaultType: e.target.value })}>{types.map((t) => <option key={t} value={t}>{label(t)}</option>)}</select></label>
       </form>
-      <h3 id="handsfree-heading">Hands-free</h3>
+      <h3 id="speech-heading">Speech recognition</h3>
       {!supported ? (
-        <p data-testid="handsfree-unsupported">Hands-free mode needs speech recognition, which this browser does not provide (Firefox and some iOS versions do not). Sayback keeps moving on by itself here. Chrome, Edge and Safari on recent systems support it.</p>
+        <p data-testid="handsfree-unsupported">Hands-free mode and the pronunciation check need speech recognition, which this browser does not provide (Firefox and some iOS versions do not). Sayback keeps moving on by itself here. Chrome, Edge and Safari on recent systems support it.</p>
       ) : (
-        <form aria-labelledby="handsfree-heading" onSubmit={(e) => e.preventDefault()}>
-          <label className="check"><input type="checkbox" checked={s.handsFree} disabled={asking} onChange={(e) => void toggleHandsFree(e.target.checked)} /> Wait for a spoken command instead of moving on</label>
-          <p className="hint">Say Next, Again (or Repeat), Back (or Previous) or Stop; in Mandarin 下一个, 再来, 上一个 or 停. Sayback listens only after the practice pause, never while its own audio plays.</p>
+        <form aria-labelledby="speech-heading" onSubmit={(e) => e.preventDefault()}>
+          <p className="hint">Both options use the microphone, and only after the practice pause, never while Sayback's own audio plays. When both are on, Sayback checks your phrase first and then waits for your command.</p>
+          <h4 id="handsfree-heading">Hands-free</h4>
+          <label className="check"><input type="checkbox" checked={s.handsFree} disabled={asking} onChange={(e) => void toggleSpeech('handsFree', e.target.checked, 'hands-free mode')} /> Wait for a spoken command instead of moving on</label>
+          <p className="hint">Say Next, Again (or Repeat), Back (or Previous) or Stop; in Mandarin 下一个, 再来, 上一个 or 停.</p>
           {s.handsFree && <>
             <label className="field">Command languages<select value={s.commandLangs} onChange={(e) => update({ commandLangs: e.target.value as CommandLangs })}><option value="en">English</option><option value="zh">Mandarin</option><option value="both">English and Mandarin</option></select></label>
             <label className="field">Wait for a command (seconds, 0 = until you speak)<input type="number" min="0" max="120" step="1" value={s.commandTimeoutSec} onChange={(e) => update({ commandTimeoutSec: Math.min(120, Math.max(0, Math.floor(Number(e.target.value)) || 0)) })} /></label>
             <label className="field">When no command is heard<select value={s.onNoCommand} onChange={(e) => update({ onNoCommand: e.target.value as Settings['onNoCommand'] })}><option value="continue">Continue to the next phrase</option><option value="stop">Stop the session</option></select></label>
           </>}
-          <p className="hint" data-testid="handsfree-privacy">Privacy: in Chrome, speech recognition can send what the microphone hears to the browser vendor's servers. Sayback itself stores no audio and no transcripts.</p>
+          <h4 id="check-heading">Pronunciation check</h4>
+          <label className="check"><input type="checkbox" checked={s.checkPronunciation} disabled={asking} onChange={(e) => void toggleSpeech('checkPronunciation', e.target.checked, 'the pronunciation check')} /> Listen to me say the phrase and compare it</label>
+          <p className="hint">Sayback listens in the language of the target phrase and shows Match, Close or Missed, with the syllables or words that differed. It is a guide, not a grade: speech recognition mishears accents and tones, and Mandarin tones are matched loosely.</p>
+          {s.checkPronunciation && <>
+            <label className="check"><input type="checkbox" checked={s.replayMissed} onChange={(e) => update({ replayMissed: e.target.checked })} /> Replay a missed phrase once before moving on</label>
+            <label className="check"><input type="checkbox" checked={s.keepHistory} onChange={(e) => { update({ keepHistory: e.target.checked }); }} /> Keep the results of my last sessions on this device</label>
+          </>}
+          <p className="hint" data-testid="handsfree-privacy">Privacy: in Chrome, speech recognition can send what the microphone hears to the browser vendor's servers. Sayback itself stores no audio and no transcripts{s.keepHistory ? '; the session history keeps only counts and the names of phrases to practise again' : ''}.</p>
         </form>
+      )}
+      {history.length > 0 && (
+        <div data-testid="check-history">
+          <h4>Recent checked sessions</h4>
+          <ul>{history.map((h) => <li key={h.at}>{new Date(h.at).toLocaleString()}: {h.matched} matched, {h.close} close, {h.missed} missed{h.practise.length > 0 ? `. Practise again: ${h.practise.map((id) => pack.entries.find((e) => e.id === id)?.en ?? id).join(', ')}` : ''}</li>)}</ul>
+          <button type="button" onClick={() => { if (clearHistory()) setHistory([]); else toast.show('Could not clear the history', { variant: 'error' }); }}>Clear history</button>
+        </div>
       )}
     </section>
   );

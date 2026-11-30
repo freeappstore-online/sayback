@@ -38,6 +38,12 @@ export type Settings = {
   commandTimeoutSec: number;
   /** What to do when no command is heard in time. */
   onNoCommand: 'continue' | 'stop';
+  /** Pronunciation check: after the practice pause, listen to the learner say the target phrase (sayback#8). */
+  checkPronunciation: boolean;
+  /** Replay a missed phrase once before moving on. */
+  replayMissed: boolean;
+  /** Keep the results of the last few checked sessions on this device. */
+  keepHistory: boolean;
 };
 
 export const defaultSettings: Settings = {
@@ -60,6 +66,9 @@ export const defaultSettings: Settings = {
   commandLangs: 'both',
   commandTimeoutSec: 15,
   onNoCommand: 'continue',
+  checkPronunciation: false,
+  replayMissed: false,
+  keepHistory: false,
 };
 
 const number = (v: unknown, min: number, max: number, fallback: number, whole = false) =>
@@ -91,6 +100,9 @@ export function normalizeSettings(raw: unknown): Settings {
     commandLangs: option(r.commandLangs, commandLangOptions, d.commandLangs) as CommandLangs,
     commandTimeoutSec: number(r.commandTimeoutSec, 0, 120, d.commandTimeoutSec, true),
     onNoCommand: option(r.onNoCommand, ['continue', 'stop'], d.onNoCommand) as Settings['onNoCommand'],
+    checkPronunciation: flag(r.checkPronunciation, d.checkPronunciation),
+    replayMissed: flag(r.replayMissed, d.replayMissed),
+    keepHistory: flag(r.keepHistory, d.keepHistory),
   };
 }
 

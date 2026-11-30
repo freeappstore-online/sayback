@@ -96,6 +96,12 @@ export class Player extends EventTarget {
    if (token === this.generation) this.dispatchEvent(new CustomEvent('error', { detail: e instanceof Error ? e.message : String(e) }));
   }
  }
+ /** After `practiced`: wait `ms` (pausable, cancelled by stop) and then emit `ended`, as the delay after the practice pause does. */
+ async endAfter(ms: number) {
+  const token = this.generation;
+  if (ms > 0) { await this.wait(ms, token); if (token !== this.generation) return; }
+  this.emit('ended');
+ }
  pause() {
   if (this.paused) return;
   this.paused = true;

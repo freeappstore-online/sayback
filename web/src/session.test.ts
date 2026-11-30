@@ -60,3 +60,8 @@ test('hands-free mode is off by default and its settings are read back or repair
   expect(normalizeSettings({ handsFree: true, commandLangs: 'zh', commandTimeoutSec: 30, onNoCommand: 'stop' })).toMatchObject({ handsFree: true, commandLangs: 'zh', commandTimeoutSec: 30, onNoCommand: 'stop' });
   expect(normalizeSettings({ handsFree: 'yes', commandLangs: 'fr', commandTimeoutSec: -4, onNoCommand: 'quit' })).toMatchObject({ handsFree: false, commandLangs: 'both', commandTimeoutSec: 0, onNoCommand: 'continue' });
 });
+
+test('the pronunciation check settings are off by default and validated', () => {
+  expect(defaultSettings).toMatchObject({ checkPronunciation: false, replayMissed: false, keepHistory: false });
+  expect(normalizeSettings({ checkPronunciation: true, replayMissed: 'yes', keepHistory: true })).toMatchObject({ checkPronunciation: true, replayMissed: false, keepHistory: true });
+});

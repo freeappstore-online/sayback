@@ -1,9 +1,14 @@
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import { loadTakes, warmTakes, type ClipSource } from './audio/clips'; import { loadPack } from './data/packLoader'; import { difficulties, filterEntries, topics, types } from './ui/filters'; import { Player } from './audio/player';
-import { listenForCommand } from './speech/listener'; import { commandWords, type Command } from './speech/commands'; import { isRecognitionSupported } from './speech/recognizer';
+import { listenForCommand, listenForPhrase, type PhraseListener } from './speech/listener'; import type { CheckResult, Level } from './speech/compare'; import { addSession } from './history'; import { commandWords, type Command } from './speech/commands'; import { isRecognitionSupported } from './speech/recognizer';
 import { buildOrder, formatClock, stopMessages, stopReason, type Settings } from './session';
 const pack = loadPack();
 const TICK_MS = 250;
+/** How long after the practice pause the check keeps listening for the end of the phrase. */
+const CHECK_GRACE_MS = 2500;
+type CheckView = CheckResult & { id: string; replayed: boolean };
+type Summary = { matched: number; close: number; missed: number; practise: string[] };
+const levelLabel: Record<Level, string> = { match: 'Match', close: 'Close', missed: 'Missed' };
 /** Where the learner is in the queue. App owns it, so it survives a visit to Profile. */
 export type Position = { topic: string; difficulty: string; type: string; index: number };
 
@@ -12,7 +17,8 @@ export default function Practice({settings,position,setPosition}:{settings:Setti
  const setTopic=(v:string)=>setPosition(p=>({...p,topic:v})), setDifficulty=(v:string)=>setPosition(p=>({...p,difficulty:v})), setType=(v:string)=>setPosition(p=>({...p,type:v})), setIndex=(v:number)=>setPosition(p=>({...p,index:v}));
  const [targetSpoken,setTargetSpoken]=useState(false);
  const [status,setStatus]=useState('Ready'), [running,setRunning]=useState(false), [paused,setPaused]=useState(false), [source,setSource]=useState<ClipSource|null>(null);
- const [listening,setListening]=useState(false);
+ const [listening,setListening]=useState<null|'command'|'phrase'>(null);
+ const [result,setResult]=useState<CheckView|null>(null), [summary,setSummary]=useState<Summary|null>(null), [checkNote,setCheckNote]=useState<string|null>(null);
  const [progress,setProgress]=useState({completed:0,leftMs:null as number|null});
  const player=useRef(new Player()).current; const queue=filterEntries(pack.entries,topic,difficulty,type); const current=queue[index];
  const { reverse, maxPhrases, showPinyin, hideTarget } = settings;
@@ -22,6 +28,8 @@ export default function Practice({settings,position,setPosition}:{settings:Setti
  // The running session: play order (queue indices), position in it, phrases finished, time left.
  // Hands-free: the running command listener, whether the session is waiting for a command, and the latest handlers.
  const listener=useRef<{cancel:()=>void}|null>(null), awaiting=useRef(false), advance=useRef(()=>{}), latest=useRef({command:(_c:Command)=>{},timeout:()=>{},failed:()=>{}});
+ // The pronunciation check (sayback#8) for the phrase being practised, and the phrases checked so far this session.
+ const check=useRef({evaluation:null as Promise<CheckView>|null,state:'idle' as 'idle'|'listening'|'done'|'failed',listener:null as PhraseListener|null,alts:[] as string[],atEnd:false,grace:undefined as ReturnType<typeof setTimeout>|undefined,token:0,replayed:false,records:new Map<string,Level>()});
  const session=useRef({order:[] as number[],cursor:0,completed:0,plays:0,leftMs:null as number|null,expired:false});
 
  useEffect(()=>{ let on=true; void loadTakes().then(t=>{if(on){player.takes=t;void warmTakes(t);}}); return ()=>{on=false;}; },[player]);
@@ -40,8 +48,14 @@ export default function Practice({settings,position,setPosition}:{settings:Setti
    go(s.order[s.cursor]);
   };
   advance.current=ended;
-  const practiced=()=>{ if(active.current)beginListening(); };
-  const error=(e:Event)=>{stopListening(); awaiting.current=false; active.current=false; setRunning(false); setPaused(false); setStatus((e as CustomEvent<string>).detail);};
+  const practiced=()=>{
+   if(!active.current)return; const c=check.current;
+   // The check comes first; the command (hands-free) is listened for after it.
+   if(c.state==='listening'){ c.atEnd=true; setStatus('Checking your phrase'); c.grace=setTimeout(settleCheck,CHECK_GRACE_MS); }
+   else if(c.state==='done'){ const t=c.token; void c.evaluation?.then(v=>{ if(t===c.token&&active.current)decide(v); }); }
+   else afterCheck();
+  };
+  const error=(e:Event)=>{resetCheck();stopListening(); awaiting.current=false; active.current=false; setRunning(false); setPaused(false); setStatus((e as CustomEvent<string>).detail);};
   player.addEventListener('ended',ended); player.addEventListener('practiced',practiced); player.addEventListener('error',error);
   return ()=>{ player.removeEventListener('ended',ended); player.removeEventListener('practiced',practiced); player.removeEventListener('error',error); stopListening(); player.stop(); };
  },[player]);
@@ -68,31 +82,67 @@ export default function Practice({settings,position,setPosition}:{settings:Setti
  },[player]);
 
  function run(i:number){
-  const e=items.current[i]; if(!e)return; const s=live.current; setTargetSpoken(false); stopListening(); awaiting.current=false;
+  const e=items.current[i]; if(!e)return; const s=live.current; setTargetSpoken(false); stopListening(); awaiting.current=false; resetCheck();
   void player.playSequence(e,{reverse:s.reverse,rate:s.playbackRate,thinkingPauseMs:s.thinkingSec*1000,practicePauseMs:s.practiceSec*1000,
    // No wait after the phrase that ends the session.
-   delayMs:()=>session.current.expired||(s.maxPhrases>0&&session.current.completed+1>=s.maxPhrases)?0:live.current.delaySec*1000,
-   // Wait for a spoken command after the last repeat, unless this phrase ends the session. Not while audio plays: listening starts only after the practice pause.
-   awaitCommand:()=>live.current.handsFree&&isRecognitionSupported()&&session.current.plays+1>=live.current.repeatCount&&!session.current.expired&&!(live.current.maxPhrases>0&&session.current.completed+1>=live.current.maxPhrases),
-   onState:(state)=>{setStatus(state);if(state==='Practice aloud')setTargetSpoken(true);},onSource:setSource});
+   delayMs,
+   // After the last repeat the app takes over: it checks the pronunciation and/or waits for a spoken command. Not while audio plays: listening starts with the practice pause.
+   awaitCommand:()=>session.current.plays+1>=live.current.repeatCount&&(checkOn()||wantsCommand()),
+   onState:(state)=>{setStatus(state);if(state==='Practice aloud'){setTargetSpoken(true);if(checkOn()&&session.current.plays+1>=live.current.repeatCount)startCheck();}},onSource:setSource});
  }
- function go(i:number){ session.current.plays=0; setIndex(i); run(i); }
- function stopListening(){ listener.current?.cancel(); listener.current=null; setListening(false); }
+ // No wait after the phrase that ends the session.
+ function delayMs(){ return session.current.expired||(live.current.maxPhrases>0&&session.current.completed+1>=live.current.maxPhrases)?0:live.current.delaySec*1000; }
+ function checkOn(){ return live.current.checkPronunciation&&isRecognitionSupported(); }
+ function wantsCommand(){ return live.current.handsFree&&isRecognitionSupported()&&!session.current.expired&&!(live.current.maxPhrases>0&&session.current.completed+1>=live.current.maxPhrases); }
+ function go(i:number){ session.current.plays=0; check.current.replayed=false; setIndex(i); run(i); }
+ function stopCheckListener(){ const c=check.current; if(c.listener){ if(!c.alts.length)c.alts=c.listener.heard(); c.listener.cancel(); c.listener=null; } setListening(l=>l==='phrase'?null:l); }
+ function resetCheck(){ const c=check.current; clearTimeout(c.grace); c.grace=undefined; stopCheckListener(); c.state='idle'; c.alts=[]; c.atEnd=false; c.evaluation=null; c.token++; }
+ function openCheckListener(){
+  const c=check.current; setListening('phrase');
+  c.listener=listenForPhrase({lang:live.current.reverse?'en-US':'zh-CN',
+   onFinal:alts=>{ c.listener=null; c.alts=alts; if(c.atEnd){ clearTimeout(c.grace); } settleCheck(); },
+   onError:()=>{ const atEnd=c.atEnd; clearTimeout(c.grace); stopCheckListener(); c.state='failed'; setCheckNote('Microphone unavailable: pronunciation check skipped'); if(atEnd&&active.current)afterCheck(); }});
+ }
+ function startCheck(){ const c=check.current; c.state='listening'; c.alts=[]; c.atEnd=false; openCheckListener(); }
+ // Compares what was heard with the phrase and shows the badge at once; the decision (replay, next) waits for the end of the practice pause.
+ function settleCheck(){
+  const c=check.current, t=c.token; clearTimeout(c.grace); stopCheckListener(); c.state='done';
+  const e=items.current[session.current.order[session.current.cursor]], zh=!live.current.reverse, alts=c.alts, replayed=c.replayed;
+  if(!e)return;
+  c.evaluation=import('./speech/compare').then(m=>({id:e.id,replayed,...m.checkPhrase(zh?'zh':'en',{text:zh?e.zh:e.en,pinyin:e.pinyin},alts)}));
+  void c.evaluation.then(v=>{ if(t!==c.token)return; setResult(v); c.records.set(v.id,v.level); if(c.atEnd&&active.current)decide(v); });
+ }
+ function decide(v:CheckView){
+  const c=check.current; c.atEnd=false;
+  // A missed phrase is replayed once before moving on, when asked for.
+  if(v.level==='missed'&&live.current.replayMissed&&!c.replayed&&!session.current.expired){ c.replayed=true; setStatus('Replaying the phrase'); run(session.current.order[session.current.cursor]); return; }
+  afterCheck();
+ }
+ // Then the spoken command (hands-free), or on to the next phrase after the usual delay.
+ function afterCheck(){ if(wantsCommand())beginListening(); else { setStatus('Next phrase soon'); void player.endAfter(delayMs()); } }
+ function stopListening(){ listener.current?.cancel(); listener.current=null; setListening(l=>l==='command'?null:l); }
  function beginListening(){
-  stopListening(); awaiting.current=true; setListening(true);
+  stopListening(); awaiting.current=true; setListening('command'); setStatus('Listening');
   const s=live.current;
   listener.current=listenForCommand({langs:s.commandLangs,timeoutMs:s.commandTimeoutSec*1000,onCommand:c=>latest.current.command(c),onTimeout:()=>latest.current.timeout(),onError:()=>latest.current.failed()});
  }
- function finish(message:string){ stopListening(); awaiting.current=false; active.current=false; pausedRef.current=false; setRunning(false); setPaused(false); setStatus(message); }
+ function finish(message:string){
+  resetCheck(); const records=[...check.current.records]; check.current.records=new Map();
+  if(records.length){
+   const count=(l:Level)=>records.filter(([,v])=>v===l).length, practise=records.filter(([,v])=>v==='missed').map(([id])=>id), s={matched:count('match'),close:count('close'),missed:count('missed'),practise};
+   setSummary(s); if(live.current.keepHistory)addSession({at:new Date().toISOString(),...s});
+  }
+  stopListening(); awaiting.current=false; active.current=false; pausedRef.current=false; setRunning(false); setPaused(false); setStatus(message); }
  function stop(){ player.stop(); finish('Stopped'); }
- function pause(){ stopListening(); player.pause(); pausedRef.current=true; setPaused(true); }
- function resume(){ player.resume(); if(awaiting.current&&active.current)beginListening(); pausedRef.current=false; setPaused(false); }
+ function pause(){ stopListening(); const c=check.current; if(c.state==='listening'){ clearTimeout(c.grace); stopCheckListener(); } player.pause(); pausedRef.current=true; setPaused(true); }
+ function resume(){ player.resume(); const c=check.current; if(c.state==='listening'){ if(c.atEnd)settleCheck(); else openCheckListener(); } if(awaiting.current&&active.current)beginListening(); pausedRef.current=false; setPaused(false); }
  function change(fn:()=>void){ stop(); setIndex(0); fn(); }
  function start(){
   if(!current)return;
   const minutes=live.current.sessionMinutes;
   session.current={order:buildOrder(items.current.length,index,live.current.shuffle),cursor:0,completed:0,plays:0,leftMs:minutes>0?minutes*60000:null,expired:false};
-  setProgress({completed:0,leftMs:session.current.leftMs});
+  setProgress({completed:0,leftMs:session.current.leftMs}); setSummary(null); setResult(null); setCheckNote(null); check.current.records=new Map(); check.current.replayed=false;
+  if(live.current.checkPronunciation)void import('./speech/compare');
   active.current=true; pausedRef.current=false; setRunning(true); setPaused(false); run(index);
  }
  // Jump within the running session by `delta` places in play order (0 replays the phrase).
@@ -119,8 +169,11 @@ export default function Practice({settings,position,setPosition}:{settings:Setti
   <section aria-label="Filters"><div className="row"><label>Difficulty <select value={difficulty} onChange={e=>change(()=>setDifficulty(e.target.value))}>{difficulties.map(d=><option key={d} value={d}>{d==='all'?'All':d}</option>)}</select></label><label>Type <select value={type} onChange={e=>change(()=>setType(e.target.value))}>{types.map(t=><option key={t} value={t}>{t==='all'?'All':t}</option>)}</select></label></div><div className="chips" aria-label="Topic">{topics.map(t=><button key={t} aria-pressed={topic===t} onClick={()=>change(()=>setTopic(t))}>{t}</button>)}</div></section>
   <section className="card" aria-live="polite"><div className="row"><strong>NOW PLAYING</strong><span>{queue.length ? index+1 : 0} / {queue.length}</span></div>{current ? <>{(!reverse||!veiled)&&<p className="english">{current.en}</p>}{(reverse||!veiled)&&<><p className="chinese">{current.zh}</p>{showPinyin&&<p>{current.pinyin}</p>}</>}{veiled&&<p>Target hidden until it has been spoken.</p>}</> : <p>No entries match these filters.</p>}
    {running&&<p className="progress">Phrase {shown}{maxPhrases>0?` of ${maxPhrases}`:''}{progress.leftMs!==null?` - ${formatClock(progress.leftMs)} left`:''}</p>}
-   {listening&&<p className="listening" data-testid="listening"><span className="dot" aria-hidden="true"/>Listening. Say: {commandWords(settings.commandLangs).join(', ')}</p>}
+   {listening&&<p className="listening" data-testid="listening"><span className="dot" aria-hidden="true"/>{listening==='phrase'?'Listening. Say the phrase aloud':`Listening. Say: ${commandWords(settings.commandLangs).join(', ')}`}</p>}
+   {result&&<div className="check" data-testid="check-result" data-level={result.level}><strong>{pack.entries.find(e=>e.id===result.id)?.[settings.reverse?'en':'zh']}</strong> <span className="badge">{result.heard?levelLabel[result.level]:'Nothing heard'}</span>{result.replayed&&<span> (after a replay)</span>}{result.heard&&<p>Heard: {result.heard}</p>}{result.diffs.length>0&&<p>Differs: {result.diffs.map(d=>`${d.text}${d.kind==='tone'?' (tone)':d.kind==='missing'?' (missing)':''}`).join(', ')}</p>}<p className="hint">A guide only: speech recognition can mishear you.</p></div>}
+   {checkNote&&<p role="status" className="hint">{checkNote}</p>}
    <p className="status">{status}</p>{source&&<p className="source" data-source={source}>Audio: {source==='community'?'platform recording':'bundled recording'}</p>}</section>
+  {summary&&<section className="card summary" aria-label="Pronunciation summary" data-testid="check-summary"><h2>Pronunciation check</h2><p>{summary.matched} matched, {summary.close} close, {summary.missed} missed. A guide, not a grade.</p>{summary.practise.length>0&&<p>Practise again: {summary.practise.map(id=>pack.entries.find(e=>e.id===id)?.en).join(', ')}</p>}</section>}
   <section aria-label="Playback"><div className="controls"><button onClick={()=>move(-1)} disabled={!current} aria-label="Previous">Previous</button>{!running?<button className="primary" onClick={start} disabled={!current}>Play</button>:<button className="primary" onClick={paused?resume:pause}>{paused?'Resume':'Pause'}</button>}<button onClick={()=>{if(active.current)move(0);else start();}} disabled={!current}>Replay</button><button onClick={()=>move(1)} disabled={!current} aria-label="Next">Next</button><button onClick={stop}>Stop</button></div>
   </section>
   <section><h2>Queue</h2><ol>{queue.map((e,i)=><li key={e.id}><button className={i===index?'selected':''} onClick={()=>choose(i)}><span>{reverse?e.zh:e.en}</span>{!hideTarget&&<span>{reverse?e.en:e.zh}</span>}</button></li>)}</ol></section><footer>Phrase pack v{pack.version} - <a href="https://freeappstore.online">FreeAppStore</a></footer></div>;

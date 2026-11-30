@@ -44,6 +44,16 @@ Run it again after adding pack entries. A different voice is a different set: cl
 The bundled recordings stay as the fallback; their folder and format (AAC in MP4, `.m4a`) are named once, in
 `bundledUrl` in `web/src/audio/clips.ts`.
 
+## Pronunciation check
+
+Optional (Profile > Practice > Speech recognition), off by default. After the target phrase has played, Sayback
+listens with the browser's `SpeechRecognition` (`zh-CN` or `en-US`, matching the target) during the practice pause
+(plus 2.5 s) and shows Match, Close or Missed with the syllables or words that differed. It is a guide, not a grade.
+Comparison is `web/src/speech/compare.ts`: Mandarin by characters, then by toned pinyin (the pack's pinyin for the
+expected side, [pinyin-pro](https://github.com/zh-lx/pinyin-pro) (MIT) for the transcript, loaded only when the
+check is used), with neutral-tone, 3+3, 不 and 一 sandhi allowances; English by normalised words. Recognition accuracy
+on real devices has not been verified.
+
 ## Develop
 
 ```bash
