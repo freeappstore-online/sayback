@@ -5,6 +5,7 @@ import { isRecognitionSupported, requestMicrophone } from './speech/recognizer';
 import type { CommandLangs } from './speech/commands';
 import { loadHistory, clearHistory } from './history';
 import { loadPack } from './data/packLoader';
+import { PatternSettings } from './PatternSettings';
 import { IconButton } from './ui/IconButton';
 import { TrashIcon } from './ui/icons';
 import { difficulties, topics, types } from './ui/filters';
@@ -43,6 +44,7 @@ export function PracticeSettings({ settings, onChange }: { settings: Settings; o
             <option value="zh-en">Mandarin to English</option>
           </select>
         </label>
+        <PatternSettings settings={s} update={update} />
         <label className="field">Thinking pause: {s.thinkingSec}s<input type="range" min="0" max="5" value={s.thinkingSec} onChange={(e) => update({ thinkingSec: Number(e.target.value) })} /></label>
         <label className="field">Practice pause: {s.practiceSec}s<input type="range" min="0" max="10" value={s.practiceSec} onChange={(e) => update({ practiceSec: Number(e.target.value) })} /></label>
         <label className="field">Delay between phrases: {s.delaySec}s<input type="range" min="0" max="10" value={s.delaySec} onChange={(e) => update({ delaySec: Number(e.target.value) })} /></label>

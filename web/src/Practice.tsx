@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 
 import { createPortal } from 'react-dom';
 import { loadTakes, warmTakes, type ClipSource } from './audio/clips'; import { loadPack } from './data/packLoader'; import { filterEntries } from './ui/filters'; import { IconButton } from './ui/IconButton'; import { OverflowMenu } from './ui/OverflowMenu'; import { FilterSheet, activeFilters } from './ui/FilterSheet'; import { FilterIcon, NextIcon, PauseIcon, PlayIcon, PreviousIcon, ReplayIcon, StopIcon } from './ui/icons'; import { Player } from './audio/player';
 import { listenForCommand, listenForPhrase, type PhraseListener } from './speech/listener'; import type { CheckResult, Level } from './speech/compare'; import { addSession } from './history'; import { commandWords, type Command } from './speech/commands'; import { isRecognitionSupported } from './speech/recognizer';
+import { stepsFor } from './audio/pattern';
 import { buildOrder, formatClock, stopMessages, stopReason, type Settings } from './session';
 const pack = loadPack();
 const TICK_MS = 250;
@@ -56,6 +57,8 @@ export default function Practice({settings,position,setPosition,controls}:{setti
    // The check comes first; the command (hands-free) is listened for after it.
    if(c.state==='listening'){ c.atEnd=true; setStatus('Checking your phrase'); c.grace=setTimeout(settleCheck,CHECK_GRACE_MS); }
    else if(c.state==='done'){ const t=c.token; void c.evaluation?.then(v=>{ if(t===c.token&&active.current)decide(v); }); }
+   // A pattern without a practice pause: the check listens after the last step.
+   else if(c.state==='idle'&&checkOn()){ startCheck(); c.atEnd=true; setStatus('Checking your phrase'); c.grace=setTimeout(settleCheck,Math.max(CHECK_GRACE_MS,live.current.practiceSec*1000)); }
    else afterCheck();
   };
   const error=(e:Event)=>{resetCheck();stopListening(); awaiting.current=false; active.current=false; setRunning(false); setPaused(false); setStatus((e as CustomEvent<string>).detail);};
@@ -86,12 +89,14 @@ export default function Practice({settings,position,setPosition,controls}:{setti
 
  function run(i:number){
   const e=items.current[i]; if(!e)return; const s=live.current; setTargetSpoken(false); stopListening(); awaiting.current=false; resetCheck();
-  void player.playSequence(e,{reverse:s.reverse,rate:s.playbackRate,thinkingPauseMs:s.thinkingSec*1000,practicePauseMs:s.practiceSec*1000,
+  void player.playSequence(e,{reverse:s.reverse,steps:stepsFor(s.patternId,s.customSteps),rate:s.playbackRate,thinkingPauseMs:s.thinkingSec*1000,practicePauseMs:s.practiceSec*1000,
    // No wait after the phrase that ends the session.
    delayMs,
    // After the last repeat the app takes over: it checks the pronunciation and/or waits for a spoken command. Not while audio plays: listening starts with the practice pause.
    awaitCommand:()=>session.current.plays+1>=live.current.repeatCount&&(checkOn()||wantsCommand()),
-   onState:(state)=>{setStatus(state);if(state==='Practice aloud'){setTargetSpoken(true);if(checkOn()&&session.current.plays+1>=live.current.repeatCount)startCheck();}},onSource:setSource});
+   onState:(state)=>{setStatus(state);if(state==='Speaking target')setTargetSpoken(true);if(state==='Practice aloud'&&check.current.state==='idle'&&checkOn()&&session.current.plays+1>=live.current.repeatCount)startCheck();},
+   // A pattern with more steps after its first practice pause: the check ends there, so it never listens while Sayback audio plays.
+   onPracticeEnd:(last)=>{ if(!last&&check.current.state==='listening')settleCheck(); },onSource:setSource});
  }
  // No wait after the phrase that ends the session.
  function delayMs(){ return session.current.expired||(live.current.maxPhrases>0&&session.current.completed+1>=live.current.maxPhrases)?0:live.current.delaySec*1000; }

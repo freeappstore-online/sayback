@@ -1,5 +1,5 @@
-import type { Entry } from '../data/packLoader'; import { bundledUrl, resolveClip, type ClipSource, type Takes } from './clips';
-export type Options = { reverse: boolean; /** Playback speed of the recordings, 1 is normal. */ rate?: number; thinkingPauseMs: number; practicePauseMs: number; /** Silence after the practice pause, read when it starts so the app can skip it before the last phrase. */ delayMs?: () => number; onState?: (state: string) => void; onSource?: (source: ClipSource) => void; /** Read after the practice pause: true to emit `practiced` and wait for the app (a spoken command) instead of the delay and `ended`. */ awaitCommand?: () => boolean };
+import type { Entry } from '../data/packLoader'; import { planSteps, presets, type Step } from './pattern'; import { bundledUrl, resolveClip, type ClipSource, type Takes } from './clips';
+export type Options = { reverse: boolean; /** The pattern to play (sayback#13); the listen-and-repeat preset when not given. */ steps?: Step[]; /** Called after a practice pause; `last` when no clip or pause follows. */ onPracticeEnd?: (last: boolean) => void; /** Playback speed of the recordings, 1 is normal. */ rate?: number; thinkingPauseMs: number; practicePauseMs: number; /** Silence after the practice pause, read when it starts so the app can skip it before the last phrase. */ delayMs?: () => number; onState?: (state: string) => void; onSource?: (source: ClipSource) => void; /** Read after the practice pause: true to emit `practiced` and wait for the app (a spoken command) instead of the delay and `ended`. */ awaitCommand?: () => boolean };
 export class Player extends EventTarget {
  takes: Takes = new Map();
  private generation = 0;
@@ -49,6 +49,7 @@ export class Player extends EventTarget {
    audio.onended = () => resolve();
    audio.onerror = () => reject(new Error(`Recording unavailable: ${entry.id} (${lang})`));
    if (url.startsWith('http')) audio.crossOrigin = 'anonymous'; else audio.removeAttribute('crossorigin');
+   audio.preservesPitch = true;
    audio.src = url;
    // Loading a source resets the rate to the default one, so set both.
    audio.defaultPlaybackRate = audio.playbackRate = this.rate;
@@ -68,18 +69,19 @@ export class Player extends EventTarget {
   this.rate = o.rate ?? 1;
   this.emit('playing');
   try {
-   o.onState?.('Speaking source');
-   await this.play(entry, o.reverse ? 'zh' : 'en', token, o.onSource);
-   if (token !== this.generation) return;
-   o.onState?.('Think');
-   await this.wait(o.thinkingPauseMs, token);
-   if (token !== this.generation) return;
-   o.onState?.('Speaking target');
-   await this.play(entry, o.reverse ? 'en' : 'zh', token, o.onSource);
-   if (token !== this.generation) return;
-   o.onState?.('Practice aloud');
-   await this.wait(o.practicePauseMs, token);
-   if (token !== this.generation) return;
+   const plan = planSteps(o.steps ?? presets[0].steps, { reverse: o.reverse, rate: o.rate ?? 1, thinkingMs: o.thinkingPauseMs, practiceMs: o.practicePauseMs });
+   for (const [i, a] of plan.entries()) {
+    if (a.kind === 'clip') {
+     this.rate = a.rate;
+     o.onState?.(a.side === 'source' ? 'Speaking source' : 'Speaking target');
+     await this.play(entry, a.lang, token, o.onSource);
+    } else {
+     o.onState?.(a.label);
+     await this.wait(a.ms, token);
+     if (token === this.generation && a.label === 'Practice aloud') o.onPracticeEnd?.(i === plan.length - 1);
+    }
+    if (token !== this.generation) return;
+   }
    if (o.awaitCommand?.()) {
     o.onState?.('Listening');
     this.emit('practiced');

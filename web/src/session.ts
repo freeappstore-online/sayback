@@ -1,11 +1,16 @@
 import { getPreference, setPreference } from '@freeappstore/sdk/persist';
 import { commandLangOptions, type CommandLangs } from './speech/commands';
+import { defaultPatternId, normalizeSteps, patternIds, presets, type Step } from './audio/pattern';
 import { difficulties, topics, types } from './ui/filters';
 
 /** Practice settings. One typed object, saved on this device from the Profile page (sayback#6). */
 export type Settings = {
   /** Play the target language first (Mandarin to English). */
   reverse: boolean;
+  /** The playback pattern: a preset id or `custom` (sayback#13). */
+  patternId: string;
+  /** The steps played when the pattern is `custom`. */
+  customSteps: Step[];
   /** Seconds of silence between the source and the target recording. */
   thinkingSec: number;
   /** Seconds left to repeat the target aloud. */
@@ -48,6 +53,8 @@ export type Settings = {
 
 export const defaultSettings: Settings = {
   reverse: false,
+  patternId: defaultPatternId,
+  customSteps: presets[0].steps,
   thinkingSec: 1,
   practiceSec: 3,
   delaySec: 1,
@@ -82,6 +89,8 @@ export function normalizeSettings(raw: unknown): Settings {
   const d = defaultSettings;
   return {
     reverse: flag(r.reverse, d.reverse),
+    patternId: option(r.patternId, patternIds, d.patternId),
+    customSteps: normalizeSteps(r.customSteps) ?? d.customSteps,
     thinkingSec: number(r.thinkingSec, 0, 5, d.thinkingSec),
     practiceSec: number(r.practiceSec, 0, 10, d.practiceSec),
     delaySec: number(r.delaySec, 0, 10, d.delaySec),
