@@ -12,7 +12,7 @@ const play = (page: Page) => page.getByRole('button', { name: 'Play', exact: tru
 
 /** Move focus with Tab until the element called `name` has it, then press Enter on it. */
 async function tabTo(page: Page, name: string) {
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 120; i++) {
     await page.keyboard.press('Tab');
     const label = await page.evaluate(() => document.activeElement?.getAttribute('aria-label') ?? document.activeElement?.textContent?.trim() ?? '');
     if (label === name) return;

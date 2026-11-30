@@ -24,7 +24,7 @@ export default function Practice({settings,position,setPosition,controls}:{setti
  const [listening,setListening]=useState<null|'command'|'phrase'>(null);
  const [result,setResult]=useState<CheckView|null>(null), [summary,setSummary]=useState<Summary|null>(null), [checkNote,setCheckNote]=useState<string|null>(null);
  const [progress,setProgress]=useState({completed:0,leftMs:null as number|null});
- const player=useRef(new Player()).current; const queue=filterEntries(pack.entries,topic,difficulty,type); const current=queue[index];
+ const [showMore,setShowMore]=useState(0); const player=useRef(new Player()).current; const queue=filterEntries(pack.entries,topic,difficulty,type); const current=queue[index];
  const { reverse, maxPhrases, showPinyin, hideTarget } = settings;
  // Everything the player's event handlers read lives in refs, so they never see a stale render.
  const live=useRef(settings); live.current=settings; const items=useRef(queue); items.current=queue;
@@ -171,6 +171,8 @@ export default function Practice({settings,position,setPosition,controls}:{setti
   failed:()=>{ player.stop(); finish('Microphone unavailable: hands-free stopped'); },
  };
  const shown=progress.completed+1;
+ // A large pack is listed 50 entries at a time (more on request), always including the current one.
+ const shownCount=Math.max(50+showMore,index+1);
  // Hidden only while a phrase is playing and its target has not been spoken yet.
  const veiled=hideTarget&&running&&!targetSpoken;
  const filtersOn=activeFilters({topic,difficulty,type});
@@ -192,5 +194,5 @@ export default function Practice({settings,position,setPosition,controls}:{setti
    {checkNote&&<p role="status" className="hint">{checkNote}</p>}
    <p className="status">{status}</p>{source&&<p className="source" data-source={source}>Audio: {source==='community'?'platform recording':'bundled recording'}</p>}</section>
   {summary&&<section className="card summary" aria-label="Pronunciation summary" data-testid="check-summary"><h2>Pronunciation check</h2><p>{summary.matched} matched, {summary.close} close, {summary.missed} missed. A guide, not a grade.</p>{summary.practise.length>0&&<p>Practise again: {summary.practise.map(id=>pack.entries.find(e=>e.id===id)?.en).join(', ')}</p>}</section>}
-  <section><h2>Queue</h2><ol>{queue.map((e,i)=><li key={e.id}><button className={i===index?'selected':''} onClick={()=>choose(i)}><span>{reverse?e.zh:e.en}</span>{!hideTarget&&<span>{reverse?e.en:e.zh}</span>}</button></li>)}</ol></section><footer>Phrase pack v{pack.version} - <a href="https://freeappstore.online">FreeAppStore</a></footer></div>;
+  <section><h2>Queue</h2><ol>{queue.slice(0,shownCount).map((e,i)=><li key={e.id}><button className={i===index?'selected':''} onClick={()=>choose(i)}><span>{reverse?e.zh:e.en}</span>{!hideTarget&&<span>{reverse?e.en:e.zh}</span>}</button></li>)}{queue.length>shownCount&&<li><button type="button" className="show-more" onClick={()=>setShowMore(n=>n+100)}>Show more ({queue.length-shownCount} more)</button></li>}</ol></section><footer>Phrase pack v{pack.version} - <a href="https://freeappstore.online">FreeAppStore</a></footer></div>;
 }

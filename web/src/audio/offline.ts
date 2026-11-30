@@ -29,7 +29,7 @@ export async function countSaved(wanted: Wanted[], store: CacheStorage = caches)
 export async function downloadAll(
   wanted: Wanted[],
   onProgress: (p: Progress) => void,
-  { fetcher = fetch, store = caches, parallel = 4 }: { fetcher?: typeof fetch; store?: CacheStorage; parallel?: number } = {},
+  { fetcher = fetch, store = caches, parallel = 8 }: { fetcher?: typeof fetch; store?: CacheStorage; parallel?: number } = {},
 ): Promise<Progress> {
   const todo: Wanted[] = [];
   for (const w of wanted) if (!(await store.match(w.url))) todo.push(w);

@@ -52,3 +52,26 @@ test.describe('platform recordings', () => {
     await expect(page.locator('.source')).toHaveText('Audio: bundled recording');
   });
 });
+
+// Download all for offline (sayback#10): a recording that is not precached is saved by the Profile action and then plays offline.
+test('Download all for offline saves the non-core recordings', async ({ page, context }) => {
+  test.setTimeout(300000);
+  await page.goto('/profile');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  const status = page.getByTestId('offline-status');
+  await expect(status).toContainText('recordings are saved on this device');
+  await page.getByRole('button', { name: 'Download all for offline' }).click();
+  await expect(status).toContainText(/^All \d+ recordings are saved/, { timeout: 240000 });
+  await context.setOffline(true);
+  const code = await page.evaluate(async () => (await fetch('/audio/en-zh-v1/where-is-the-nearest-subway-station-en.m4a')).status);
+  expect(code).toBe(200);
+  await context.setOffline(false);
+});
+
+test('the filters list the topics of the pack', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /^Filters/ }).click();
+  const topics = page.getByRole('dialog', { name: 'Filters' }).getByRole('group', { name: 'Topic' });
+  for (const name of ['Directions', 'Shopping', 'Time and dates', 'Sayings and idioms']) await expect(topics.getByRole('button', { name, exact: true })).toBeVisible();
+});

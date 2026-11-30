@@ -109,7 +109,7 @@ test('Pause stops listening and Resume starts again', async ({ page }) => {
   await expect(listening(page)).toBeVisible({ timeout: 15000 });
   await page.getByRole('button', { name: 'Pause' }).click();
   await expect(listening(page)).toHaveCount(0);
-  await page.getByRole('button', { name: 'Resume' }).click();
+  await page.getByRole('button', { name: 'Resume', exact: true }).click();
   await expect(listening(page)).toBeVisible();
 });
 
