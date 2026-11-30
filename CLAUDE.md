@@ -1,5 +1,8 @@
 # Editable FreeAppStore starter
 
+**Never generate audio locally.** Recordings are requested from the platform's community generation:
+see docs/audio-generation.md.
+
 This source is app-owned after scaffolding. Keep existing screens, layouts and data.
 The SDK Shell is the supported default; a custom accessible frame is supported.
 Keep a reachable Profile in both auth states, shared theme/text preferences,

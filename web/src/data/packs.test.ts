@@ -10,8 +10,10 @@ test('the pack passes validation', () => {
   expect(validatePack(pack, allowlist as Allowlist)).toEqual([]);
 });
 
-test('every entry has both bundled recordings', () => {
-  const missing = pack.entries.flatMap((e) => (['en', 'zh'] as const).map((l) => `${e.id}-${l}.m4a`))
+// Only the core entries need bundled recordings (precached for offline use). All other audio comes from the
+// platform's community generation and is never rendered locally (docs/audio-generation.md).
+test('every core entry has both bundled recordings', () => {
+  const missing = pack.entries.filter((e) => e.core).flatMap((e) => (['en', 'zh'] as const).map((l) => `${e.id}-${l}.m4a`))
     .filter((f) => { const p = new URL(`../../public/audio/en-zh-v1/${f}`, import.meta.url); return !existsSync(p) || statSync(p).size === 0; });
   expect(missing).toEqual([]);
 });

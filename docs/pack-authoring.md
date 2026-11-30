@@ -94,22 +94,12 @@ Watch the polyphonic characters in particular: 行 (xíng/háng), 长 (cháng/zh
 
 1. Append entries to `entries` in the pack (new topics go in `topics`, in the order you want them shown). Keep the
    existing ids and order.
-2. Run the test and fix or allowlist each disagreement as above. The recordings check will fail until step 3.
-3. Render the audio. Only missing files are rendered, so this costs only the new entries:
-
-   ```sh
-   export KOKORO_MODELS=/path/to/models        # kokoro-v1.0.onnx and voices-v1.0.bin
-   python scripts/generate-audio.py            # add --lang zh, --shard K/N, or --force as needed
-   # Mandarin needs misaki and its dependencies too (install lines in scripts/compare-voices.py)
-   ```
-
-   The voices come from `web/src/audio/config.json`, the same file `scripts/community.mjs` uses. After a voice or text
-   change use `--force` (all files) or delete the affected `.m4a` files and render again. Recordings stay labelled
-   unreviewed: extending the pack does not change that.
-4. Typecheck, test, build and run the end-to-end tests, then push to `main`.
-5. After the deploy succeeds, run the **Community generation jobs** workflow on `main`. It queues one job per entry and
-   language, keyed `<id>-en` and `<id>-zh`. Keys are idempotent: jobs that already exist are reported as such and not
-   duplicated, so only the new entries become new jobs.
+2. Run the test and fix or allowlist each disagreement as above.
+3. Typecheck, test, build and run the end-to-end tests, then push to `main`.
+4. After the deploy succeeds, run the **Community generation jobs** workflow on `main` to request the audio. It queues
+   one job per entry and language, keyed `<id>-en` and `<id>-zh`. Keys are idempotent: jobs that already exist are
+   reported as such and not duplicated, so only the new entries become new jobs. **Never render audio locally**; the
+   whole flow is `docs/audio-generation.md`. New entries have no bundled recording.
 
 ## Offline
 

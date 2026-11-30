@@ -1,5 +1,8 @@
 # Audio and voice status
 
+> Historical record. The comparisons below were run with local tools that were removed in #24 (see git history):
+> Sayback no longer renders audio locally. How audio is generated now: `docs/audio-generation.md`.
+
 The engine exposes eight Mandarin voice IDs; see the automatic comparison below. No native-speaker review has happened: the recordings are explicitly labelled unreviewed and must not be described as native-verified or a finished audio pack.
 
 ## Mandarin voice comparison (issue #4)
