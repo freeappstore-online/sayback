@@ -1,5 +1,8 @@
-import { expect, test } from 'vitest';
-import { buildOrder, formatClock, stopReason } from './session';
+// @vitest-environment happy-dom
+import { beforeEach, expect, test } from 'vitest';
+import { buildOrder, defaultSettings, formatClock, loadSettings, normalizeSettings, saveSettings, stopReason } from './session';
+
+beforeEach(() => localStorage.clear());
 
 test('buildOrder starts at the chosen entry and keeps queue order', () => {
   expect(buildOrder(4, 0, false)).toEqual([0, 1, 2, 3]);
@@ -26,4 +29,28 @@ test('formatClock rounds up to whole seconds', () => {
   expect(formatClock(90_000)).toBe('1:30');
   expect(formatClock(400)).toBe('0:01');
   expect(formatClock(-5)).toBe('0:00');
+});
+
+test('with nothing saved, the defaults apply', () => {
+  expect(loadSettings()).toEqual(defaultSettings);
+  expect(defaultSettings).toMatchObject({ playbackRate: 1, repeatCount: 1, showPinyin: true, hideTarget: false, defaultTopic: 'all' });
+});
+
+test('saved settings are read back after a reload', () => {
+  const saved = { ...defaultSettings, reverse: true, thinkingSec: 3, sessionMinutes: 10, maxPhrases: 20, loop: true, shuffle: true, repeatCount: 3, playbackRate: 0.75, showPinyin: false, hideTarget: true, defaultTopic: 'food', defaultDifficulty: 'beginner', defaultType: 'word' };
+  expect(saveSettings(saved)).toBe(true);
+  expect(loadSettings()).toEqual(saved);
+});
+
+test('invalid or missing saved values fall back field by field', () => {
+  const settings = normalizeSettings({ thinkingSec: 99, practiceSec: 'x', maxPhrases: 4.7, repeatCount: 0, playbackRate: 3, defaultTopic: 'nope', loop: 'yes', shuffle: true, extra: 1 });
+  expect(settings).toEqual({ ...defaultSettings, thinkingSec: 5, maxPhrases: 4, repeatCount: 1, playbackRate: 1.5, shuffle: true });
+  expect(normalizeSettings(null)).toEqual(defaultSettings);
+  expect(normalizeSettings('text')).toEqual(defaultSettings);
+});
+
+test('an unreadable saved value gives the defaults and is not overwritten', () => {
+  localStorage.setItem('fas:sayback:settings', '{broken');
+  expect(loadSettings()).toEqual(defaultSettings);
+  expect(localStorage.getItem('fas:sayback:settings')).toBe('{broken');
 });

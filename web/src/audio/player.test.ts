@@ -9,6 +9,8 @@ class FakeAudio {
   onended?: (() => void) | null;
   onerror?: (() => void) | null;
   src = '';
+  playbackRate = 1;
+  defaultPlaybackRate = 1;
   crossOrigin?: string;
   constructor() { elements.push(this); }
   removeAttribute = vi.fn();
@@ -140,5 +142,14 @@ test('a pause while play() is still starting is not a recording failure', async 
   void p.playSequence(entry(), { reverse: false, thinkingPauseMs: 0, practicePauseMs: 0 });
   await vi.advanceTimersByTimeAsync(10);
   expect(error).not.toHaveBeenCalled();
+  p.stop();
+});
+
+test('plays every recording at the requested speed', async () => {
+  const p = new Player();
+  void p.playSequence(entry(), { reverse: false, rate: 0.75, thinkingPauseMs: 0, practicePauseMs: 0 });
+  await vi.waitFor(() => expect(played).toHaveLength(1));
+  expect(el().playbackRate).toBe(0.75);
+  expect(el().defaultPlaybackRate).toBe(0.75);
   p.stop();
 });

@@ -29,27 +29,28 @@ async function enforceGestureUnlock(page: Page) {
   });
 }
 
-async function setPauses(page: Page, thinking: string, practice: string, delay: string) {
-  const sliders = page.locator('input[type=range]');
-  await sliders.nth(0).fill(thinking);
-  await sliders.nth(1).fill(practice);
-  await sliders.nth(2).fill(delay);
+/** Settings are saved on the device from Profile; these tests start from a saved set (see profile.spec.ts for the UI). */
+async function seed(page: Page, settings: Record<string, unknown>) {
+  await page.addInitScript((value) => {
+    if (!localStorage.getItem('fas:sayback:settings')) localStorage.setItem('fas:sayback:settings', JSON.stringify(value));
+  }, settings);
 }
+const pauses = (thinkingSec: number, practiceSec: number, delaySec: number) => ({ thinkingSec, practiceSec, delaySec });
 const play = (page: Page) => page.getByRole('button', { name: 'Play', exact: true }).click();
 const card = (page: Page) => page.locator('.card');
 
 test('Play keeps going through the queue when the browser only allows gesture-unlocked audio', async ({ page }) => {
   await enforceGestureUnlock(page);
+  await seed(page, pauses(0, 0, 0));
   await page.goto('/');
-  await setPauses(page, '0', '0', '0');
   await play(page);
   await expect(card(page)).toContainText('Good evening', { timeout: 20000 });
   await expect(card(page)).toContainText('Goodbye', { timeout: 20000 });
 });
 
 test('plays at least three entries in a row with short pauses', async ({ page }) => {
+  await seed(page, pauses(0, 0, 1));
   await page.goto('/');
-  await setPauses(page, '0', '0', '1');
   await play(page);
   await expect(card(page)).toContainText('Good morning', { timeout: 15000 });
   await expect(card(page)).toContainText('Good evening', { timeout: 15000 });
@@ -57,9 +58,8 @@ test('plays at least three entries in a row with short pauses', async ({ page })
 });
 
 test('max phrases ends the session after that many phrases', async ({ page }) => {
+  await seed(page, { ...pauses(0, 0, 0), maxPhrases: 2 });
   await page.goto('/');
-  await setPauses(page, '0', '0', '0');
-  await page.getByLabel('Maximum phrases').fill('2');
   await play(page);
   await expect(page.locator('.progress')).toContainText('Phrase 1 of 2');
   await expect(page.locator('.status')).toHaveText('Session complete: maximum phrases reached', { timeout: 20000 });
@@ -68,9 +68,8 @@ test('max phrases ends the session after that many phrases', async ({ page }) =>
 });
 
 test('session timer lets the current phrase finish, then stops', async ({ page }) => {
+  await seed(page, { ...pauses(0, 0, 0), sessionMinutes: 0.05 });
   await page.goto('/');
-  await setPauses(page, '0', '0', '0');
-  await page.getByLabel('Session timer').fill('0.05');
   await play(page);
   await expect(page.locator('.progress')).toContainText('left');
   await expect(page.locator('.status')).toHaveText('Session complete: time is up', { timeout: 20000 });
@@ -79,28 +78,28 @@ test('session timer lets the current phrase finish, then stops', async ({ page }
 
 test('loop restarts from the first entry and the queue ends without it', async ({ page }) => {
   await page.goto('/');
-  await setPauses(page, '0', '0', '0');
   await page.getByRole('button', { name: 'numbers', exact: true }).click();
   const count = await page.locator('ol li').count();
   expect(count).toBeGreaterThan(1);
-  await page.getByLabel('Maximum phrases').fill(String(count + 1));
-  await page.getByLabel('Loop the queue').check();
+  await page.evaluate((max) => localStorage.setItem('fas:sayback:settings', JSON.stringify({ thinkingSec: 0, practiceSec: 0, delaySec: 0, maxPhrases: max, loop: true })), count + 1);
+  await page.reload();
+  await page.getByRole('button', { name: 'numbers', exact: true }).click();
   await play(page);
   await expect(page.locator('.progress')).toContainText(`Phrase ${count + 1} of ${count + 1}`, { timeout: 60000 });
   await expect(page.locator('.status')).toHaveText('Session complete: maximum phrases reached', { timeout: 20000 });
 });
 
 test('without loop the session ends at the end of the queue', async ({ page }) => {
+  await seed(page, pauses(0, 0, 0));
   await page.goto('/');
-  await setPauses(page, '0', '0', '0');
   await page.getByRole('button', { name: 'emergency', exact: true }).click();
   await play(page);
   await expect(page.locator('.status')).toHaveText('Queue complete', { timeout: 60000 });
 });
 
 test('pause, next, previous and stop work during continuous play', async ({ page }) => {
+  await seed(page, pauses(5, 5, 5));
   await page.goto('/');
-  await setPauses(page, '5', '5', '5');
   await play(page);
   await expect(page.locator('.status')).toHaveText('Think', { timeout: 10000 });
   await page.getByRole('button', { name: 'Pause', exact: true }).click();
@@ -116,8 +115,8 @@ test('pause, next, previous and stop work during continuous play', async ({ page
 });
 
 test('hiding the page pauses playback', async ({ page }) => {
+  await seed(page, pauses(5, 5, 5));
   await page.goto('/');
-  await setPauses(page, '5', '5', '5');
   await play(page);
   await expect(page.locator('.status')).toHaveText('Think', { timeout: 10000 });
   await page.evaluate(() => {

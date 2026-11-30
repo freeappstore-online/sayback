@@ -1,0 +1,161 @@
+import { test, expect, type Page } from '@playwright/test';
+
+test.beforeEach(({ page }) =>
+  page.route('**/v1/apps/sayback/generation/sets/*/manifest', (route) =>
+    route.fulfill({ json: { artifacts: [] }, headers: { 'access-control-allow-origin': '*' } }),
+  ),
+);
+
+const card = (page: Page) => page.locator('.card');
+const play = (page: Page) => page.getByRole('button', { name: 'Play', exact: true }).click();
+
+/** Move focus with Tab until the element called `name` has it, then press Enter on it. */
+async function tabTo(page: Page, name: string) {
+  for (let i = 0; i < 40; i++) {
+    await page.keyboard.press('Tab');
+    const label = await page.evaluate(() => document.activeElement?.getAttribute('aria-label') ?? document.activeElement?.textContent?.trim() ?? '');
+    if (label === name) return;
+  }
+  throw new Error(`Tab never reached "${name}"`);
+}
+
+/** Record every media element the app creates, so a test can see whether one is still playing. */
+async function trackAudio(page: Page) {
+  await page.addInitScript(() => {
+    const elements: HTMLMediaElement[] = [];
+    const sources: string[] = [];
+    (window as unknown as { __audio: HTMLMediaElement[]; __played: string[] }).__audio = elements;
+    (window as unknown as { __played: string[] }).__played = sources;
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+      if (!elements.includes(this)) elements.push(this);
+      sources.push(this.src);
+      return play.call(this);
+    };
+  });
+}
+
+test('practice settings are saved on the device and still applied after a reload', async ({ page }) => {
+  await page.goto('/profile');
+  await expect(page.getByRole('heading', { name: 'Profile' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Practice' })).toBeVisible();
+  await page.getByLabel('Language direction').selectOption('zh-en');
+  await page.getByLabel('Thinking pause').fill('4');
+  await page.getByLabel('Practice pause').fill('7');
+  await page.getByLabel('Delay between phrases').fill('2');
+  await page.getByLabel('Playback speed').fill('0.5');
+  await page.getByLabel('Repeat each phrase').fill('3');
+  await page.getByLabel('Session timer').fill('12');
+  await page.getByLabel('Maximum phrases').fill('8');
+  await page.getByLabel('Loop the queue').check();
+  await page.getByLabel('Shuffle').check();
+  await page.getByLabel('Show pinyin').uncheck();
+  await page.getByLabel('Hide the target text').check();
+  await page.getByLabel('Default topic').selectOption('food');
+  await page.getByLabel('Default difficulty').selectOption('beginner');
+  await page.getByLabel('Default type').selectOption('word');
+
+  await page.reload();
+  await expect(page.getByLabel('Language direction')).toHaveValue('zh-en');
+  await expect(page.getByLabel('Thinking pause')).toHaveValue('4');
+  await expect(page.getByLabel('Practice pause')).toHaveValue('7');
+  await expect(page.getByLabel('Delay between phrases')).toHaveValue('2');
+  await expect(page.getByLabel('Playback speed')).toHaveValue('0.5');
+  await expect(page.getByLabel('Repeat each phrase')).toHaveValue('3');
+  await expect(page.getByLabel('Session timer')).toHaveValue('12');
+  await expect(page.getByLabel('Maximum phrases')).toHaveValue('8');
+  await expect(page.getByLabel('Loop the queue')).toBeChecked();
+  await expect(page.getByLabel('Shuffle')).toBeChecked();
+  await expect(page.getByLabel('Show pinyin')).not.toBeChecked();
+  await expect(page.getByLabel('Hide the target text')).toBeChecked();
+  await expect(page.getByLabel('Default topic')).toHaveValue('food');
+  await expect(page.getByLabel('Default difficulty')).toHaveValue('beginner');
+  await expect(page.getByLabel('Default type')).toHaveValue('word');
+
+  // The main screen starts from the saved defaults and direction.
+  await page.goto('/');
+  await expect(page.getByRole('button', { name: 'food', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByLabel('Difficulty')).toHaveValue('beginner');
+  await expect(page.getByLabel('Type')).toHaveValue('word');
+  await expect(page.locator('ol li button span').first()).toHaveText('水');
+  await expect(card(page)).not.toContainText('shuǐ');
+});
+
+test('the Profile page is reachable by keyboard and Practice keeps its place', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'food', exact: true }).click();
+  await page.locator('ol li button').nth(1).click();
+  const place = await card(page).locator('.row span').textContent();
+  expect(place?.trim().startsWith('2 /')).toBe(true);
+  const english = await card(page).locator('.english').textContent();
+
+  await page.locator('body').focus();
+  await tabTo(page, 'Profile');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/profile$/);
+  await expect(page.getByRole('heading', { name: 'Profile' })).toBeVisible();
+
+  await tabTo(page, 'Practice');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole('button', { name: 'food', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(card(page).locator('.row span')).toHaveText(place!.trim());
+  await expect(card(page).locator('.english')).toHaveText(english!);
+
+  // Browser Back returns to the same place too.
+  await page.getByRole('link', { name: 'Profile' }).click();
+  await page.goBack();
+  await expect(card(page).locator('.english')).toHaveText(english!);
+});
+
+test('playback stops when Profile opens', async ({ page }) => {
+  await trackAudio(page);
+  await page.addInitScript(() => localStorage.setItem('fas:sayback:settings', JSON.stringify({ thinkingSec: 5, practiceSec: 5, delaySec: 5 })));
+  await page.goto('/');
+  await play(page);
+  await expect(page.locator('.status')).toHaveText('Speaking source');
+  await page.getByRole('link', { name: 'Profile' }).click();
+  await expect(page.getByRole('heading', { name: 'Profile' })).toBeVisible();
+  const states = await page.evaluate(() => (window as unknown as { __audio: HTMLMediaElement[] }).__audio.map((a) => a.paused));
+  expect(states.length).toBeGreaterThan(0);
+  expect(states.every(Boolean)).toBe(true);
+  await page.getByRole('link', { name: 'Practice' }).click();
+  await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible();
+});
+
+test('playback speed and hiding the target apply when playback starts', async ({ page }) => {
+  await trackAudio(page);
+  await page.addInitScript(() => localStorage.setItem('fas:sayback:settings', JSON.stringify({ thinkingSec: 5, practiceSec: 10, delaySec: 0, maxPhrases: 1, playbackRate: 0.5, hideTarget: true })));
+  await page.goto('/');
+  await expect(card(page)).toContainText('你好');
+  await play(page);
+  await expect(page.locator('.status')).toHaveText('Think', { timeout: 10000 });
+  await expect(card(page)).toContainText('Hello');
+  await expect(card(page)).not.toContainText('你好');
+  const rate = await page.evaluate(() => (window as unknown as { __audio: HTMLMediaElement[] }).__audio[0].playbackRate);
+  expect(rate).toBe(0.5);
+  await expect(page.locator('.status')).toHaveText('Practice aloud', { timeout: 20000 });
+  await expect(card(page)).toContainText('你好');
+});
+
+test('repeat plays each phrase that many times before moving on', async ({ page }) => {
+  await trackAudio(page);
+  await page.addInitScript(() => localStorage.setItem('fas:sayback:settings', JSON.stringify({ thinkingSec: 0, practiceSec: 0, delaySec: 0, repeatCount: 2 })));
+  await page.goto('/');
+  await play(page);
+  await expect(card(page)).toContainText('Good morning', { timeout: 30000 });
+  const played = await page.evaluate(() => (window as unknown as { __played: string[] }).__played.map((u) => u.split('/').pop()));
+  expect(played.slice(0, 5)).toEqual(['hello-en.m4a', 'hello-zh.m4a', 'hello-en.m4a', 'hello-zh.m4a', 'good-morning-en.m4a']);
+});
+
+test('the practice screen has no settings and Profile has them all', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('input[type=range], input[type=number], input[type=checkbox]')).toHaveCount(0);
+  await expect(page.getByLabel('Language direction')).toHaveCount(0);
+  await expect(page.getByLabel('Loop the queue')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Profile' }).click();
+  await expect(page.locator('.practice-settings input[type=range]')).toHaveCount(4);
+  await expect(page.locator('.practice-settings input[type=number]')).toHaveCount(3);
+  await expect(page.locator('.practice-settings input[type=checkbox]')).toHaveCount(4);
+  await expect(page.locator('.practice-settings select')).toHaveCount(4);
+});

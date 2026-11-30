@@ -1,5 +1,5 @@
 import type { Entry } from '../data/packLoader'; import { bundledUrl, resolveClip, type ClipSource, type Takes } from './clips';
-export type Options = { reverse: boolean; thinkingPauseMs: number; practicePauseMs: number; /** Silence after the practice pause, read when it starts so the app can skip it before the last phrase. */ delayMs?: () => number; onState?: (state: string) => void; onSource?: (source: ClipSource) => void };
+export type Options = { reverse: boolean; /** Playback speed of the recordings, 1 is normal. */ rate?: number; thinkingPauseMs: number; practicePauseMs: number; /** Silence after the practice pause, read when it starts so the app can skip it before the last phrase. */ delayMs?: () => number; onState?: (state: string) => void; onSource?: (source: ClipSource) => void };
 export class Player extends EventTarget {
  takes: Takes = new Map();
  private generation = 0;
@@ -15,6 +15,7 @@ export class Player extends EventTarget {
   * has ended and the next one starts from a timer (sayback#5).
   */
  private audio?: HTMLAudioElement;
+ private rate = 1;
  private clip = false;
  private waiting = false;
  private emit(name: string) { this.dispatchEvent(new Event(name)); }
@@ -49,6 +50,8 @@ export class Player extends EventTarget {
    audio.onerror = () => reject(new Error(`Recording unavailable: ${entry.id} (${lang})`));
    if (url.startsWith('http')) audio.crossOrigin = 'anonymous'; else audio.removeAttribute('crossorigin');
    audio.src = url;
+   // Loading a source resets the rate to the default one, so set both.
+   audio.defaultPlaybackRate = audio.playbackRate = this.rate;
    this.wake = resolve;
    this.clip = true;
    // A pause() or stop() while play() is still starting rejects it with AbortError: not a failure.
@@ -62,6 +65,7 @@ export class Player extends EventTarget {
  async playSequence(entry: Entry, o: Options) {
   const token = ++this.generation;
   this.paused = false;
+  this.rate = o.rate ?? 1;
   this.emit('playing');
   try {
    o.onState?.('Speaking source');

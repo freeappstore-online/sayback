@@ -1,4 +1,7 @@
-/** Practice settings. One typed object so a Profile page can persist and restore it (sayback#6). */
+import { getPreference, setPreference } from '@freeappstore/sdk/persist';
+import { difficulties, topics, types } from './ui/filters';
+
+/** Practice settings. One typed object, saved on this device from the Profile page (sayback#6). */
 export type Settings = {
   /** Play the target language first (Mandarin to English). */
   reverse: boolean;
@@ -15,6 +18,17 @@ export type Settings = {
   /** Start again from the first entry when the queue ends. */
   loop: boolean;
   shuffle: boolean;
+  /** Play each phrase this many times before moving on. */
+  repeatCount: number;
+  /** Speed of the recordings (`playbackRate`), 1 is normal. */
+  playbackRate: number;
+  showPinyin: boolean;
+  /** Hide the target text until it has been spoken. */
+  hideTarget: boolean;
+  /** Filters the main screen starts with. */
+  defaultTopic: string;
+  defaultDifficulty: string;
+  defaultType: string;
 };
 
 export const defaultSettings: Settings = {
@@ -26,7 +40,52 @@ export const defaultSettings: Settings = {
   maxPhrases: 0,
   loop: false,
   shuffle: false,
+  repeatCount: 1,
+  playbackRate: 1,
+  showPinyin: true,
+  hideTarget: false,
+  defaultTopic: 'all',
+  defaultDifficulty: 'all',
+  defaultType: 'all',
 };
+
+const number = (v: unknown, min: number, max: number, fallback: number, whole = false) =>
+  typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(min, whole ? Math.floor(v) : v)) : fallback;
+const flag = (v: unknown, fallback: boolean) => (typeof v === 'boolean' ? v : fallback);
+const option = (v: unknown, options: string[], fallback: string) => (typeof v === 'string' && options.includes(v) ? v : fallback);
+
+/** Valid saved values are kept, anything missing or invalid falls back to its default. */
+export function normalizeSettings(raw: unknown): Settings {
+  const r = (typeof raw === 'object' && raw !== null ? raw : {}) as Record<string, unknown>;
+  const d = defaultSettings;
+  return {
+    reverse: flag(r.reverse, d.reverse),
+    thinkingSec: number(r.thinkingSec, 0, 5, d.thinkingSec),
+    practiceSec: number(r.practiceSec, 0, 10, d.practiceSec),
+    delaySec: number(r.delaySec, 0, 10, d.delaySec),
+    sessionMinutes: number(r.sessionMinutes, 0, 120, d.sessionMinutes),
+    maxPhrases: number(r.maxPhrases, 0, 999, d.maxPhrases, true),
+    loop: flag(r.loop, d.loop),
+    shuffle: flag(r.shuffle, d.shuffle),
+    repeatCount: number(r.repeatCount, 1, 5, d.repeatCount, true),
+    playbackRate: number(r.playbackRate, 0.5, 1.5, d.playbackRate),
+    showPinyin: flag(r.showPinyin, d.showPinyin),
+    hideTarget: flag(r.hideTarget, d.hideTarget),
+    defaultTopic: option(r.defaultTopic, topics, d.defaultTopic),
+    defaultDifficulty: option(r.defaultDifficulty, difficulties, d.defaultDifficulty),
+    defaultType: option(r.defaultType, types, d.defaultType),
+  };
+}
+
+export function loadSettings(): Settings {
+  const saved = getPreference<unknown>('sayback', 'settings');
+  return normalizeSettings(saved.ok ? saved.value : undefined);
+}
+
+/** False when the device refused the write, so the caller can say the change was not saved. */
+export function saveSettings(settings: Settings): boolean {
+  return setPreference('sayback', 'settings', settings).ok;
+}
 
 export type StopReason = 'time' | 'max' | 'end';
 
