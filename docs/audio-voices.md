@@ -61,7 +61,60 @@ Notes on reading the tables:
 
 Use **`zm_yunxi` with the misaki G2P front end**. It has the lowest CER with `small` (4.0%) and ties for lowest with `large-v3-turbo` (5.6%, 93% exact sentences), the best pinyin agreement (96.5% / 92.9% against a 98.5% ceiling) and no polyphone errors with the larger model. Runners-up: `zf_xiaoyi` and `zf_xiaoxiao` (female), if a female voice is preferred. Pacing is similar for all voices (about 3.7 chars/s, about 0.9 s per pack phrase). `zf_xiaoni` and `zm_yunyang` are not recommended.
 
-Regenerating the pack with `zm_yunxi` plus the misaki front end is tracked in #11. `generate-audio.py` is not changed by this issue.
+The generator now uses `zm_yunxi` with the misaki front end (#10, #11).
+
+## Other Mandarin models (issue #11)
+
+Same method as above (Whisper `small`, ASR proxy, same 57 sentences), run through `sherpa-onnx` 2.0.3 with `scripts/compare-voices.py --engine <name>`. Models were first screened on a 17-sentence subset (`--screen`: multi-character sentences, every third), then the best candidates were scored on all 57.
+
+| Model | Version / archive | Licence | Download | SHA-256 | Eligible |
+|---|---|---|---|---|---|
+| Kokoro v1.0 `zm_yunxi` (baseline) | kokoro-onnx `model-files-v1.0` | Apache-2.0 | 349 MB (`kokoro-multi-lang-v1_0` on the platform) | `60703707bc05ccd48d60e1eb723f38b07d6e474795a0b6a588d7220400e0f7a4` (sherpa archive, from the platform catalogue) | yes |
+| Kokoro v1.1-zh | sherpa-onnx `kokoro-multi-lang-v1_1` | Apache-2.0 | 364,855,331 B | `b78e1ac42b852e839cceaafbe88f66806bf5860992d1d7b9a3f2ad1198427aed` | yes |
+| MeloTTS zh_en | sherpa-onnx `vits-melo-tts-zh_en` | MIT | 167,006,755 B | `e58351ed7149f290a54534538badd4077cdbe6fddc964b24d0bee870415d1514` | yes |
+| Matcha-TTS baker | sherpa-onnx `matcha-icefall-zh-baker` + `hifigan_v2.onnx` | trained on the Baker corpus, which the archive states is **non-commercial only** | 75,455,267 B (+ 3,749,714 B vocoder) | `ae70096b19c6e283ea351a26b8a718ce6427c8bde8c1da22eb46a5478d39a69b` (vocoder `a41d404cce7924493540238da5b30a4bc14b6ddaf1a37f3c79fa4f59548c19f0`) | no (licence) |
+| VITS aishell3 | sherpa-onnx `vits-zh-aishell3` | AISHELL-3 data is Apache-2.0; the archive carries no model licence | 146,922,607 B | `c476bd76d7a25171014bdc1e3a38422f5af2045f43852d90dc4df67660482e20` | unclear |
+| VITS zh-ll | sherpa-onnx `sherpa-onnx-vits-zh-ll` | community fine-tune (VITS-fast-fine-tuning); no licence in the archive | 118,810,709 B | `f7393d1bbc59709d5f52ea76cd5bceeec62f6a29f9c1f79ff64b4c15ec841f3a` | unclear |
+
+CosyVoice2 was not run: it needs a PyTorch stack and GPU-class inference that is not available in the sherpa-onnx path used here. Non-commercial weights (F5-TTS, Fish Speech, MaskGCT) were excluded by the issue.
+
+### Screen (17 multi-character sentences, Whisper `small`)
+
+| Model / voice | CER | Exact | Pinyin |
+|---|---|---|---|
+| Kokoro v1.0 + misaki, `zm_yunxi` | 0.0% | 100% | 100% |
+| Kokoro v1.0 + misaki, other 7 voices | 1.5-3.1% (`zf_xiaoni` 29%) | 59-94% | 74-100% |
+| Kokoro v1.1-zh, 17 of the 100 voices | 0.0-9.2% (12 of 17 at 0-1.5%) | 76-100% | 91-100% |
+| Matcha baker (1 voice) | 4.6% | 88% | 97% |
+| MeloTTS zh_en (1 voice) | 18.5% | 59% | 85% |
+| VITS zh-ll (5 speakers) | 15-34% | 47-65% | 68-86% |
+| VITS aishell3 (7 of 174 speakers; 8 kHz output) | 14-31% | 35-76% | 69-88% |
+
+### Full sample (57 sentences, Whisper `small`)
+
+| Model / voice (sherpa speaker id, in catalogue order) | CER | Exact | Pinyin | Sandhi CER | Polyphone CER | chars/s |
+|---|---|---|---|---|---|---|
+| **Kokoro v1.0 `zm_yunxi` + misaki** | **4.0%** | 86% | 96.5% | 2.2% | 1.7% | 3.7 |
+| Kokoro v1.1-zh `zf_001` (3) | 9.1% | 82% | 92.4% | 2.2% | 0.0% | 3.5 |
+| Kokoro v1.1-zh `zf_072` (39) | 9.6% | 77% | 92.4% | 2.2% | 3.3% | 2.9 |
+| Kokoro v1.1-zh `zf_032` (21) | 11.1% | 75% | 91.4% | 2.2% | 5.0% | 2.9 |
+| Kokoro v1.1-zh `zf_043` (27) | 11.6% | 74% | 89.9% | 6.5% | 1.7% | 3.0 |
+| Kokoro v1.1-zh `zm_041` (75) | 13.6% | 77% | 91.9% | 2.2% | 1.7% | 3.2 |
+| Kokoro v1.1-zh `zm_080` (93) | 13.1% | 79% | 92.4% | 0.0% | 11.7% | 2.4 |
+| Kokoro v1.1-zh `zm_014` (63) | 16.7% | 74% | 88.9% | 2.2% | 5.0% | 3.2 |
+| Kokoro v1.1-zh `zm_096` (99) | 68.7% (looping transcript) | 74% | 33.8% | 4.3% | 1.7% | 3.3 |
+| Matcha baker (non-commercial, reference only) | 17.6% | 65% | 87.0% | 8.7% | 3.3% | 4.1 |
+| MeloTTS zh_en | 42.2% | 28% | 62.1% | 17.4% | 18.3% | 4.8 |
+
+The speaker-id to voice-name mapping assumes the catalogue's voice order (55 `zf_` then 45 `zm_`, sherpa ids 3-57 and 58-102).
+
+### Platform-generated audio (set `3bbada33`, Kokoro v1.0 `zf_xiaobei`)
+
+The 32 recordings the platform's sherpa-onnx runner produced for the first Mandarin set were scored with `--engine platform --manifest <manifest URL>`. The runner does not use espeak: its multi-character clips score 14.9% CER (67% exact, 86% pinyin; 24 clips) against 2.3% (92% exact, 98% pinyin) for local `zf_xiaobei` with misaki and 85% for the old local espeak path on the same clips. Platform output is therefore usable, clearly better than the old bundled audio, but worse than local misaki output (errors like 我生病了 heard as 我胜兵了, 我需要医生 as 莫须要以省). One single-character clip (十) made Whisper loop, which inflates the all-clips CER (116.8%) and is a harness artefact.
+
+### Result
+
+No other model clearly beats Kokoro v1.0 `zm_yunxi` with misaki phonemes. The closest eligible alternative, Kokoro v1.1-zh, is at least twice as bad on CER in the full sample for its best voices (and not worse than `zm_yunxi` only on the saturated 17-sentence screen); MeloTTS is much worse; Matcha baker is not licensable for this use. **The Mandarin set stays on `zm_yunxi`**; the platform catalogue (freeappstore-online/platform#886) already lists Kokoro v1.1-zh and MeloTTS, so they can be requested later if a larger review changes this. The platform's own Kokoro v1.0 runner output is a step behind local misaki rendering, so the bundled fallback (rendered locally with misaki) remains the better recording. All of this is ASR evidence; native-speaker review is still required.
 
 ### Limits of this evidence
 
