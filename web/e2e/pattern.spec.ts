@@ -32,10 +32,11 @@ const tab = (page: Page, name: string) => page.getByRole('navigation', { name: '
 test('Profile lists every preset with a preview', async ({ page }) => {
   await page.goto('/profile');
   const group = page.getByRole('group', { name: 'Playback pattern' });
-  await expect(group.getByRole('radio')).toHaveCount(9);
+  await expect(group.getByRole('radio')).toHaveCount(10);
   await expect(group.getByRole('radio', { name: /Listen & repeat/ })).toBeChecked();
   await expect(page.getByTestId('preview-slow-natural')).toHaveText('EN · 中 0.75× · 中');
   await expect(page.getByTestId('preview-sandwich')).toHaveText('EN · 中 · EN · 中');
+  await expect(page.getByTestId('preview-pair-slower')).toHaveText('EN · 中 · EN 0.75× · 中 0.75×');
 });
 
 test('Sandwich plays source, target, source, target at the step speed times the global speed', async ({ page }) => {

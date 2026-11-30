@@ -15,6 +15,7 @@ export const presets: Preset[] = [
   { id: 'listen-repeat', name: 'Listen & repeat', steps: [s('source', 'think'), s('target', 'practice')] },
   { id: 'sandwich', name: 'Sandwich', steps: [s('source'), s('target'), s('source'), s('target', 'practice')] },
   { id: 'slow-natural', name: 'Slow, then natural', steps: [s('source', 'think'), s('target', 'none', 0.75), s('target', 'practice')] },
+  { id: 'pair-slower', name: 'Both, then both slower', steps: [s('source'), s('target'), s('source', 'none', 0.75), s('target', 'practice', 0.75)] },
   { id: 'natural-slow', name: 'Natural, then slow', steps: [s('source'), s('target'), s('target', 'practice', 0.75)] },
   // The practice pause after the source is the time to say the translation yourself, before hearing it.
   { id: 'interpreter', name: 'Interpreter (quiz)', steps: [s('source', 'practice'), s('target')] },
