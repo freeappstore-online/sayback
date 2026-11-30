@@ -2,7 +2,7 @@
 export type Side = 'source' | 'target';
 /** What follows a step: nothing, the thinking pause or the practice pause from the settings. */
 export type PauseAfter = 'none' | 'think' | 'practice';
-export type Step = { side: Side; /** Speed of this step, 0.5 to 1.5; the global playback speed multiplies it. */ rate: number; pauseAfter: PauseAfter };
+export type Step = { side: Side; /** Speed of this step, 0.5 to 1.5; the speed set for its side multiplies it. */ rate: number; pauseAfter: PauseAfter };
 
 export const MAX_STEPS = 12;
 export const MIN_RATE = 0.5;
@@ -42,12 +42,12 @@ export type Action =
   | { kind: 'clip'; side: Side; lang: 'en' | 'zh'; rate: number }
   | { kind: 'pause'; label: 'Think' | 'Practice aloud'; ms: number };
 
-/** The clips and pauses a pattern plays for one phrase. Each step's speed is multiplied by the global speed. */
-export function planSteps(steps: Step[], o: { reverse: boolean; rate: number; thinkingMs: number; practiceMs: number }): Action[] {
+/** The clips and pauses a pattern plays for one phrase. Each step's speed is multiplied by its side's speed (sayback#18). */
+export function planSteps(steps: Step[], o: { reverse: boolean; rates: Record<Side, number>; thinkingMs: number; practiceMs: number }): Action[] {
   const plan: Action[] = [];
   for (const st of steps) {
     const zh = (st.side === 'source') === o.reverse;
-    plan.push({ kind: 'clip', side: st.side, lang: zh ? 'zh' : 'en', rate: st.rate * o.rate });
+    plan.push({ kind: 'clip', side: st.side, lang: zh ? 'zh' : 'en', rate: st.rate * o.rates[st.side] });
     if (st.pauseAfter === 'think') plan.push({ kind: 'pause', label: 'Think', ms: o.thinkingMs });
     else if (st.pauseAfter === 'practice') plan.push({ kind: 'pause', label: 'Practice aloud', ms: o.practiceMs });
   }

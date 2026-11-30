@@ -33,20 +33,22 @@ test('formatClock rounds up to whole seconds', () => {
 
 test('with nothing saved, the defaults apply', () => {
   expect(loadSettings()).toEqual(defaultSettings);
-  expect(defaultSettings).toMatchObject({ playbackRate: 1, repeatCount: 1, showPinyin: true, hideTarget: false, defaultTopic: 'all' });
+  expect(defaultSettings).toMatchObject({ sourceRate: 1, targetRate: 1, repeatCount: 1, showPinyin: true, hideTarget: false, defaultTopic: 'all' });
 });
 
 test('saved settings are read back after a reload', () => {
-  const saved = { ...defaultSettings, reverse: true, thinkingSec: 3, sessionMinutes: 10, maxPhrases: 20, loop: true, shuffle: true, repeatCount: 3, playbackRate: 0.75, showPinyin: false, hideTarget: true, defaultTopic: 'food', defaultDifficulty: 'beginner', defaultType: 'word' };
+  const saved = { ...defaultSettings, reverse: true, thinkingSec: 3, sessionMinutes: 10, maxPhrases: 20, loop: true, shuffle: true, repeatCount: 3, sourceRate: 1.25, targetRate: 0.75, showPinyin: false, hideTarget: true, defaultTopic: 'food', defaultDifficulty: 'beginner', defaultType: 'word' };
   expect(saveSettings(saved)).toBe(true);
   expect(loadSettings()).toEqual(saved);
 });
 
 test('invalid or missing saved values fall back field by field', () => {
-  const settings = normalizeSettings({ thinkingSec: 99, practiceSec: 'x', maxPhrases: 4.7, repeatCount: 0, playbackRate: 3, defaultTopic: 'nope', loop: 'yes', shuffle: true, extra: 1 });
-  expect(settings).toEqual({ ...defaultSettings, thinkingSec: 5, maxPhrases: 4, repeatCount: 1, playbackRate: 1.5, shuffle: true });
+  const settings = normalizeSettings({ thinkingSec: 99, practiceSec: 'x', maxPhrases: 4.7, repeatCount: 0, sourceRate: 3, defaultTopic: 'nope', loop: 'yes', shuffle: true, extra: 1 });
+  expect(settings).toEqual({ ...defaultSettings, thinkingSec: 5, maxPhrases: 4, repeatCount: 1, sourceRate: 1.5, shuffle: true });
   expect(normalizeSettings(null)).toEqual(defaultSettings);
   expect(normalizeSettings('text')).toEqual(defaultSettings);
+  // A single speed saved before sayback#18 seeds both sides.
+  expect(normalizeSettings({ playbackRate: 0.5, targetRate: 0.75 })).toMatchObject({ sourceRate: 0.5, targetRate: 0.75 });
   // The Kai typeface was removed (sayback#17); a saved choice falls back to the default.
   expect(normalizeSettings({ translationFont: 'kai' }).translationFont).toBe(defaultSettings.translationFont);
 });

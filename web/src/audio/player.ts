@@ -1,5 +1,5 @@
-import type { Entry } from '../data/packLoader'; import { planSteps, presets, type Step } from './pattern'; import { bundledUrl, resolveClip, type ClipSource, type Takes } from './clips';
-export type Options = { reverse: boolean; /** The pattern to play (sayback#13); the listen-and-repeat preset when not given. */ steps?: Step[]; /** Called after a practice pause; `last` when no clip or pause follows. */ onPracticeEnd?: (last: boolean) => void; /** Playback speed of the recordings, 1 is normal. */ rate?: number; thinkingPauseMs: number; practicePauseMs: number; /** Silence after the practice pause, read when it starts so the app can skip it before the last phrase. */ delayMs?: () => number; onState?: (state: string) => void; onSource?: (source: ClipSource) => void; /** Read after the practice pause: true to emit `practiced` and wait for the app (a spoken command) instead of the delay and `ended`. */ awaitCommand?: () => boolean };
+import type { Entry } from '../data/packLoader'; import { planSteps, presets, type Side, type Step } from './pattern'; import { bundledUrl, resolveClip, type ClipSource, type Takes } from './clips';
+export type Options = { reverse: boolean; /** The pattern to play (sayback#13); the listen-and-repeat preset when not given. */ steps?: Step[]; /** Called after a practice pause; `last` when no clip or pause follows. */ onPracticeEnd?: (last: boolean) => void; /** Playback speed of the source and target recordings, 1 is normal. */ rates?: Record<Side, number>; thinkingPauseMs: number; practicePauseMs: number; /** Silence after the practice pause, read when it starts so the app can skip it before the last phrase. */ delayMs?: () => number; onState?: (state: string) => void; onSource?: (source: ClipSource) => void; /** Read after the practice pause: true to emit `practiced` and wait for the app (a spoken command) instead of the delay and `ended`. */ awaitCommand?: () => boolean };
 export class Player extends EventTarget {
  takes: Takes = new Map();
  private generation = 0;
@@ -66,10 +66,9 @@ export class Player extends EventTarget {
  async playSequence(entry: Entry, o: Options) {
   const token = ++this.generation;
   this.paused = false;
-  this.rate = o.rate ?? 1;
   this.emit('playing');
   try {
-   const plan = planSteps(o.steps ?? presets[0].steps, { reverse: o.reverse, rate: o.rate ?? 1, thinkingMs: o.thinkingPauseMs, practiceMs: o.practicePauseMs });
+   const plan = planSteps(o.steps ?? presets[0].steps, { reverse: o.reverse, rates: o.rates ?? { source: 1, target: 1 }, thinkingMs: o.thinkingPauseMs, practiceMs: o.practicePauseMs });
    for (const [i, a] of plan.entries()) {
     if (a.kind === 'clip') {
      this.rate = a.rate;

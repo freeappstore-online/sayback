@@ -5,7 +5,7 @@ import { Player } from './player';
 import { loadPack } from '../data/packLoader';
 import { normalizeSettings } from '../session';
 
-const o = { reverse: false, rate: 1, thinkingMs: 1000, practiceMs: 3000 };
+const o = { reverse: false, rates: { source: 1, target: 1 }, thinkingMs: 1000, practiceMs: 3000 };
 /** Clips as `side:lang@rate` and pauses as `label:ms`. */
 const show = (id: string, opts = o) =>
   planSteps(stepsFor(id, []), opts).map((a) => (a.kind === 'clip' ? `${a.side}:${a.lang}@${a.rate}` : `${a.label}:${a.ms}`));
@@ -21,8 +21,8 @@ test('the presets give the documented step order, rates and pauses', () => {
   expect(show('target-only')).toEqual(['target:zh@1', 'Practice aloud:3000']);
 });
 
-test('the direction swaps the languages and the global speed multiplies every step', () => {
-  expect(show('slow-natural', { ...o, reverse: true, rate: 0.5 })).toEqual(['source:zh@0.5', 'Think:1000', 'target:en@0.375', 'target:en@0.5', 'Practice aloud:3000']);
+test('the direction swaps the languages and each side\'s speed multiplies its steps', () => {
+  expect(show('slow-natural', { ...o, reverse: true, rates: { source: 1.25, target: 0.5 } })).toEqual(['source:zh@1.25', 'Think:1000', 'target:en@0.375', 'target:en@0.5', 'Practice aloud:3000']);
 });
 
 test('previews list the languages, with the speed only when it is not 1', () => {
@@ -60,13 +60,13 @@ beforeEach(() => { vi.useFakeTimers(); elements = []; played = []; vi.stubGlobal
 test('the player runs the Sandwich steps in order on one element and keeps the pitch', async () => {
   const p = new Player(), ended = vi.fn();
   p.addEventListener('ended', ended);
-  void p.playSequence(loadPack().entries[0], { reverse: false, steps: stepsFor('sandwich', []), rate: 1.25, thinkingPauseMs: 0, practicePauseMs: 500 });
+  void p.playSequence(loadPack().entries[0], { reverse: false, steps: stepsFor('sandwich', []), rates: { source: 1.25, target: 0.75 }, thinkingPauseMs: 0, practicePauseMs: 500 });
   for (let i = 1; i <= 4; i++) {
     await vi.waitFor(() => expect(played).toHaveLength(i));
     elements[0].onended?.();
   }
   expect(played.map((c) => c.src.match(/hello-(en|zh)/)![1])).toEqual(['en', 'zh', 'en', 'zh']);
-  expect(played.every((c) => c.rate === 1.25)).toBe(true);
+  expect(played.map((c) => c.rate)).toEqual([1.25, 0.75, 1.25, 0.75]);
   expect(elements).toHaveLength(1);
   expect(elements[0].preservesPitch).toBe(true);
   await vi.advanceTimersByTimeAsync(499);

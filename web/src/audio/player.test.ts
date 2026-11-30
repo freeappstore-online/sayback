@@ -147,7 +147,7 @@ test('a pause while play() is still starting is not a recording failure', async 
 
 test('plays every recording at the requested speed', async () => {
   const p = new Player();
-  void p.playSequence(entry(), { reverse: false, rate: 0.75, thinkingPauseMs: 0, practicePauseMs: 0 });
+  void p.playSequence(entry(), { reverse: false, rates: { source: 0.75, target: 1 }, thinkingPauseMs: 0, practicePauseMs: 0 });
   await vi.waitFor(() => expect(played).toHaveLength(1));
   expect(el().playbackRate).toBe(0.75);
   expect(el().defaultPlaybackRate).toBe(0.75);

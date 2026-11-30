@@ -48,7 +48,7 @@ export function PatternSettings({ settings, update }: { settings: Settings; upda
           <li><IconButton label="Add step" icon={<PlusIcon />} disabled={customSteps.length >= MAX_STEPS} onClick={() => setSteps([...customSteps, { side: 'target', rate: 1, pauseAfter: 'none' }])} /></li>
         </ol>
       )}
-      <p className="hint">Source and target follow the language direction. Each step's speed is multiplied by the playback speed below. The whole pattern repeats as many times as set under repeat.</p>
+      <p className="hint">Source and target follow the language direction. Each step's speed is multiplied by the source or target speed below. The whole pattern repeats as many times as set under repeat.</p>
     </fieldset>
   );
 }

@@ -44,7 +44,8 @@ test('practice settings are saved on the device and still applied after a reload
   await page.getByLabel('Thinking pause').fill('4');
   await page.getByLabel('Practice pause').fill('7');
   await page.getByLabel('Delay between phrases').fill('2');
-  await page.getByLabel('Playback speed').fill('0.5');
+  await page.getByLabel('Source speed').fill('1.25');
+  await page.getByLabel('Target speed').fill('0.5');
   await page.getByLabel('Repeat each phrase').fill('3');
   await page.getByLabel('Session timer').fill('12');
   await page.getByLabel('Maximum phrases').fill('8');
@@ -61,7 +62,8 @@ test('practice settings are saved on the device and still applied after a reload
   await expect(page.getByLabel('Thinking pause')).toHaveValue('4');
   await expect(page.getByLabel('Practice pause')).toHaveValue('7');
   await expect(page.getByLabel('Delay between phrases')).toHaveValue('2');
-  await expect(page.getByLabel('Playback speed')).toHaveValue('0.5');
+  await expect(page.getByLabel('Source speed')).toHaveValue('1.25');
+  await expect(page.getByLabel('Target speed')).toHaveValue('0.5');
   await expect(page.getByLabel('Repeat each phrase')).toHaveValue('3');
   await expect(page.getByLabel('Session timer')).toHaveValue('12');
   await expect(page.getByLabel('Maximum phrases')).toHaveValue('8');
@@ -156,7 +158,7 @@ test('the practice screen has no settings and Profile has them all', async ({ pa
   await expect(page.getByLabel('Language direction')).toHaveCount(0);
   await expect(page.getByLabel('Loop the queue')).toHaveCount(0);
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Profile' }).click();
-  await expect(page.locator('.practice-settings input[type=range]')).toHaveCount(7);
+  await expect(page.locator('.practice-settings input[type=range]')).toHaveCount(8);
   await expect(page.locator('.practice-settings input[type=number]')).toHaveCount(3);
   await expect(page.locator('.practice-settings input[type=checkbox]')).toHaveCount(6); // four plus the hands-free and pronunciation check toggles (shown where the browser has speech recognition)
   await expect(page.locator('.practice-settings select')).toHaveCount(7); // four plus a font for each card line

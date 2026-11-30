@@ -39,9 +39,9 @@ test('Profile lists every preset with a preview', async ({ page }) => {
   await expect(page.getByTestId('preview-pair-slower')).toHaveText('EN · 中 · EN 0.75× · 中 0.75×');
 });
 
-test('Sandwich plays source, target, source, target at the step speed times the global speed', async ({ page }) => {
+test('Sandwich plays source, target, source, target at the step speed times each side\'s speed', async ({ page }) => {
   await trackClips(page);
-  await seed(page, { playbackRate: 1.25 });
+  await seed(page, { sourceRate: 1.25, targetRate: 0.75 });
   await page.goto('/profile');
   await page.getByRole('radio', { name: /Sandwich/ }).check();
   await tab(page, 'Practice');
@@ -49,7 +49,8 @@ test('Sandwich plays source, target, source, target at the step speed times the 
   await expect.poll(async () => (await clips(page)).length, { timeout: 30000 }).toBe(4);
   const played = await clips(page);
   expect(played.map(lang)).toEqual(['en', 'zh', 'en', 'zh']);
-  expect(played.every((c) => c.rate === 1.25 && c.pitch)).toBe(true);
+  expect(played.map((c) => c.rate)).toEqual([1.25, 0.75, 1.25, 0.75]);
+  expect(played.every((c) => c.pitch)).toBe(true);
   await expect(page.locator('.status')).toHaveText('Session complete: maximum phrases reached', { timeout: 20000 });
 });
 

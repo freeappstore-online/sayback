@@ -31,8 +31,9 @@ export type Settings = {
   shuffle: boolean;
   /** Play each phrase this many times before moving on. */
   repeatCount: number;
-  /** Speed of the recordings (`playbackRate`), 1 is normal. */
-  playbackRate: number;
+  /** Speed of the source and target recordings, 1 is normal (sayback#18). */
+  sourceRate: number;
+  targetRate: number;
   showPinyin: boolean;
   /** Hide the target text until it has been spoken. */
   hideTarget: boolean;
@@ -75,7 +76,8 @@ export const defaultSettings: Settings = {
   loop: false,
   shuffle: false,
   repeatCount: 1,
-  playbackRate: 1,
+  sourceRate: 1,
+  targetRate: 1,
   showPinyin: true,
   hideTarget: false,
   originalSize: 22,
@@ -118,7 +120,9 @@ export function normalizeSettings(raw: unknown): Settings {
     loop: flag(r.loop, d.loop),
     shuffle: flag(r.shuffle, d.shuffle),
     repeatCount: number(r.repeatCount, 1, 5, d.repeatCount, true),
-    playbackRate: number(r.playbackRate, 0.5, 1.5, d.playbackRate),
+    // A saved single speed from before sayback#18 seeds both sides.
+    sourceRate: number(r.sourceRate, 0.5, 1.5, number(r.playbackRate, 0.5, 1.5, d.sourceRate)),
+    targetRate: number(r.targetRate, 0.5, 1.5, number(r.playbackRate, 0.5, 1.5, d.targetRate)),
     showPinyin: flag(r.showPinyin, d.showPinyin),
     hideTarget: flag(r.hideTarget, d.hideTarget),
     originalSize: number(r.originalSize, CARD_SIZE.min, CARD_SIZE.max, d.originalSize, true),

@@ -92,7 +92,7 @@ export default function Practice({settings,position,setPosition,controls}:{setti
 
  function run(i:number){
   const e=items.current[i]; if(!e)return; const s=live.current; setTargetSpoken(false); stopListening(); awaiting.current=false; resetCheck();
-  void player.playSequence(e,{reverse:s.reverse,steps:stepsFor(s.patternId,s.customSteps),rate:s.playbackRate,thinkingPauseMs:s.thinkingSec*1000,practicePauseMs:s.practiceSec*1000,
+  void player.playSequence(e,{reverse:s.reverse,steps:stepsFor(s.patternId,s.customSteps),rates:{source:s.sourceRate,target:s.targetRate},thinkingPauseMs:s.thinkingSec*1000,practicePauseMs:s.practiceSec*1000,
    // No wait after the phrase that ends the session.
    delayMs,
    // After the last repeat the app takes over: it checks the pronunciation and/or waits for a spoken command. Not while audio plays: listening starts with the practice pause.
