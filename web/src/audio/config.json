@@ -1,7 +1,15 @@
 {
   "engine": "kokoro",
   "sets": {
-    "en": { "language": "en", "voice": "af_heart", "communitySet": "" },
-    "zh": { "language": "zh", "voice": "zf_xiaobei", "communitySet": "" }
+    "en": {
+      "language": "en",
+      "voice": "af_heart",
+      "communitySet": "8b5402a5-193a-444f-98d6-afa5b71660e3"
+    },
+    "zh": {
+      "language": "zh",
+      "voice": "zf_xiaobei",
+      "communitySet": "3bbada33-cc6d-498f-8995-8f53c3126322"
+    }
   }
 }
