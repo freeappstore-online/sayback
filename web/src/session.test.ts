@@ -47,6 +47,8 @@ test('invalid or missing saved values fall back field by field', () => {
   expect(settings).toEqual({ ...defaultSettings, thinkingSec: 5, maxPhrases: 4, repeatCount: 1, playbackRate: 1.5, shuffle: true });
   expect(normalizeSettings(null)).toEqual(defaultSettings);
   expect(normalizeSettings('text')).toEqual(defaultSettings);
+  // The Kai typeface was removed (sayback#17); a saved choice falls back to the default.
+  expect(normalizeSettings({ translationFont: 'kai' }).translationFont).toBe(defaultSettings.translationFont);
 });
 
 test('an unreadable saved value gives the defaults and is not overwritten', () => {

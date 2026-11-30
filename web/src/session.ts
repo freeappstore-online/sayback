@@ -3,14 +3,9 @@ import { commandLangOptions, type CommandLangs } from './speech/commands';
 import { defaultPatternId, normalizeSteps, patternIds, presets, type Step } from './audio/pattern';
 import { difficulties, topics, types } from './ui/filters';
 
-export const cardFonts = { sans: 'System sans', serif: 'Serif', kai: 'Kai (brush)', mono: 'Monospace' } as const;
+/** Card typefaces: brand fonts and generic families only (FAS brand rule, sayback#17). Stacks live in index.css as `.card-font-<id>`. */
+export const cardFonts = { sans: 'Sans', serif: 'Serif', display: 'Display', mono: 'Monospace' } as const;
 export type CardFont = keyof typeof cardFonts;
-export const cardFontStacks: Record<CardFont, string> = {
-  sans: 'system-ui, -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif',
-  serif: 'Georgia, "Songti SC", "Noto Serif SC", SimSun, serif',
-  kai: '"Kaiti SC", STKaiti, KaiTi, "AR PL UKai CN", serif',
-  mono: 'ui-monospace, Menlo, Consolas, monospace',
-};
 export const CARD_SIZE = { min: 12, max: 64 };
 
 /** Practice settings. One typed object, saved on this device from the Profile page (sayback#6). */

@@ -168,7 +168,8 @@ test('card text size and font apply to the original, translation and pinyin sepa
   await expect(page.locator('.card')).not.toContainText(/now playing/i);
   await expect(page.locator('.english')).toHaveCSS('font-size', '40px');
   await expect(page.locator('.chinese')).toHaveCSS('font-size', '18px');
-  await expect(page.locator('.chinese')).toHaveCSS('font-family', /Georgia/);
+  await expect(page.locator('.chinese')).toHaveCSS('font-family', /^ui-serif, serif$/);
+  await expect(page.locator('.chinese')).toHaveAttribute('lang', 'zh-Hans');
   await expect(page.locator('.pinyin')).toHaveCSS('font-size', '30px');
   await page.goto('/profile');
   await expect(page.getByLabel(/Original size: 40px/)).toBeVisible();
