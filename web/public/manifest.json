@@ -9,6 +9,9 @@
   "id": "/",
   "scope": "/",
   "min_viewport_width": 320,
+  "permissions": [
+    { "name": "microphone", "reason": "Optional hands-free mode: listens for a spoken command word (Next, Again, Back, Stop) after each practice pause. Off by default; nothing is stored." }
+  ],
   "icons": [
     {
       "src": "/pwa-192x192.png",

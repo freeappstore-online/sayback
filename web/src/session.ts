@@ -1,4 +1,5 @@
 import { getPreference, setPreference } from '@freeappstore/sdk/persist';
+import { commandLangOptions, type CommandLangs } from './speech/commands';
 import { difficulties, topics, types } from './ui/filters';
 
 /** Practice settings. One typed object, saved on this device from the Profile page (sayback#6). */
@@ -29,6 +30,14 @@ export type Settings = {
   defaultTopic: string;
   defaultDifficulty: string;
   defaultType: string;
+  /** Hands-free mode: after the practice pause, wait for a spoken command word (sayback#7). */
+  handsFree: boolean;
+  /** Which languages the command words are listened for in. */
+  commandLangs: CommandLangs;
+  /** Seconds to wait for a command before giving up. 0 waits for ever. */
+  commandTimeoutSec: number;
+  /** What to do when no command is heard in time. */
+  onNoCommand: 'continue' | 'stop';
 };
 
 export const defaultSettings: Settings = {
@@ -47,6 +56,10 @@ export const defaultSettings: Settings = {
   defaultTopic: 'all',
   defaultDifficulty: 'all',
   defaultType: 'all',
+  handsFree: false,
+  commandLangs: 'both',
+  commandTimeoutSec: 15,
+  onNoCommand: 'continue',
 };
 
 const number = (v: unknown, min: number, max: number, fallback: number, whole = false) =>
@@ -74,6 +87,10 @@ export function normalizeSettings(raw: unknown): Settings {
     defaultTopic: option(r.defaultTopic, topics, d.defaultTopic),
     defaultDifficulty: option(r.defaultDifficulty, difficulties, d.defaultDifficulty),
     defaultType: option(r.defaultType, types, d.defaultType),
+    handsFree: flag(r.handsFree, d.handsFree),
+    commandLangs: option(r.commandLangs, commandLangOptions, d.commandLangs) as CommandLangs,
+    commandTimeoutSec: number(r.commandTimeoutSec, 0, 120, d.commandTimeoutSec, true),
+    onNoCommand: option(r.onNoCommand, ['continue', 'stop'], d.onNoCommand) as Settings['onNoCommand'],
   };
 }
 

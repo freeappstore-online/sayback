@@ -153,3 +153,18 @@ test('plays every recording at the requested speed', async () => {
   expect(el().defaultPlaybackRate).toBe(0.75);
   p.stop();
 });
+
+test('awaitCommand: after the practice pause the player emits practiced and not ended', async () => {
+  const p = new Player(), ended = vi.fn(), practiced = vi.fn(), states: string[] = [];
+  p.addEventListener('ended', ended); p.addEventListener('practiced', practiced);
+  const done = p.playSequence(entry(), { reverse: false, thinkingPauseMs: 0, practicePauseMs: 0, delayMs: () => 5000, awaitCommand: () => true, onState: (s) => states.push(s) });
+  await vi.waitFor(() => expect(played).toHaveLength(1));
+  el().onended?.();
+  await vi.waitFor(() => expect(played).toHaveLength(2));
+  el().onended?.();
+  await vi.advanceTimersByTimeAsync(10000);
+  await done;
+  expect(practiced).toHaveBeenCalledTimes(1);
+  expect(ended).not.toHaveBeenCalled();
+  expect(states.at(-1)).toBe('Listening');
+});

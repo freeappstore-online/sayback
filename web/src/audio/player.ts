@@ -1,5 +1,5 @@
 import type { Entry } from '../data/packLoader'; import { bundledUrl, resolveClip, type ClipSource, type Takes } from './clips';
-export type Options = { reverse: boolean; /** Playback speed of the recordings, 1 is normal. */ rate?: number; thinkingPauseMs: number; practicePauseMs: number; /** Silence after the practice pause, read when it starts so the app can skip it before the last phrase. */ delayMs?: () => number; onState?: (state: string) => void; onSource?: (source: ClipSource) => void };
+export type Options = { reverse: boolean; /** Playback speed of the recordings, 1 is normal. */ rate?: number; thinkingPauseMs: number; practicePauseMs: number; /** Silence after the practice pause, read when it starts so the app can skip it before the last phrase. */ delayMs?: () => number; onState?: (state: string) => void; onSource?: (source: ClipSource) => void; /** Read after the practice pause: true to emit `practiced` and wait for the app (a spoken command) instead of the delay and `ended`. */ awaitCommand?: () => boolean };
 export class Player extends EventTarget {
  takes: Takes = new Map();
  private generation = 0;
@@ -80,6 +80,11 @@ export class Player extends EventTarget {
    o.onState?.('Practice aloud');
    await this.wait(o.practicePauseMs, token);
    if (token !== this.generation) return;
+   if (o.awaitCommand?.()) {
+    o.onState?.('Listening');
+    this.emit('practiced');
+    return;
+   }
    const delay = o.delayMs?.() ?? 0;
    if (delay > 0) {
     o.onState?.('Next phrase soon');

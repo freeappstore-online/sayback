@@ -54,3 +54,9 @@ test('an unreadable saved value gives the defaults and is not overwritten', () =
   expect(loadSettings()).toEqual(defaultSettings);
   expect(localStorage.getItem('fas:sayback:settings')).toBe('{broken');
 });
+
+test('hands-free mode is off by default and its settings are read back or repaired', () => {
+  expect(defaultSettings).toMatchObject({ handsFree: false, commandLangs: 'both', commandTimeoutSec: 15, onNoCommand: 'continue' });
+  expect(normalizeSettings({ handsFree: true, commandLangs: 'zh', commandTimeoutSec: 30, onNoCommand: 'stop' })).toMatchObject({ handsFree: true, commandLangs: 'zh', commandTimeoutSec: 30, onNoCommand: 'stop' });
+  expect(normalizeSettings({ handsFree: 'yes', commandLangs: 'fr', commandTimeoutSec: -4, onNoCommand: 'quit' })).toMatchObject({ handsFree: false, commandLangs: 'both', commandTimeoutSec: 0, onNoCommand: 'continue' });
+});

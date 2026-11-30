@@ -156,6 +156,6 @@ test('the practice screen has no settings and Profile has them all', async ({ pa
   await page.getByRole('link', { name: 'Profile' }).click();
   await expect(page.locator('.practice-settings input[type=range]')).toHaveCount(4);
   await expect(page.locator('.practice-settings input[type=number]')).toHaveCount(3);
-  await expect(page.locator('.practice-settings input[type=checkbox]')).toHaveCount(4);
+  await expect(page.locator('.practice-settings input[type=checkbox]')).toHaveCount(5); // four plus the hands-free toggle (shown where the browser has speech recognition)
   await expect(page.locator('.practice-settings select')).toHaveCount(4);
 });
