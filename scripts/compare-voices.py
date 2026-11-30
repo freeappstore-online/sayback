@@ -191,8 +191,50 @@ def load_samples():
     return samples
 
 
+# sherpa-onnx models (extracted release archives under SHERPA_MODELS): name -> directory.
+SHERPA = {
+    'kokoro-v1.1-zh': 'kokoro-multi-lang-v1_1',
+    'melo-zh_en': 'vits-melo-tts-zh_en',
+    'matcha-baker': 'matcha-icefall-zh-baker',
+    'aishell3': 'vits-zh-aishell3',
+    'zh-ll': 'sherpa-onnx-vits-zh-ll',
+}
+
+
+def sherpa_tts(name, base):
+    import sherpa_onnx as so
+    d = Path(base) / SHERPA[name]
+
+    def files(*names):
+        return ','.join(str(d / x) for x in names if (d / x).exists())
+    if name == 'kokoro-v1.1-zh':
+        model = so.OfflineTtsModelConfig(kokoro=so.OfflineTtsKokoroModelConfig(
+            model=str(d / 'model.onnx'), voices=str(d / 'voices.bin'), tokens=str(d / 'tokens.txt'),
+            lexicon=files('lexicon-gb-en.txt', 'lexicon-zh.txt'), data_dir=str(d / 'espeak-ng-data'),
+            dict_dir=str(d / 'dict')), num_threads=4)
+        rules = files('date-zh.fst', 'phone-zh.fst', 'number-zh.fst')
+    elif name == 'matcha-baker':
+        model = so.OfflineTtsModelConfig(matcha=so.OfflineTtsMatchaModelConfig(
+            acoustic_model=str(d / 'model-steps-3.onnx'), vocoder=str(Path(base) / 'hifigan_v2.onnx'),
+            lexicon=str(d / 'lexicon.txt'), tokens=str(d / 'tokens.txt'), dict_dir=str(d / 'dict')), num_threads=4)
+        rules = files('phone.fst', 'date.fst', 'number.fst')
+    else:
+        onnx = {'melo-zh_en': 'model.onnx', 'aishell3': 'vits-aishell3.onnx', 'zh-ll': 'model.onnx'}[name]
+        model = so.OfflineTtsModelConfig(vits=so.OfflineTtsVitsModelConfig(
+            model=str(d / onnx), lexicon=str(d / 'lexicon.txt'), tokens=str(d / 'tokens.txt'),
+            dict_dir=str(d / 'dict') if (d / 'dict').exists() else ''), num_threads=4)
+        rules = files('phone.fst', 'date.fst', 'number.fst', 'new_heteronym.fst')
+    far = str(d / 'rule.far') if (d / 'rule.far').exists() else ''
+    return so.OfflineTts(so.OfflineTtsConfig(model=model, rule_fsts=rules, rule_fars=far))
+
+
+def pc(group):
+    return '-' if group is None else f"{group['cer']:.1%}"
+
+
 def aggregate(rows, pick):
     sel = [r for r in rows if pick(r)]
+    if not sel: return None
     return {'n': len(sel),
             'cer': sum(r['char_err'] for r in sel) / sum(r['chars'] for r in sel),
             'pinyin': 1 - sum(r['pinyin_err'] for r in sel) / sum(r['pinyin_n'] for r in sel),
@@ -207,18 +249,67 @@ def main():
     ap.add_argument('--g2p', choices=['espeak', 'misaki'], default='espeak',
                     help="text->phoneme front end: espeak = kokoro-onnx's built-in lang 'cmn' "
                          "(what generate-audio.py uses); misaki = misaki.zh.ZHG2P phonemes")
-    ap.add_argument('--voices', default=','.join(VOICES))
+    ap.add_argument('--engine', default='kokoro-onnx', choices=['kokoro-onnx', 'platform', *SHERPA],
+                    help='kokoro-onnx = Kokoro v1.0 (KOKORO_MODELS); the others run through sherpa-onnx '
+                         'from SHERPA_MODELS (a directory with the extracted release archives, plus '
+                         'hifigan_v2.onnx for matcha-baker)')
+    ap.add_argument('--voices', default=None,
+                    help='kokoro-onnx: comma list of voice names (default all 8). sherpa: speaker ids, '
+                         'comma list and/or ranges such as 3-102 or 0,5,9 (default 0)')
+    ap.add_argument('--manifest', help="with --engine platform: URL or file of a generation set manifest")
+    ap.add_argument('--screen', action='store_true',
+                    help='quick screen: only multi-character sentences, every third one (about 18)')
     ap.add_argument('--out', default='voice-comparison.json')
     ap.add_argument('--keep-audio', help='directory to keep the rendered wav files in')
     args = ap.parse_args()
 
-    from kokoro_onnx import Kokoro
     import whisper
-    models = Path(os.environ['KOKORO_MODELS'])
-    kokoro = Kokoro(str(models / 'kokoro-v1.0.onnx'), str(models / 'voices-v1.0.bin'))
     asr = whisper.load_model(args.whisper)
     samples = load_samples()
-    if args.g2p == 'misaki':
+    if args.screen:
+        samples = [s for s in samples if len(chars(s['text'])) > 1][::3]
+    if args.engine == 'platform':
+        # Score audio the platform already generated: --manifest is a community-generation set
+        # manifest (URL or JSON file) whose artifact keys are '<pack entry id>-zh'.
+        import io, subprocess, time, urllib.request
+        src = args.manifest
+        raw = urllib.request.urlopen(urllib.request.Request(src, headers={'User-Agent': 'sayback-compare'})).read() \
+            if src.startswith('http') else Path(src).read_bytes()
+        by_key = {a['key']: a for a in json.loads(raw)['artifacts']}
+        samples = [s for s in samples if f"{s['id']}-zh" in by_key]
+        voices = ['platform']
+
+        def render(text, voice):
+            art = by_key[f"{next(s['id'] for s in samples if s['text'] == text)}-zh"]
+            req = urllib.request.Request(art['url'], headers={'User-Agent': 'sayback-compare'})
+            for attempt in range(5):
+                try:
+                    m4a = urllib.request.urlopen(req, timeout=30).read()
+                    break
+                except OSError:
+                    if attempt == 4: raise
+                    time.sleep(3 * (attempt + 1))
+            wav = subprocess.run(['ffmpeg', '-v', 'error', '-i', 'pipe:0', '-f', 'wav', 'pipe:1'],
+                                 input=m4a, capture_output=True, check=True).stdout
+            return sf.read(io.BytesIO(wav), dtype='float32')
+    elif args.engine != 'kokoro-onnx':
+        tts = sherpa_tts(args.engine, os.environ['SHERPA_MODELS'])
+        voices = []
+        for part in filter(None, (args.voices or '0').split(',')):
+            a, _, b = part.partition('-')
+            voices += [str(v) for v in range(int(a), int(b or a) + 1)]
+
+        def render(text, voice):
+            out = tts.generate(text, sid=int(voice), speed=1.0)
+            return out.samples, out.sample_rate
+    else:
+        from kokoro_onnx import Kokoro
+        models = Path(os.environ['KOKORO_MODELS'])
+        kokoro = Kokoro(str(models / 'kokoro-v1.0.onnx'), str(models / 'voices-v1.0.bin'))
+        voices = (args.voices or ','.join(VOICES)).split(',')
+    if args.engine != 'kokoro-onnx':
+        pass
+    elif args.g2p == 'misaki':
         from kokoro_zh import mandarin_renderer  # the front end generate-audio.py uses
         render = mandarin_renderer(kokoro)
     else:
@@ -229,10 +320,10 @@ def main():
 
     # Ceiling: dictionary pinyin of the intended text vs pack pinyin (voice-independent).
     errs = [pinyin_errors(s['syls'], s['text'], s['text']) for s in samples]
-    results = {'whisper': args.whisper, 'g2p': args.g2p, 'samples': len(samples),
+    results = {'whisper': args.whisper, 'engine': args.engine, 'g2p': args.g2p, 'samples': len(samples),
                'pinyin_ceiling': round(1 - sum(e for e, _ in errs) / sum(n for _, n in errs), 4),
                'voices': {}}
-    for voice in args.voices.split(','):
+    for voice in voices:
         rows = []
         for s in samples:
             audio, sr = render(s['text'], voice)
@@ -251,16 +342,17 @@ def main():
             'all': aggregate(rows, lambda r: True),
             **{g: aggregate(rows, lambda r, g=g: r['group'] == g) for g in ('sandhi', 'polyphone', 'number')},
             'rows': rows}
+        Path(args.out).write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding='utf8')
 
     Path(args.out).write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding='utf8')
-    print(f"\nG2P `{args.g2p}`, Whisper `{args.whisper}`, {len(samples)} sentences per voice; "
+    print(f"\nEngine `{args.engine}`, G2P `{args.g2p}`, Whisper `{args.whisper}`, {len(samples)} sentences per voice; "
           f"pinyin ceiling (intended text vs pack pinyin) = {results['pinyin_ceiling']:.1%}\n")
     print('| Voice | CER | Exact | Pinyin | Sandhi CER | Polyphone CER | Number CER | Mean s | chars/s |')
     print('|---|---|---|---|---|---|---|---|---|')
     for v, r in results['voices'].items():
         a = r['all']
         print(f"| `{v}` | {a['cer']:.1%} | {a['exact']:.0%} | {a['pinyin']:.1%} | "
-              f"{r['sandhi']['cer']:.1%} | {r['polyphone']['cer']:.1%} | {r['number']['cer']:.1%} | "
+              f"{pc(r['sandhi'])} | {pc(r['polyphone'])} | {pc(r['number'])} | "
               f"{a['mean_dur']:.2f} | {a['cps']:.1f} |")
     print('\nMisrecognised sentences (reference -> transcript):')
     for v, r in results['voices'].items():
