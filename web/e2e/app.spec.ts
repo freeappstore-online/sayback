@@ -40,7 +40,6 @@ test.describe('platform recordings', () => {
     await expect(page.locator('.source')).toHaveText('Audio: platform recording');
     await expect(page.locator('.status')).toHaveText('Speaking target', { timeout: 15000 });
     await expect(page.locator('.source')).toHaveText('Audio: bundled recording');
-    await expect(page.locator('.notice')).toContainText('has not yet been reviewed');
   });
 
   test('falls back to the bundled recording when the platform file is unreachable', async ({ page }) => {

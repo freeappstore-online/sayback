@@ -19,7 +19,7 @@ Each phrase has two recordings, one per language. The app plays, in this order:
 2. otherwise the bundled recording in `web/public/audio/en-zh-v1/` (made locally by `scripts/generate-audio.py`, which renders only the missing files, with the voices of `config.json`; Mandarin goes through misaki's G2P, `scripts/kokoro_zh.py`).
 
 The app shows which one is playing, caches the platform recordings for offline use (service worker
-runtime cache, filled when the app loads), and keeps the "pronunciation has not yet been reviewed" notice.
+runtime cache, filled when the app loads),.
 The manifest is `GET /v1/apps/sayback/generation/sets/<set id>/manifest`; see the platform's
 `docs/community-generation.md`.
 

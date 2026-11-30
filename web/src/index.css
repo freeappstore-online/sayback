@@ -137,7 +137,6 @@ html { touch-action: manipulation; }
 .practice { max-width: 720px; width: 100%; margin: 0 auto; padding: 1.5rem 1.1rem 3.75rem; }
 .practice h2, .practice-settings h2 { font-size: 1.5rem; font-weight: 600; }
 .practice section { margin: 1.25rem 0; }
-.notice { background: var(--warning-soft); border: 1px solid var(--warning); border-radius: var(--radius); padding: 0.9rem; line-height: 1.5; }
 .row, .controls, .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
 .row { justify-content: space-between; }
 .practice button, .practice select, .practice-settings select, .practice-settings input[type=number] {
@@ -229,5 +228,4 @@ html { touch-action: manipulation; }
 .pattern-preview { display: block; margin: 0; }
 .steps { list-style: none; margin: 0.5rem 0; padding: 0; }
 .step { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0.5rem 0; padding: 0.5rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm); }
-.notice { padding: 0.35rem 0.75rem; font-size: 0.8rem; line-height: 1.3; }
 }

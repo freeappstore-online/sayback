@@ -14,7 +14,7 @@ test('the practice screen opens on the now-playing card, with no hero text', asy
   await expect(page.locator('.card')).toBeVisible();
   for (const text of ['OFFLINE PHRASE PRACTICE', 'Listen, think, and say it back.']) await expect(page.getByText(text)).toHaveCount(0);
   await expect(page.locator('.practice h1')).toHaveCount(0);
-  await expect(page.getByText('RECORDED AUDIO')).toBeVisible();
+  await expect(page.getByText('RECORDED AUDIO')).toHaveCount(0);
   await page.screenshot({ path: 'test-results/tabs-390-practice.png' });
 });
 
