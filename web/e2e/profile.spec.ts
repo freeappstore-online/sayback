@@ -156,8 +156,20 @@ test('the practice screen has no settings and Profile has them all', async ({ pa
   await expect(page.getByLabel('Language direction')).toHaveCount(0);
   await expect(page.getByLabel('Loop the queue')).toHaveCount(0);
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Profile' }).click();
-  await expect(page.locator('.practice-settings input[type=range]')).toHaveCount(4);
+  await expect(page.locator('.practice-settings input[type=range]')).toHaveCount(7);
   await expect(page.locator('.practice-settings input[type=number]')).toHaveCount(3);
   await expect(page.locator('.practice-settings input[type=checkbox]')).toHaveCount(6); // four plus the hands-free and pronunciation check toggles (shown where the browser has speech recognition)
-  await expect(page.locator('.practice-settings select')).toHaveCount(4);
+  await expect(page.locator('.practice-settings select')).toHaveCount(7); // four plus a font for each card line
+});
+
+test('card text size and font apply to the original, translation and pinyin separately', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('fas:sayback:settings', JSON.stringify({ originalSize: 40, translationSize: 18, pinyinSize: 30, translationFont: 'serif' })));
+  await page.goto('/');
+  await expect(page.locator('.card')).not.toContainText(/now playing/i);
+  await expect(page.locator('.english')).toHaveCSS('font-size', '40px');
+  await expect(page.locator('.chinese')).toHaveCSS('font-size', '18px');
+  await expect(page.locator('.chinese')).toHaveCSS('font-family', /Georgia/);
+  await expect(page.locator('.pinyin')).toHaveCSS('font-size', '30px');
+  await page.goto('/profile');
+  await expect(page.getByLabel(/Original size: 40px/)).toBeVisible();
 });

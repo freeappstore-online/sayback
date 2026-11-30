@@ -150,6 +150,7 @@ html { touch-action: manipulation; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.25rem; min-height: 215px; }
 .english { font-size: 1.35rem; font-weight: 700; }
 .chinese { font-size: 2rem; margin: 0.3em 0; }
+.english, .chinese, .pinyin { overflow-wrap: anywhere; }
 .status { color: var(--accent); font-weight: 700; }
 .source { margin: 0; font-size: 0.85rem; }
 .progress { margin: 0; font-weight: 700; }
@@ -218,6 +219,8 @@ html { touch-action: manipulation; }
 .sheet-actions { display: flex; justify-content: flex-end; margin-top: 1.25rem; }
 .pattern { border: 0; padding: 0; margin: 1rem 0; min-width: 0; }
 .pattern legend { font-size: 0.9rem; font-weight: 600; padding: 0; }
+.card-font { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); column-gap: 1rem; }
+.card-font .field { margin: 0.5rem 0; }
 .pattern-option { align-items: flex-start; padding: 0.25rem 0; }
 .pattern-preview { display: block; margin: 0; }
 .steps { list-style: none; margin: 0.5rem 0; padding: 0; }

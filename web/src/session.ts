@@ -3,6 +3,16 @@ import { commandLangOptions, type CommandLangs } from './speech/commands';
 import { defaultPatternId, normalizeSteps, patternIds, presets, type Step } from './audio/pattern';
 import { difficulties, topics, types } from './ui/filters';
 
+export const cardFonts = { sans: 'System sans', serif: 'Serif', kai: 'Kai (brush)', mono: 'Monospace' } as const;
+export type CardFont = keyof typeof cardFonts;
+export const cardFontStacks: Record<CardFont, string> = {
+  sans: 'system-ui, -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif',
+  serif: 'Georgia, "Songti SC", "Noto Serif SC", SimSun, serif',
+  kai: '"Kaiti SC", STKaiti, KaiTi, "AR PL UKai CN", serif',
+  mono: 'ui-monospace, Menlo, Consolas, monospace',
+};
+export const CARD_SIZE = { min: 12, max: 64 };
+
 /** Practice settings. One typed object, saved on this device from the Profile page (sayback#6). */
 export type Settings = {
   /** Play the target language first (Mandarin to English). */
@@ -31,6 +41,13 @@ export type Settings = {
   showPinyin: boolean;
   /** Hide the target text until it has been spoken. */
   hideTarget: boolean;
+  /** Card text (sayback#15): the original is the language played first, the translation the other. Sizes in px. */
+  originalSize: number;
+  translationSize: number;
+  pinyinSize: number;
+  originalFont: CardFont;
+  translationFont: CardFont;
+  pinyinFont: CardFont;
   /** Filters the main screen starts with. */
   defaultTopic: string;
   defaultDifficulty: string;
@@ -66,6 +83,12 @@ export const defaultSettings: Settings = {
   playbackRate: 1,
   showPinyin: true,
   hideTarget: false,
+  originalSize: 22,
+  translationSize: 32,
+  pinyinSize: 16,
+  originalFont: 'sans',
+  translationFont: 'sans',
+  pinyinFont: 'sans',
   defaultTopic: 'all',
   defaultDifficulty: 'all',
   defaultType: 'all',
@@ -80,6 +103,7 @@ export const defaultSettings: Settings = {
 
 const number = (v: unknown, min: number, max: number, fallback: number, whole = false) =>
   typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(min, whole ? Math.floor(v) : v)) : fallback;
+const fontIds = Object.keys(cardFonts);
 const flag = (v: unknown, fallback: boolean) => (typeof v === 'boolean' ? v : fallback);
 const option = (v: unknown, options: string[], fallback: string) => (typeof v === 'string' && options.includes(v) ? v : fallback);
 
@@ -102,6 +126,12 @@ export function normalizeSettings(raw: unknown): Settings {
     playbackRate: number(r.playbackRate, 0.5, 1.5, d.playbackRate),
     showPinyin: flag(r.showPinyin, d.showPinyin),
     hideTarget: flag(r.hideTarget, d.hideTarget),
+    originalSize: number(r.originalSize, CARD_SIZE.min, CARD_SIZE.max, d.originalSize, true),
+    translationSize: number(r.translationSize, CARD_SIZE.min, CARD_SIZE.max, d.translationSize, true),
+    pinyinSize: number(r.pinyinSize, CARD_SIZE.min, CARD_SIZE.max, d.pinyinSize, true),
+    originalFont: option(r.originalFont, fontIds, d.originalFont) as CardFont,
+    translationFont: option(r.translationFont, fontIds, d.translationFont) as CardFont,
+    pinyinFont: option(r.pinyinFont, fontIds, d.pinyinFont) as CardFont,
     defaultTopic: option(r.defaultTopic, topics, d.defaultTopic),
     defaultDifficulty: option(r.defaultDifficulty, difficulties, d.defaultDifficulty),
     defaultType: option(r.defaultType, types, d.defaultType),

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useToast } from '@freeappstore/sdk/ui';
-import type { Settings } from './session';
+import { CARD_SIZE, cardFonts, type CardFont, type Settings } from './session';
 import { isRecognitionSupported, requestMicrophone } from './speech/recognizer';
 import type { CommandLangs } from './speech/commands';
 import { loadHistory, clearHistory } from './history';
@@ -57,6 +57,15 @@ export function PracticeSettings({ settings, onChange }: { settings: Settings; o
         <label className="check"><input type="checkbox" checked={s.shuffle} onChange={(e) => update({ shuffle: e.target.checked })} /> Shuffle</label>
         <label className="check"><input type="checkbox" checked={s.showPinyin} onChange={(e) => update({ showPinyin: e.target.checked })} /> Show pinyin</label>
         <label className="check"><input type="checkbox" checked={s.hideTarget} onChange={(e) => update({ hideTarget: e.target.checked })} /> Hide the target text until it has been spoken</label>
+        <fieldset className="pattern">
+          <legend>Card text</legend>
+          {([['original', 'Original'], ['translation', 'Translation'], ['pinyin', 'Pinyin']] as const).map(([k, name]) => (
+            <div key={k} className="card-font">
+              <label className="field">{name} size: {s[`${k}Size`]}px<input type="range" min={CARD_SIZE.min} max={CARD_SIZE.max} step="1" value={s[`${k}Size`]} onChange={(e) => update({ [`${k}Size`]: Number(e.target.value) })} /></label>
+              <label className="field">{name} font<select value={s[`${k}Font`]} onChange={(e) => update({ [`${k}Font`]: e.target.value as CardFont })}>{Object.entries(cardFonts).map(([id, n]) => <option key={id} value={id}>{n}</option>)}</select></label>
+            </div>
+          ))}
+        </fieldset>
         <label className="field">Default topic<select value={s.defaultTopic} onChange={(e) => update({ defaultTopic: e.target.value })}>{topics.map((t) => <option key={t} value={t}>{topicLabel(t)}</option>)}</select></label>
         <label className="field">Default difficulty<select value={s.defaultDifficulty} onChange={(e) => update({ defaultDifficulty: e.target.value })}>{difficulties.map((d) => <option key={d} value={d}>{label(d)}</option>)}</select></label>
         <label className="field">Default type<select value={s.defaultType} onChange={(e) => update({ defaultType: e.target.value })}>{types.map((t) => <option key={t} value={t}>{label(t)}</option>)}</select></label>

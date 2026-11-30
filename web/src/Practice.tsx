@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { coreKeys, loadTakes, warmTakes, type ClipSource } from './audio/clips'; import { loadPack } from './data/packLoader'; import { filterEntries } from './ui/filters'; import { IconButton } from './ui/IconButton'; import { OverflowMenu } from './ui/OverflowMenu'; import { FilterSheet, activeFilters } from './ui/FilterSheet'; import { FilterIcon, NextIcon, PauseIcon, PlayIcon, PreviousIcon, ReplayIcon, StopIcon } from './ui/icons'; import { Player } from './audio/player';
 import { listenForCommand, listenForPhrase, type PhraseListener } from './speech/listener'; import type { CheckResult, Level } from './speech/compare'; import { addSession } from './history'; import { commandWords, type Command } from './speech/commands'; import { isRecognitionSupported } from './speech/recognizer';
 import { stepsFor } from './audio/pattern';
-import { buildOrder, formatClock, stopMessages, stopReason, type Settings } from './session';
+import { buildOrder, cardFontStacks, formatClock, stopMessages, stopReason, type Settings } from './session';
 const pack = loadPack();
 const TICK_MS = 250;
 /** How long after the practice pause the check keeps listening for the end of the phrase. */
@@ -26,6 +26,8 @@ export default function Practice({settings,position,setPosition,controls}:{setti
  const [progress,setProgress]=useState({completed:0,leftMs:null as number|null});
  const [showMore,setShowMore]=useState(0); const player=useRef(new Player()).current; const queue=filterEntries(pack.entries,topic,difficulty,type); const current=queue[index];
  const { reverse, maxPhrases, showPinyin, hideTarget } = settings;
+ const font=(k:'original'|'translation'|'pinyin')=>({fontSize:`${settings[`${k}Size`]}px`,fontFamily:cardFontStacks[settings[`${k}Font`]]});
+ const enRole=reverse?'translation':'original', zhRole=reverse?'original':'translation';
  // Everything the player's event handlers read lives in refs, so they never see a stale render.
  const live=useRef(settings); live.current=settings; const items=useRef(queue); items.current=queue;
  const active=useRef(false), pausedRef=useRef(false);
@@ -187,7 +189,7 @@ export default function Practice({settings,position,setPosition,controls}:{setti
  </div>;
  return <div className="practice">{controls&&createPortal(bar,controls)}<div className="notice" role="note">RECORDED AUDIO - pronunciation has not yet been reviewed.</div>
   {sheet&&<FilterSheet initial={{topic,difficulty,type}} onClose={()=>setSheet(false)} onApply={f=>{setSheet(false);if(f.topic!==topic||f.difficulty!==difficulty||f.type!==type)change(()=>setPosition(p=>({...p,...f})));}}/>}
-  <section className="card" aria-live="polite"><div className="row"><strong>NOW PLAYING</strong></div>{current ? <>{(!reverse||!veiled)&&<p className="english">{current.en}</p>}{(reverse||!veiled)&&<><p className="chinese">{current.zh}</p>{showPinyin&&<p>{current.pinyin}</p>}</>}{veiled&&<p>Target hidden until it has been spoken.</p>}</> : <p>No entries match these filters.</p>}
+  <section className="card" aria-live="polite">{current ? <>{(!reverse||!veiled)&&<p className="english" style={font(enRole)}>{current.en}</p>}{(reverse||!veiled)&&<><p className="chinese" style={font(zhRole)}>{current.zh}</p>{showPinyin&&<p className="pinyin" style={font('pinyin')}>{current.pinyin}</p>}</>}{veiled&&<p>Target hidden until it has been spoken.</p>}</> : <p>No entries match these filters.</p>}
    {running&&<p className="progress">Phrase {shown}{maxPhrases>0?` of ${maxPhrases}`:''}{progress.leftMs!==null?` - ${formatClock(progress.leftMs)} left`:''}</p>}
    {listening&&<p className="listening" data-testid="listening"><span className="dot" aria-hidden="true"/>{listening==='phrase'?'Listening. Say the phrase aloud':`Listening. Say: ${commandWords(settings.commandLangs).join(', ')}`}</p>}
    {result&&<div className="check" data-testid="check-result" data-level={result.level}><strong>{pack.entries.find(e=>e.id===result.id)?.[settings.reverse?'en':'zh']}</strong> <span className="badge">{result.heard?levelLabel[result.level]:'Nothing heard'}</span>{result.replayed&&<span> (after a replay)</span>}{result.heard&&<p>Heard: {result.heard}</p>}{result.diffs.length>0&&<p>Differs: {result.diffs.map(d=>`${d.text}${d.kind==='tone'?' (tone)':d.kind==='missing'?' (missing)':''}`).join(', ')}</p>}<p className="hint">A guide only: speech recognition can mishear you.</p></div>}
