@@ -5,6 +5,8 @@ import { isRecognitionSupported, requestMicrophone } from './speech/recognizer';
 import type { CommandLangs } from './speech/commands';
 import { loadHistory, clearHistory } from './history';
 import { loadPack } from './data/packLoader';
+import { IconButton } from './ui/IconButton';
+import { TrashIcon } from './ui/icons';
 import { difficulties, topics, types } from './ui/filters';
 
 const pack = loadPack();
@@ -84,7 +86,7 @@ export function PracticeSettings({ settings, onChange }: { settings: Settings; o
         <div data-testid="check-history">
           <h4>Recent checked sessions</h4>
           <ul>{history.map((h) => <li key={h.at}>{new Date(h.at).toLocaleString()}: {h.matched} matched, {h.close} close, {h.missed} missed{h.practise.length > 0 ? `. Practise again: ${h.practise.map((id) => pack.entries.find((e) => e.id === id)?.en ?? id).join(', ')}` : ''}</li>)}</ul>
-          <button type="button" onClick={() => { if (clearHistory()) setHistory([]); else toast.show('Could not clear the history', { variant: 'error' }); }}>Clear history</button>
+          <IconButton label="Clear history" icon={<TrashIcon />} onClick={() => { if (clearHistory()) setHistory([]); else toast.show('Could not clear the history', { variant: 'error' }); }} />
         </div>
       )}
     </section>

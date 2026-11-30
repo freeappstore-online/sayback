@@ -35,6 +35,8 @@ const startPosition = (s: Settings): Position => ({ topic: s.defaultTopic, diffi
 export default function App() {
   const [path, setPath] = useState(currentPath);
   const [settings, setSettings] = useState(loadSettings);
+  // The Shell top bar slot the Practice screen renders its playback buttons into.
+  const [controls, setControls] = useState<HTMLElement | null>(null);
   const [position, setPosition] = useState(() => startPosition(settings));
 
   useEffect(() => {
@@ -58,14 +60,14 @@ export default function App() {
   };
 
   return (
-    <Shell app={fas} appName="Sayback" nav={nav} renderNav={tabBar} onNavigate={navigate} profileHref="/profile" headerAppearance={false}>
+    <Shell app={fas} appName="Sayback" nav={nav} renderNav={tabBar} onNavigate={navigate} profileHref="/profile" headerAppearance={false} headerActions={<div ref={setControls} className="topbar-slot" />}>
       <div className="pb-20 sm:pb-0">
       {path === '/profile' ? (
         <ProfilePage app={fas} appName="Sayback" about="Listen to a phrase in English or Mandarin, think, and say it back. Your settings stay on this device.">
           <PracticeSettings settings={settings} onChange={change} />
         </ProfilePage>
       ) : (
-        <Practice settings={settings} position={position} setPosition={setPosition} />
+        <Practice settings={settings} position={position} setPosition={setPosition} controls={controls} />
       )}
       </div>
     </Shell>

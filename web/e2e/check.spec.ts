@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { fakeRecognizer, seed } from './fakeSpeech';
+import { stopSession } from './filters';
 
 test.beforeEach(({ page }) =>
   page.route('**/v1/apps/sayback/generation/sets/*/manifest', (route) =>
@@ -76,7 +77,7 @@ test('Mandarin: a match, a close tone and a miss show a badge with the differing
   await expect(result(page)).toHaveAttribute('data-level', 'missed');
   await expect(result(page)).toContainText('Differs');
   await expect(result(page)).toContainText('A guide only');
-  await page.getByRole('button', { name: 'Stop' }).click();
+  await stopSession(page);
   const summary = page.getByTestId('check-summary');
   await expect(summary).toContainText('1 matched, 1 close, 1 missed');
   await expect(summary).toContainText('Practise again: Good evening');

@@ -1,9 +1,10 @@
 ﻿import {test, expect, type Page} from '@playwright/test'; import {readFileSync} from 'node:fs';
+import {applyFilters} from './filters';
 const config=JSON.parse(readFileSync(new URL('../src/audio/config.json',import.meta.url),'utf8')) as {sets:Record<string,{communitySet:string}>};
 // No test reaches the real platform: by default the manifests are empty, so the bundled recordings play.
 test.beforeEach(({page})=>page.route('**/v1/apps/sayback/generation/sets/*/manifest',route=>route.fulfill({json:{artifacts:[]},headers:{'access-control-allow-origin':'*'}})));
 test('recorded audio plays, filters and pauses at mobile size', async ({page})=>{
- await page.goto('/'); await page.getByRole('button',{name:'food',exact:true}).click(); await expect(page.locator('.card')).toContainText('Water'); await expect(page.locator('.card')).toContainText('水');
+ await page.goto('/'); await applyFilters(page,{topic:'food'}); await expect(page.locator('.card')).toContainText('Water'); await expect(page.locator('.card')).toContainText('水');
  const response=page.waitForResponse(r=>r.url().includes('/audio/en-zh-v1/water-en.m4a') && r.ok()); await page.getByRole('button',{name:'Play',exact:true}).click(); await response; await expect(page.locator('.status')).toHaveText('Speaking source'); await page.getByRole('button',{name:'Pause',exact:true}).click(); await expect(page.getByRole('button',{name:'Resume'})).toBeVisible(); expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
 });
 test('app shell, phrase pack and recordings reload offline', async ({page,context})=>{ await page.goto('/'); await page.evaluate(()=>navigator.serviceWorker.ready); await page.reload(); await context.setOffline(true); await page.reload(); await expect(page.locator('.card')).toContainText('你好'); const status=await page.evaluate(async()=> (await fetch('/audio/en-zh-v1/hello-zh.m4a')).status); expect(status).toBe(200); });

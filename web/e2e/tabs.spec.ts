@@ -40,7 +40,7 @@ test('the tab bar sits at the bottom on a phone, marks the current tab and keeps
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator('.card .english')).toHaveText(english!);
-  await expect(page.locator('.card .row span')).toHaveText(/^3 \//);
+  await expect(page.getByTestId('topbar-progress')).toHaveText(/^3\//);
 });
 
 test('on a wide screen the tabs are inline in the header and Profile is the avatar', async ({ page }) => {

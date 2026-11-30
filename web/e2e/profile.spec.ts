@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { applyFilters } from './filters';
 
 test.beforeEach(({ page }) =>
   page.route('**/v1/apps/sayback/generation/sets/*/manifest', (route) =>
@@ -74,19 +75,20 @@ test('practice settings are saved on the device and still applied after a reload
 
   // The main screen starts from the saved defaults and direction.
   await page.goto('/');
-  await expect(page.getByRole('button', { name: 'food', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByLabel('Difficulty')).toHaveValue('beginner');
-  await expect(page.getByLabel('Type')).toHaveValue('word');
+  await expect(page.getByRole('button', { name: 'Filters, 3 active' })).toBeVisible();
+  await page.getByRole('button', { name: /^Filters/ }).click();
+  for (const [group, value] of [['Topic', 'food'], ['Difficulty', 'beginner'], ['Type', 'word']]) await expect(page.getByRole('group', { name: group }).getByRole('button', { name: value, exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('Escape');
   await expect(page.locator('ol li button span').first()).toHaveText('水');
   await expect(card(page)).not.toContainText('shuǐ');
 });
 
 test('the Profile page is reachable by keyboard and Practice keeps its place', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'food', exact: true }).click();
+  await applyFilters(page, { topic: 'food' });
   await page.locator('ol li button').nth(1).click();
-  const place = await card(page).locator('.row span').textContent();
-  expect(place?.trim().startsWith('2 /')).toBe(true);
+  const place = await page.getByTestId('topbar-progress').textContent();
+  expect(place?.trim().startsWith('2/')).toBe(true);
   const english = await card(page).locator('.english').textContent();
 
   await page.locator('body').focus();
@@ -98,8 +100,8 @@ test('the Profile page is reachable by keyboard and Practice keeps its place', a
   await tabTo(page, 'Practice');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByRole('button', { name: 'food', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(card(page).locator('.row span')).toHaveText(place!.trim());
+  await expect(page.getByRole('button', { name: 'Filters, 1 active' })).toBeVisible();
+  await expect(page.getByTestId('topbar-progress')).toHaveText(place!.trim());
   await expect(card(page).locator('.english')).toHaveText(english!);
 
   // Browser Back returns to the same place too.

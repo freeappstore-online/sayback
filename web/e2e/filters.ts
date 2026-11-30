@@ -1,0 +1,18 @@
+import type { Page } from '@playwright/test';
+
+/** Stop lives in the "More controls" menu on a phone and inline on a wide screen. */
+export async function stopSession(page: Page) {
+  const stop = page.getByRole('button', { name: 'Stop', exact: true });
+  if (!(await stop.isVisible())) await page.getByRole('button', { name: 'More controls' }).click();
+  await stop.click();
+}
+
+/** Opens the filter sheet, picks the given values and applies them. */
+export async function applyFilters(page: Page, f: { topic?: string; difficulty?: string; type?: string }) {
+  await page.getByRole('button', { name: /^Filters/ }).click();
+  const sheet = page.getByRole('dialog', { name: 'Filters' });
+  for (const [group, value] of [['Topic', f.topic], ['Difficulty', f.difficulty], ['Type', f.type]] as const) {
+    if (value) await sheet.getByRole('group', { name: group }).getByRole('button', { name: value, exact: true }).click();
+  }
+  await sheet.getByRole('button', { name: 'Apply filters' }).click();
+}

@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { applyFilters, stopSession } from './filters';
 
 test.beforeEach(({ page }) =>
   page.route('**/v1/apps/sayback/generation/sets/*/manifest', (route) =>
@@ -78,12 +79,12 @@ test('session timer lets the current phrase finish, then stops', async ({ page }
 
 test('loop restarts from the first entry and the queue ends without it', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'numbers', exact: true }).click();
+  await applyFilters(page, { topic: 'numbers' });
   const count = await page.locator('ol li').count();
   expect(count).toBeGreaterThan(1);
   await page.evaluate((max) => localStorage.setItem('fas:sayback:settings', JSON.stringify({ thinkingSec: 0, practiceSec: 0, delaySec: 0, maxPhrases: max, loop: true })), count + 1);
   await page.reload();
-  await page.getByRole('button', { name: 'numbers', exact: true }).click();
+  await applyFilters(page, { topic: 'numbers' });
   await play(page);
   await expect(page.locator('.progress')).toContainText(`Phrase ${count + 1} of ${count + 1}`, { timeout: 60000 });
   await expect(page.locator('.status')).toHaveText('Session complete: maximum phrases reached', { timeout: 20000 });
@@ -92,7 +93,7 @@ test('loop restarts from the first entry and the queue ends without it', async (
 test('without loop the session ends at the end of the queue', async ({ page }) => {
   await seed(page, pauses(0, 0, 0));
   await page.goto('/');
-  await page.getByRole('button', { name: 'emergency', exact: true }).click();
+  await applyFilters(page, { topic: 'emergency' });
   await play(page);
   await expect(page.locator('.status')).toHaveText('Queue complete', { timeout: 60000 });
 });
@@ -109,7 +110,7 @@ test('pause, next, previous and stop work during continuous play', async ({ page
   await expect(page.locator('.status')).toHaveText('Think', { timeout: 10000 });
   await page.getByRole('button', { name: 'Previous', exact: true }).click();
   await expect(card(page)).toContainText('Hello');
-  await page.getByRole('button', { name: 'Stop', exact: true }).click();
+  await stopSession(page);
   await expect(page.locator('.status')).toHaveText('Stopped');
   await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible();
 });

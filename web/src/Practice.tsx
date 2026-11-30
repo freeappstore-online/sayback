@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react';
-import { loadTakes, warmTakes, type ClipSource } from './audio/clips'; import { loadPack } from './data/packLoader'; import { difficulties, filterEntries, topics, types } from './ui/filters'; import { Player } from './audio/player';
+import { createPortal } from 'react-dom';
+import { loadTakes, warmTakes, type ClipSource } from './audio/clips'; import { loadPack } from './data/packLoader'; import { filterEntries } from './ui/filters'; import { IconButton } from './ui/IconButton'; import { OverflowMenu } from './ui/OverflowMenu'; import { FilterSheet, activeFilters } from './ui/FilterSheet'; import { FilterIcon, NextIcon, PauseIcon, PlayIcon, PreviousIcon, ReplayIcon, StopIcon } from './ui/icons'; import { Player } from './audio/player';
 import { listenForCommand, listenForPhrase, type PhraseListener } from './speech/listener'; import type { CheckResult, Level } from './speech/compare'; import { addSession } from './history'; import { commandWords, type Command } from './speech/commands'; import { isRecognitionSupported } from './speech/recognizer';
 import { buildOrder, formatClock, stopMessages, stopReason, type Settings } from './session';
 const pack = loadPack();
@@ -12,9 +13,11 @@ const levelLabel: Record<Level, string> = { match: 'Match', close: 'Close', miss
 /** Where the learner is in the queue. App owns it, so it survives a visit to Profile. */
 export type Position = { topic: string; difficulty: string; type: string; index: number };
 
-export default function Practice({settings,position,setPosition}:{settings:Settings;position:Position;setPosition:Dispatch<SetStateAction<Position>>}) {
+/** `controls` is the slot in the Shell top bar that the playback buttons are rendered into. */
+export default function Practice({settings,position,setPosition,controls}:{settings:Settings;position:Position;setPosition:Dispatch<SetStateAction<Position>>;controls:HTMLElement|null}) {
  const {topic,difficulty,type,index}=position;
- const setTopic=(v:string)=>setPosition(p=>({...p,topic:v})), setDifficulty=(v:string)=>setPosition(p=>({...p,difficulty:v})), setType=(v:string)=>setPosition(p=>({...p,type:v})), setIndex=(v:number)=>setPosition(p=>({...p,index:v}));
+ const [sheet,setSheet]=useState(false);
+ const setIndex=(v:number)=>setPosition(p=>({...p,index:v}));
  const [targetSpoken,setTargetSpoken]=useState(false);
  const [status,setStatus]=useState('Ready'), [running,setRunning]=useState(false), [paused,setPaused]=useState(false), [source,setSource]=useState<ClipSource|null>(null);
  const [listening,setListening]=useState<null|'command'|'phrase'>(null);
@@ -165,16 +168,24 @@ export default function Practice({settings,position,setPosition}:{settings:Setti
  const shown=progress.completed+1;
  // Hidden only while a phrase is playing and its target has not been spoken yet.
  const veiled=hideTarget&&running&&!targetSpoken;
- return <div className="practice"><div className="notice" role="note">RECORDED AUDIO - pronunciation has not yet been reviewed.</div>
-  <section aria-label="Filters"><div className="row"><label>Difficulty <select value={difficulty} onChange={e=>change(()=>setDifficulty(e.target.value))}>{difficulties.map(d=><option key={d} value={d}>{d==='all'?'All':d}</option>)}</select></label><label>Type <select value={type} onChange={e=>change(()=>setType(e.target.value))}>{types.map(t=><option key={t} value={t}>{t==='all'?'All':t}</option>)}</select></label></div><div className="chips" aria-label="Topic">{topics.map(t=><button key={t} aria-pressed={topic===t} onClick={()=>change(()=>setTopic(t))}>{t}</button>)}</div></section>
-  <section className="card" aria-live="polite"><div className="row"><strong>NOW PLAYING</strong><span>{queue.length ? index+1 : 0} / {queue.length}</span></div>{current ? <>{(!reverse||!veiled)&&<p className="english">{current.en}</p>}{(reverse||!veiled)&&<><p className="chinese">{current.zh}</p>{showPinyin&&<p>{current.pinyin}</p>}</>}{veiled&&<p>Target hidden until it has been spoken.</p>}</> : <p>No entries match these filters.</p>}
+ const filtersOn=activeFilters({topic,difficulty,type});
+ const bar=<div className="topbar-controls" role="group" aria-label="Playback">
+  <IconButton label="Previous" icon={<PreviousIcon/>} onClick={()=>move(-1)} disabled={!current}/>
+  <IconButton primary label={!running?'Play':paused?'Resume':'Pause'} icon={running&&!paused?<PauseIcon/>:<PlayIcon/>} onClick={!running?start:paused?resume:pause} disabled={!running&&!current}/>
+  <IconButton label="Next" icon={<NextIcon/>} onClick={()=>move(1)} disabled={!current}/>
+  <span className="topbar-inline"><IconButton label="Replay" icon={<ReplayIcon/>} onClick={()=>{if(active.current)move(0);else start();}} disabled={!current}/><IconButton label="Stop" icon={<StopIcon/>} onClick={stop} disabled={!running}/></span>
+  <IconButton label={filtersOn?`Filters, ${filtersOn} active`:'Filters'} icon={<FilterIcon/>} badge={filtersOn} onClick={()=>setSheet(true)}/>
+  <OverflowMenu label="More controls" className="topbar-more"><IconButton label="Replay" icon={<ReplayIcon/>} onClick={()=>{if(active.current)move(0);else start();}} disabled={!current}/><IconButton label="Stop" icon={<StopIcon/>} onClick={stop} disabled={!running}/></OverflowMenu>
+  <span className="topbar-progress" data-testid="topbar-progress" title={progress.leftMs!==null&&running?`${formatClock(progress.leftMs)} left`:undefined}>{queue.length?index+1:0}/{queue.length}{running&&progress.leftMs!==null?` · ${formatClock(progress.leftMs)}`:''}</span>
+ </div>;
+ return <div className="practice">{controls&&createPortal(bar,controls)}<div className="notice" role="note">RECORDED AUDIO - pronunciation has not yet been reviewed.</div>
+  {sheet&&<FilterSheet initial={{topic,difficulty,type}} onClose={()=>setSheet(false)} onApply={f=>{setSheet(false);if(f.topic!==topic||f.difficulty!==difficulty||f.type!==type)change(()=>setPosition(p=>({...p,...f})));}}/>}
+  <section className="card" aria-live="polite"><div className="row"><strong>NOW PLAYING</strong></div>{current ? <>{(!reverse||!veiled)&&<p className="english">{current.en}</p>}{(reverse||!veiled)&&<><p className="chinese">{current.zh}</p>{showPinyin&&<p>{current.pinyin}</p>}</>}{veiled&&<p>Target hidden until it has been spoken.</p>}</> : <p>No entries match these filters.</p>}
    {running&&<p className="progress">Phrase {shown}{maxPhrases>0?` of ${maxPhrases}`:''}{progress.leftMs!==null?` - ${formatClock(progress.leftMs)} left`:''}</p>}
    {listening&&<p className="listening" data-testid="listening"><span className="dot" aria-hidden="true"/>{listening==='phrase'?'Listening. Say the phrase aloud':`Listening. Say: ${commandWords(settings.commandLangs).join(', ')}`}</p>}
    {result&&<div className="check" data-testid="check-result" data-level={result.level}><strong>{pack.entries.find(e=>e.id===result.id)?.[settings.reverse?'en':'zh']}</strong> <span className="badge">{result.heard?levelLabel[result.level]:'Nothing heard'}</span>{result.replayed&&<span> (after a replay)</span>}{result.heard&&<p>Heard: {result.heard}</p>}{result.diffs.length>0&&<p>Differs: {result.diffs.map(d=>`${d.text}${d.kind==='tone'?' (tone)':d.kind==='missing'?' (missing)':''}`).join(', ')}</p>}<p className="hint">A guide only: speech recognition can mishear you.</p></div>}
    {checkNote&&<p role="status" className="hint">{checkNote}</p>}
    <p className="status">{status}</p>{source&&<p className="source" data-source={source}>Audio: {source==='community'?'platform recording':'bundled recording'}</p>}</section>
   {summary&&<section className="card summary" aria-label="Pronunciation summary" data-testid="check-summary"><h2>Pronunciation check</h2><p>{summary.matched} matched, {summary.close} close, {summary.missed} missed. A guide, not a grade.</p>{summary.practise.length>0&&<p>Practise again: {summary.practise.map(id=>pack.entries.find(e=>e.id===id)?.en).join(', ')}</p>}</section>}
-  <section aria-label="Playback"><div className="controls"><button onClick={()=>move(-1)} disabled={!current} aria-label="Previous">Previous</button>{!running?<button className="primary" onClick={start} disabled={!current}>Play</button>:<button className="primary" onClick={paused?resume:pause}>{paused?'Resume':'Pause'}</button>}<button onClick={()=>{if(active.current)move(0);else start();}} disabled={!current}>Replay</button><button onClick={()=>move(1)} disabled={!current} aria-label="Next">Next</button><button onClick={stop}>Stop</button></div>
-  </section>
   <section><h2>Queue</h2><ol>{queue.map((e,i)=><li key={e.id}><button className={i===index?'selected':''} onClick={()=>choose(i)}><span>{reverse?e.zh:e.en}</span>{!hideTarget&&<span>{reverse?e.en:e.zh}</span>}</button></li>)}</ol></section><footer>Phrase pack v{pack.version} - <a href="https://freeappstore.online">FreeAppStore</a></footer></div>;
 }
