@@ -6,7 +6,7 @@ import { pwaOptions } from '@freeappstore/sdk/pwa-config';
 export default defineConfig({
  plugins: [react(), tailwindcss(), VitePWA(pwaOptions({
   workbox: {
-   globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2,ogg,json}'],
+   globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2,m4a,json}'],
    // An override replaces pwaOptions' own runtimeCaching, so its two font rules are repeated here.
    // (No `//` inside a pattern: the compliance check reads it as a comment.)
    runtimeCaching: [

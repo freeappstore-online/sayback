@@ -12,7 +12,7 @@ const APP = 'sayback';
 
 /** The bundled recording. The one place that names the bundled folder and file format. */
 export function bundledUrl(id: string, lang: Lang): string {
-  return `/audio/en-zh-v1/${id}-${lang}.ogg`;
+  return `/audio/en-zh-v1/${id}-${lang}.m4a`;
 }
 
 /** The platform recording when its manifest has one, otherwise the bundled one. */

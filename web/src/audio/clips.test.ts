@@ -25,7 +25,7 @@ test('plays the platform recording when there is one, else the bundled one', () 
     source: 'community',
   });
   expect(resolveClip('hello', 'en', takes)).toEqual({ url: bundledUrl('hello', 'en'), source: 'bundled' });
-  expect(bundledUrl('hello', 'en')).toBe('/audio/en-zh-v1/hello-en.ogg');
+  expect(bundledUrl('hello', 'en')).toBe('/audio/en-zh-v1/hello-en.m4a');
 });
 
 test('only languages with a recorded set id have a manifest URL', () => {

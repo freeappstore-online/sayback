@@ -41,7 +41,7 @@ does the same listing.
 Run it again after adding pack entries. A different voice is a different set: clear that language's
 `communitySet` and set `voice` first. The app must be opted in to generation on the platform.
 
-The bundled recordings stay as the fallback; their folder and format are named once, in
+The bundled recordings stay as the fallback; their folder and format (AAC in MP4, `.m4a`) are named once, in
 `bundledUrl` in `web/src/audio/clips.ts`.
 
 ## Develop
