@@ -3,6 +3,7 @@ import { ProfilePage, Shell, type ShellNavContext } from '@freeappstore/sdk/ui';
 import { fas } from './fas';
 import Practice, { type Position } from './Practice';
 import { PracticeSettings } from './PracticeSettings';
+import { usePhone } from './ui/phone';
 import { loadSettings, saveSettings, type Settings } from './session';
 
 const nav = [{ label: 'Practice', href: '/' }];
@@ -11,15 +12,14 @@ const Icon = ({ children }: { children: ReactNode }) => (
 );
 const icons: Record<string, ReactNode> = {
   '/': <Icon><polygon points="6 3 20 12 6 21 6 3" /></Icon>,
-  '/profile': <Icon><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></Icon>,
 };
-/** As in Radio: a fixed bottom tab bar with icons on phones, inline tabs from the sm breakpoint up. Profile is a tab here and the avatar on desktop. */
+/** Tabs in the top bar on every screen size; Profile is the Shell's avatar link. Phones keep the bottom for playback (sayback#21). */
 const tabBar = ({ items, currentPath, onNavigate }: ShellNavContext) => (
-  <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-50 flex h-16 max-w-full items-stretch justify-around border-t border-line bg-panel pb-[env(safe-area-inset-bottom)] sm:static sm:h-auto sm:justify-start sm:gap-1 sm:border-0 sm:bg-transparent sm:pb-0">
-    {[...items, { label: 'Profile', href: '/profile' }].map((item) => (
+  <nav aria-label="Main" className="flex items-stretch gap-1">
+    {items.map((item) => (
       <a key={item.href} href={item.href} aria-current={currentPath.split('?')[0] === item.href ? 'page' : undefined}
         onClick={(e) => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && e.button === 0) { e.preventDefault(); onNavigate(item.href); } }}
-        className={`flex min-h-11 min-w-11 flex-1 flex-col items-center justify-center rounded px-1 text-xs text-ink focus-visible:outline-2 focus-visible:outline-accent aria-[current=page]:font-bold aria-[current=page]:text-accent sm:flex-none ${item.href === '/profile' ? 'sm:hidden' : ''}`}>
+        className="flex min-h-11 min-w-11 flex-col items-center justify-center rounded px-1 text-xs text-ink focus-visible:outline-2 focus-visible:outline-accent aria-[current=page]:font-bold aria-[current=page]:text-accent">
         {icons[item.href]}<span>{item.label}</span>
       </a>
     ))}
@@ -38,6 +38,8 @@ export default function App() {
   // The Shell top bar slot the Practice screen renders its playback buttons into.
   const [controls, setControls] = useState<HTMLElement | null>(null);
   const [position, setPosition] = useState(() => startPosition(settings));
+  // On a phone, Practice shows the status bar under its playback bar instead.
+  const phonePractice = usePhone() && path !== '/profile';
 
   useEffect(() => {
     const sync = () => setPath(currentPath());
@@ -60,8 +62,8 @@ export default function App() {
   };
 
   return (
-    <Shell app={fas} appName="Sayback" nav={nav} renderNav={tabBar} onNavigate={navigate} profileHref="/profile" headerAppearance={false} headerActions={<div ref={setControls} className="topbar-slot" />}>
-      <div className="pb-20 sm:pb-0">
+    <Shell app={fas} appName="Sayback" nav={nav} renderNav={tabBar} onNavigate={navigate} profileHref="/profile" headerAppearance={false} statusBar={!phonePractice} headerActions={<div ref={setControls} className="topbar-slot" />}>
+      <div className={phonePractice ? "pb-28" : undefined}>
       {path === '/profile' ? (
         <ProfilePage app={fas} appName="Sayback" about="Listen to a phrase in English or Mandarin, think, and say it back. Your settings stay on this device.">
           <PracticeSettings settings={settings} onChange={change} />

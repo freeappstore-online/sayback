@@ -18,25 +18,31 @@ test('the practice screen opens on the now-playing card, with no hero text', asy
   await page.screenshot({ path: 'test-results/tabs-390-practice.png' });
 });
 
-test('the tab bar sits at the bottom on a phone, marks the current tab and keeps the queue position', async ({ page }) => {
+test('on a phone the top bar has the Practice tab, Filters and Profile, and keeps the queue position', async ({ page }) => {
   await page.goto('/');
-  const bar = tabs(page);
-  const box = (await bar.boundingBox())!;
-  expect(box.y + box.height).toBeCloseTo(844, 0);
-  await expect(bar.getByRole('link')).toHaveText(['Practice', 'Profile']);
-  for (const link of await bar.getByRole('link').all()) expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-  await expect(bar.getByRole('link', { name: 'Practice' })).toHaveAttribute('aria-current', 'page');
+  const header = page.locator('header');
+  const box = (await header.boundingBox())!;
+  expect(box.y).toBe(0);
+  expect(box.height).toBeLessThan(70); // one row
+  await expect(tabs(page).getByRole('link')).toHaveText(['Practice']);
+  await expect(tabs(page).getByRole('link', { name: 'Practice' })).toHaveAttribute('aria-current', 'page');
+  const profile = header.getByRole('link', { name: 'Profile', exact: true });
+  for (const target of [tabs(page).getByRole('link', { name: 'Practice' }), header.getByRole('button', { name: 'Filters', exact: true }), profile]) {
+    await expect(target).toBeVisible();
+    expect((await target.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  }
+  // Playback is not in the top bar on a phone.
+  await expect(header.getByRole('group', { name: 'Playback' })).toHaveCount(0);
 
   await page.locator('ol li button').nth(2).click();
   const english = await page.locator('.card .english').textContent();
-  await bar.getByRole('link', { name: 'Profile' }).click();
+  await profile.click();
   await expect(page).toHaveURL(/\/profile$/);
-  await expect(bar.getByRole('link', { name: 'Profile' })).toHaveAttribute('aria-current', 'page');
-  await expect(bar.getByRole('link', { name: 'Practice' })).not.toHaveAttribute('aria-current', 'page');
+  await expect(tabs(page).getByRole('link', { name: 'Practice' })).not.toHaveAttribute('aria-current', 'page');
   await page.screenshot({ path: 'test-results/tabs-390-profile.png' });
 
   // Keyboard: focus the Practice tab and press Enter.
-  await bar.getByRole('link', { name: 'Practice' }).focus();
+  await tabs(page).getByRole('link', { name: 'Practice' }).focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator('.card .english')).toHaveText(english!);

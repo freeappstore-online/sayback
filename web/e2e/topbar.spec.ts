@@ -103,33 +103,36 @@ test('the filter sheet traps focus, closes on Escape, applies and shows a badge'
   await expect(header(page).getByRole('button', { name: 'Filters, 2 active' })).toBeVisible();
 });
 
-test('on a phone the bar fits at 390px and 360px, with Replay and Stop in the overflow menu', async ({ page }) => {
+test('on a phone every playback control is in the bottom bar at 390px and 360px', async ({ page }) => {
   await seed(page);
   for (const width of [390, 360]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto('/');
-    const bar = header(page);
-    const box = (await bar.boundingBox())!;
-    expect(box.height).toBeLessThan(70); // one row
+    const bottom = page.locator('.bottom-bar');
+    const box = (await bottom.boundingBox())!;
+    expect(box.y + box.height).toBeCloseTo(844, 0);
+    if (width === 390) await page.screenshot({ path: 'test-results/bottom-bar-390.png' });
+    expect(box.height).toBeLessThan(110); // one row of controls and the status bar
+    await expect(bottom.getByRole('button', { name: 'Save to home screen' })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    for (const name of ['Previous', 'Play', 'Next', 'Filters', 'More controls']) await expect(bar.getByRole('button', { name, exact: true })).toBeVisible();
-    await expect(bar.getByRole('button', { name: 'Replay', exact: true })).toBeHidden();
-    await expect(bar.getByRole('button', { name: 'Stop', exact: true })).toBeHidden();
-    if (width === 390) await page.screenshot({ path: 'test-results/topbar-390.png' });
+    for (const name of ['Previous', 'Play', 'Next', 'Replay', 'Stop']) {
+      const b = bottom.getByRole('button', { name, exact: true });
+      await expect(b).toBeVisible();
+      expect((await b.boundingBox())!.width).toBeGreaterThanOrEqual(44);
+    }
+    await expect(bottom.getByTestId('topbar-progress')).toBeVisible();
+    await expect(header(page).getByRole('button', { name: 'Filters', exact: true })).toBeVisible();
+    if (width === 390) await page.screenshot({ path: 'test-results/bottom-bar-390.png' });
   }
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await header(page).getByRole('button', { name: 'Play', exact: true }).click();
-  await expect(header(page).getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
-  await header(page).getByRole('button', { name: 'More controls' }).click();
-  await page.screenshot({ path: 'test-results/topbar-390-menu.png' });
-  await page.keyboard.press('Escape');
-  await expect(page.getByRole('button', { name: 'Stop', exact: true })).toBeHidden();
-  await header(page).getByRole('button', { name: 'More controls' }).click();
-  await page.getByRole('button', { name: 'Stop', exact: true }).click();
+  const bottom = page.locator('.bottom-bar');
+  await bottom.getByRole('button', { name: 'Play', exact: true }).click();
+  await expect(bottom.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
+  await bottom.getByRole('button', { name: 'Stop', exact: true }).click();
   await expect(page.locator('.status')).toHaveText('Stopped');
-  await expect(header(page).getByRole('button', { name: 'Play', exact: true })).toBeVisible();
+  await expect(bottom.getByRole('button', { name: 'Play', exact: true })).toBeVisible();
 });
 
 test('the filter sheet at 390px', async ({ page }) => {
@@ -144,9 +147,14 @@ test('the controls stay in view while the queue scrolls', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 500 });
   await page.goto('/');
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-  const play = header(page).getByRole('button', { name: 'Play', exact: true });
-  expect((await play.boundingBox())!.y).toBeGreaterThanOrEqual(0);
+  const play = page.locator('.bottom-bar').getByRole('button', { name: 'Play', exact: true });
   await expect(play).toBeInViewport();
+  await expect(header(page).getByRole('button', { name: 'Filters', exact: true })).toBeInViewport();
+  // The last queue row is not hidden behind the bottom bar.
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForFunction(() => window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1);
+  const last = (await page.locator('.practice > footer').boundingBox())!, bar = (await page.locator('.bottom-bar').boundingBox())!;
+  expect(last.y + last.height).toBeLessThanOrEqual(bar.y);
 });
 
 test('Profile has no text buttons of its own: Clear history is an icon button', async ({ page }) => {

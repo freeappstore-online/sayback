@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import { createPortal } from 'react-dom';
-import { coreKeys, loadTakes, warmTakes, type ClipSource } from './audio/clips'; import { loadPack } from './data/packLoader'; import { filterEntries } from './ui/filters'; import { IconButton } from './ui/IconButton'; import { OverflowMenu } from './ui/OverflowMenu'; import { FilterSheet, activeFilters } from './ui/FilterSheet'; import { FilterIcon, NextIcon, PauseIcon, PlayIcon, PreviousIcon, ReplayIcon, StopIcon } from './ui/icons'; import { Player } from './audio/player';
+import { coreKeys, loadTakes, warmTakes, type ClipSource } from './audio/clips'; import { loadPack } from './data/packLoader'; import { filterEntries } from './ui/filters'; import { IconButton } from './ui/IconButton'; import { FilterSheet, activeFilters } from './ui/FilterSheet'; import { usePhone } from './ui/phone'; import { StatusBar } from '@freeappstore/sdk/ui'; import { FilterIcon, NextIcon, PauseIcon, PlayIcon, PreviousIcon, ReplayIcon, StopIcon } from './ui/icons'; import { Player } from './audio/player';
 import { listenForCommand, listenForPhrase, type PhraseListener } from './speech/listener'; import type { CheckResult, Level } from './speech/compare'; import { addSession } from './history'; import { commandWords, type Command } from './speech/commands'; import { isRecognitionSupported } from './speech/recognizer';
 import { stepsFor } from './audio/pattern';
 import { buildOrder, formatClock, stopMessages, stopReason, type Settings } from './session';
@@ -14,7 +14,7 @@ const levelLabel: Record<Level, string> = { match: 'Match', close: 'Close', miss
 /** Where the learner is in the queue. App owns it, so it survives a visit to Profile. */
 export type Position = { topic: string; difficulty: string; type: string; index: number };
 
-/** `controls` is the slot in the Shell top bar that the playback buttons are rendered into. */
+/** `controls` is the slot in the Shell top bar that the filters (and, above phone width, the playback buttons) are rendered into. */
 export default function Practice({settings,position,setPosition,controls}:{settings:Settings;position:Position;setPosition:Dispatch<SetStateAction<Position>>;controls:HTMLElement|null}) {
  const {topic,difficulty,type,index}=position;
  const [sheet,setSheet]=useState(false);
@@ -182,16 +182,17 @@ export default function Practice({settings,position,setPosition,controls}:{setti
  // Hidden only while a phrase is playing and its target has not been spoken yet.
  const veiled=hideTarget&&running&&!targetSpoken;
  const filtersOn=activeFilters({topic,difficulty,type});
- const bar=<div className="topbar-controls" role="group" aria-label="Playback">
+ const phone=usePhone();
+ const playback=<div className="playback" role="group" aria-label="Playback">
   <IconButton label="Previous" icon={<PreviousIcon/>} onClick={()=>move(-1)} disabled={!current}/>
   <IconButton primary label={!running?'Play':paused?'Resume':'Pause'} icon={running&&!paused?<PauseIcon/>:<PlayIcon/>} onClick={!running?start:paused?resume:pause} disabled={!running&&!current}/>
   <IconButton label="Next" icon={<NextIcon/>} onClick={()=>move(1)} disabled={!current}/>
-  <span className="topbar-inline"><IconButton label="Replay" icon={<ReplayIcon/>} onClick={()=>{if(active.current)move(0);else start();}} disabled={!current}/><IconButton label="Stop" icon={<StopIcon/>} onClick={stop} disabled={!running}/></span>
-  <IconButton label={filtersOn?`Filters, ${filtersOn} active`:'Filters'} icon={<FilterIcon/>} badge={filtersOn} onClick={()=>setSheet(true)}/>
-  <OverflowMenu label="More controls" className="topbar-more"><IconButton label="Replay" icon={<ReplayIcon/>} onClick={()=>{if(active.current)move(0);else start();}} disabled={!current}/><IconButton label="Stop" icon={<StopIcon/>} onClick={stop} disabled={!running}/></OverflowMenu>
+  <IconButton label="Replay" icon={<ReplayIcon/>} onClick={()=>{if(active.current)move(0);else start();}} disabled={!current}/>
+  <IconButton label="Stop" icon={<StopIcon/>} onClick={stop} disabled={!running}/>
   <span className="topbar-progress" data-testid="topbar-progress" title={progress.leftMs!==null&&running?`${formatClock(progress.leftMs)} left`:undefined}>{queue.length?index+1:0}/{queue.length}{running&&progress.leftMs!==null?` · ${formatClock(progress.leftMs)}`:''}</span>
  </div>;
- return <div className="practice">{controls&&createPortal(bar,controls)}
+ const filters=<IconButton label={filtersOn?`Filters, ${filtersOn} active`:'Filters'} icon={<FilterIcon/>} badge={filtersOn} onClick={()=>setSheet(true)}/>;
+ return <div className="practice">{controls&&createPortal(phone?filters:<div className="topbar-controls">{playback}{filters}</div>,controls)}{phone&&<div className="bottom-bar">{playback}<StatusBar/></div>}
   {sheet&&<FilterSheet initial={{topic,difficulty,type}} onClose={()=>setSheet(false)} onApply={f=>{setSheet(false);if(f.topic!==topic||f.difficulty!==difficulty||f.type!==type)change(()=>setPosition(p=>({...p,...f})));}}/>}
   <section className="card" aria-live="polite">{current ? <>{(!reverse||!veiled)&&<p lang="en" {...text(enRole,'english')}>{current.en}</p>}{(reverse||!veiled)&&<><p lang="zh-Hans" {...text(zhRole,'chinese')}>{current.zh}</p>{showPinyin&&<p lang="zh-Latn-pinyin" {...text('pinyin','pinyin')}>{current.pinyin}</p>}</>}{veiled&&<p>Target hidden until it has been spoken.</p>}</> : <p>No entries match these filters.</p>}
    {running&&<p className="progress">Phrase {shown}{maxPhrases>0?` of ${maxPhrases}`:''}{progress.leftMs!==null?` - ${formatClock(progress.leftMs)} left`:''}</p>}

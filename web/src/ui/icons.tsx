@@ -11,7 +11,6 @@ export const NextIcon = () => <Svg><polygon points="5 4 15 12 5 20 5 4" /><line 
 export const ReplayIcon = () => <Svg><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></Svg>;
 export const StopIcon = () => <Svg><rect x="4" y="4" width="16" height="16" rx="2" /></Svg>;
 export const FilterIcon = () => <Svg><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" /></Svg>;
-export const MoreIcon = () => <Svg><circle cx="12" cy="5" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="12" cy="19" r="1" /></Svg>;
 export const CloseIcon = () => <Svg><path d="M18 6 6 18M6 6l12 12" /></Svg>;
 export const CheckIcon = () => <Svg><polyline points="20 6 9 17 4 12" /></Svg>;
 export const PlusIcon = () => <Svg><path d="M12 5v14M5 12h14" /></Svg>;
