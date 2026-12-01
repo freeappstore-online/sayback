@@ -17,14 +17,17 @@ const icons: Record<string, ReactNode> = {
   '/': <Icon><polygon points="6 3 20 12 6 21 6 3" /></Icon>,
   '/phrases': <Icon><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" /></Icon>,
 };
-/** Tabs in the top bar on every screen size; Profile is the Shell's avatar link. Phones keep the bottom for playback (sayback#21). */
+/**
+ * Tabs in the top bar on every screen size; Profile is the Shell's avatar link. Phones keep the bottom for playback (sayback#21).
+ * Phones show the icon only, wider screens the label too; sizes are in px so the text size preference never resizes them (sayback#35).
+ */
 const tabBar = ({ items, currentPath, onNavigate }: ShellNavContext) => (
   <nav aria-label="Main" className="flex items-stretch gap-1">
     {items.map((item) => (
-      <a key={item.href} href={item.href} aria-current={currentPath.split('?')[0] === item.href ? 'page' : undefined}
+      <a key={item.href} href={item.href} aria-label={item.label} title={item.label} aria-current={currentPath.split('?')[0] === item.href ? 'page' : undefined}
         onClick={(e) => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && e.button === 0) { e.preventDefault(); onNavigate(item.href); } }}
-        className="flex min-h-11 min-w-11 flex-col items-center justify-center rounded px-1 text-xs text-ink focus-visible:outline-2 focus-visible:outline-accent aria-[current=page]:font-bold aria-[current=page]:text-accent">
-        {icons[item.href]}<span>{item.label}</span>
+        className="flex min-h-[44px] min-w-[44px] flex-col items-center justify-center rounded px-[4px] text-[12px] leading-[16px] text-ink focus-visible:outline-2 focus-visible:outline-accent aria-[current=page]:font-bold aria-[current=page]:text-accent">
+        {icons[item.href]}<span className="hidden sm:inline" aria-hidden="true">{item.label}</span>
       </a>
     ))}
   </nav>

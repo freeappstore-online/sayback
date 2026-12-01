@@ -139,7 +139,7 @@ html { touch-action: manipulation; }
 .practice section { margin: 1.25rem 0; }
 .row, .controls, .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
 .row { justify-content: space-between; }
-.practice button, .practice select, .practice-settings select, .practice-settings input[type=number] {
+.practice button:not(.icon-btn), .practice select, .practice-settings select, .practice-settings input[type=number] {
   font: inherit; min-height: 44px; border: 1px solid var(--line-strong); background: var(--panel); color: inherit;
   border-radius: var(--radius-sm); padding: 0.55rem 0.9rem; cursor: pointer;
 }
@@ -195,12 +195,12 @@ html { touch-action: manipulation; }
 
 @layer components {
 .topbar-slot { display: contents; }
-.topbar-controls, .playback { display: flex; flex-wrap: nowrap; align-items: center; gap: 0.25rem; }
+.topbar-controls, .playback { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; }
 /* Phones: the playback controls in a fixed bar at the bottom (sayback#21). */
 /* The SDK status bar sits under it and pads for the safe area. */
 .bottom-bar { position: fixed; inset-inline: 0; bottom: 0; z-index: 50; display: flex; flex-direction: column; background: var(--panel); border-top: 1px solid var(--line); }
-.bottom-bar .playback { justify-content: center; padding: 0.5rem; }
-.topbar-progress { font-size: 0.8rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bottom-bar .playback { justify-content: center; padding: 8px; }
+.topbar-progress { font-size: 13px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (max-width: 360px) { .playback { gap: 0; } }
 /* On a phone the app name gives its room to the tabs, filters and avatar, so the bar stays on one row. */
 @media (max-width: 639px) {
@@ -213,7 +213,7 @@ html { touch-action: manipulation; }
 .icon-btn:disabled { opacity: 0.45; cursor: default; }
 .icon-btn.primary { background: var(--accent); color: var(--paper); border-color: var(--accent); }
 .icon-btn.primary:hover:not(:disabled) { background: var(--accent-hover); }
-.icon-btn-badge { position: absolute; top: 2px; right: 2px; min-width: 1.1rem; height: 1.1rem; padding: 0 0.2rem; display: inline-flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; line-height: 1; color: var(--paper); background: var(--danger); border-radius: 999px; }
+.icon-btn-badge { position: absolute; top: 2px; right: 2px; min-width: 18px; height: 18px; padding: 0 3px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; line-height: 1; color: var(--paper); background: var(--danger); border-radius: 999px; }
 .filter-sheet h2 { font-size: 1.25rem; margin: 0; }
 .filter-group { border: 0; padding: 0; margin: 1rem 0 0; min-width: 0; }
 .filter-group legend { font-weight: 700; padding: 0; }
