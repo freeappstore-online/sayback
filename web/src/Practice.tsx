@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import { createPortal } from 'react-dom';
-import { coreKeys, loadTakes, warmTakes, type ClipSource } from './audio/clips'; import { findPlayable, loadPack, type Entry, type Playable } from './data/packLoader'; import { CONVERSATION, filterConversations, filterEntries } from './ui/filters'; import { IconButton } from './ui/IconButton'; import { FilterSheet, activeFilters } from './ui/FilterSheet'; import { usePhone } from './ui/phone'; import { StatusBar } from '@freeappstore/sdk/ui'; import { FilterIcon, NextIcon, PauseIcon, PlayIcon, PreviousIcon, ReplayIcon, StopIcon } from './ui/icons'; import { Player } from './audio/player';
+import { coreKeys, loadTakes, matchesAudio, warmTakes, type ClipSource, type SetTakes } from './audio/clips'; import { findPlayable, loadPack, type Entry, type Playable } from './data/packLoader'; import { CONVERSATION, filterConversations, filterEntries } from './ui/filters'; import { IconButton } from './ui/IconButton'; import { FilterSheet, activeFilters } from './ui/FilterSheet'; import { usePhone } from './ui/phone'; import { StatusBar } from '@freeappstore/sdk/ui'; import { FilterIcon, NextIcon, PauseIcon, PlayIcon, PreviousIcon, ReplayIcon, StopIcon } from './ui/icons'; import { Player } from './audio/player';
 import { listenForCommand, listenForPhrase, type PhraseListener } from './speech/listener'; import type { CheckResult, Level } from './speech/compare'; import { addSession } from './history'; import { commandWords, type Command } from './speech/commands'; import { isRecognitionSupported } from './speech/recognizer';
 import { stepsFor } from './audio/pattern';
 import { buildOrder, formatClock, stopMessages, stopReason, type Settings } from './session';
@@ -12,11 +12,11 @@ type CheckView = CheckResult & { id: string; replayed: boolean };
 type Summary = { matched: number; close: number; missed: number; practise: string[] };
 const levelLabel: Record<Level, string> = { match: 'Match', close: 'Close', missed: 'Missed' };
 /** Where the learner is in the queue. App owns it, so it survives a visit to Profile. */
-export type Position = { /** With the `conversation` type (sayback#28): the chosen conversation's id; the first one that passes the filters when empty or filtered out. */ conversation: string; topic: string; difficulty: string; type: string; index: number };
+export type Position = { /** The Audio filter (sayback#30). */ audio: string; /** With the `conversation` type (sayback#28): the chosen conversation's id; the first one that passes the filters when empty or filtered out. */ conversation: string; topic: string; difficulty: string; type: string; index: number };
 
 /** `controls` is the slot in the Shell top bar that the filters (and, above phone width, the playback buttons) are rendered into. */
 export default function Practice({settings,mine,position,setPosition,controls}:{settings:Settings;mine:Entry[];position:Position;setPosition:Dispatch<SetStateAction<Position>>;controls:HTMLElement|null}) {
- const {conversation,topic,difficulty,type,index}=position; const talking=type===CONVERSATION;
+ const {conversation,topic,difficulty,type,audio,index}=position; const talking=type===CONVERSATION;
  const [sheet,setSheet]=useState(false);
  const setIndex=(v:number)=>setPosition(p=>({...p,index:v}));
  const [targetSpoken,setTargetSpoken]=useState(false);
@@ -24,7 +24,7 @@ export default function Practice({settings,mine,position,setPosition,controls}:{
  const [listening,setListening]=useState<null|'command'|'phrase'>(null);
  const [result,setResult]=useState<CheckView|null>(null), [summary,setSummary]=useState<Summary|null>(null), [checkNote,setCheckNote]=useState<string|null>(null);
  const [progress,setProgress]=useState({completed:0,leftMs:null as number|null});
- const [showMore,setShowMore]=useState(0); const [player]=useState(()=>new Player()); const entries=[...pack.entries,...mine]; const talks=filterConversations(pack.conversations,topic,difficulty), talk=talking?talks.find(c=>c.id===conversation)??talks[0]:undefined; const queue:Playable[]=talking?talk?.lines??[]:filterEntries(entries,topic,difficulty,type); const current=queue[index];
+ const [showMore,setShowMore]=useState(0); const [player]=useState(()=>new Player()); const [takes,setTakes]=useState<SetTakes>(new Map()); const heard=(id:string)=>matchesAudio(id,audio,takes); const talkHeard=(c:{lines:{id:string}[]},a=audio)=>c.lines.every(l=>matchesAudio(l.id,a,takes)); const entries=[...pack.entries,...mine]; const talks=filterConversations(pack.conversations,topic,difficulty).filter(c=>talkHeard(c)), talk=talking?talks.find(c=>c.id===conversation)??talks[0]:undefined; const queue:Playable[]=talking?talk?.lines??[]:filterEntries(entries,topic,difficulty,type).filter(e=>heard(e.id)); const current=queue[index];
  const lookup=(id:string):Playable|undefined=>entries.find(e=>e.id===id)??findPlayable(id);
  const { reverse, maxPhrases, showPinyin, hideTarget } = settings;
  // Size is per-device inline; the typeface is a `.card-font-<id>` class from index.css.
@@ -43,7 +43,7 @@ export default function Practice({settings,mine,position,setPosition,controls}:{
  // The position outlives this screen (App owns it): a queue that got shorter meanwhile, such as deleted own phrases, starts again at the top (sayback#27).
  useEffect(()=>{ if(index>0&&index>=queue.length)setIndex(0); },[index,queue.length]);
 
- useEffect(()=>{ let on=true; void loadTakes().then(t=>{if(on){player.takes=t;void warmTakes(t,coreKeys);}}); return ()=>{on=false;}; },[player]);
+ useEffect(()=>{ let on=true; void loadTakes().then(t=>{if(on){player.takes=t;setTakes(t);void warmTakes(t,coreKeys);}}); return ()=>{on=false;}; },[player]);
 
  useEffect(()=>{
   const ended=()=>{
@@ -187,7 +187,7 @@ export default function Practice({settings,mine,position,setPosition,controls}:{
  const shownCount=Math.max(50+showMore,index+1);
  // Hidden only while a phrase is playing and its target has not been spoken yet.
  const veiled=hideTarget&&running&&!targetSpoken;
- const filtersOn=activeFilters({conversation,topic,difficulty,type});
+ const filtersOn=activeFilters({conversation,topic,difficulty,type,audio});
  const phone=usePhone();
  const playback=<div className="playback" role="group" aria-label="Playback">
   <IconButton label="Previous" icon={<PreviousIcon/>} onClick={()=>move(-1)} disabled={!current}/>
@@ -199,7 +199,7 @@ export default function Practice({settings,mine,position,setPosition,controls}:{
  </div>;
  const filters=<IconButton label={filtersOn?`Filters, ${filtersOn} active`:'Filters'} icon={<FilterIcon/>} badge={filtersOn} onClick={()=>setSheet(true)}/>;
  return <div className="practice">{controls&&createPortal(phone?filters:<div className="topbar-controls">{playback}{filters}</div>,controls)}{phone&&<div className="bottom-bar">{playback}<StatusBar/></div>}
-  {sheet&&<FilterSheet initial={{conversation:talk?.id??conversation,topic,difficulty,type}} onClose={()=>setSheet(false)} onApply={f=>{setSheet(false);if(f.topic!==topic||f.difficulty!==difficulty||f.type!==type||f.conversation!==(talk?.id??conversation))change(()=>setPosition(p=>({...p,...f})));}}/>}
+  {sheet&&<FilterSheet initial={{conversation:talk?.id??conversation,topic,difficulty,type,audio}} keep={(id,a)=>talkHeard(pack.conversations.find(c=>c.id===id)!,a)} onClose={()=>setSheet(false)} onApply={f=>{setSheet(false);if(f.topic!==topic||f.difficulty!==difficulty||f.type!==type||f.audio!==audio||f.conversation!==(talk?.id??conversation))change(()=>setPosition(p=>({...p,...f})));}}/>}
   <section className="card" aria-live="polite">{current ? <>{current.speaker&&<p className="speaker" data-testid="speaker">Speaker {current.speaker}</p>}{(!reverse||!veiled)&&<p lang="en" {...text(enRole,'english')}>{current.en}</p>}{(reverse||!veiled)&&<><p lang="zh-Hans" {...text(zhRole,'chinese')}>{current.zh}</p>{showPinyin&&<p lang="zh-Latn-pinyin" {...text('pinyin','pinyin')}>{current.pinyin}</p>}</>}{veiled&&<p>Target hidden until it has been spoken.</p>}</> : <p>No {talking?'conversations':'entries'} match these filters.</p>}
    {running&&<p className="progress">{talking?'Line':'Phrase'} {shown}{maxPhrases>0?` of ${maxPhrases}`:''}{progress.leftMs!==null?` - ${formatClock(progress.leftMs)} left`:''}</p>}
    {listening&&<p className="listening" data-testid="listening"><span className="dot" aria-hidden="true"/>{listening==='phrase'?'Listening. Say the phrase aloud':`Listening. Say: ${commandWords(settings.commandLangs).join(', ')}`}</p>}

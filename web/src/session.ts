@@ -2,6 +2,7 @@ import { getPreference, setPreference } from '@freeappstore/sdk/persist';
 import { commandLangOptions, type CommandLangs } from './speech/commands';
 import { defaultPatternId, normalizeSteps, patternIds, presets, type Step } from './audio/pattern';
 import { difficulties, topics, types } from './ui/filters';
+import { audioFilters } from './audio/clips';
 
 /** Card typefaces: brand fonts and generic families only (FAS brand rule, sayback#17). Stacks live in index.css as `.card-font-<id>`. */
 export const cardFonts = { sans: 'Sans', serif: 'Serif', display: 'Display', mono: 'Monospace' } as const;
@@ -48,6 +49,8 @@ export type Settings = {
   defaultTopic: string;
   defaultDifficulty: string;
   defaultType: string;
+  /** The Audio filter the main screen starts with (sayback#30). */
+  defaultAudio: string;
   /** Hands-free mode: after the practice pause, wait for a spoken command word (sayback#7). */
   handsFree: boolean;
   /** Which languages the command words are listened for in. */
@@ -89,6 +92,7 @@ export const defaultSettings: Settings = {
   defaultTopic: 'all',
   defaultDifficulty: 'all',
   defaultType: 'all',
+  defaultAudio: 'all',
   handsFree: false,
   commandLangs: 'both',
   commandTimeoutSec: 15,
@@ -134,6 +138,7 @@ export function normalizeSettings(raw: unknown): Settings {
     defaultTopic: option(r.defaultTopic, topics, d.defaultTopic),
     defaultDifficulty: option(r.defaultDifficulty, difficulties, d.defaultDifficulty),
     defaultType: option(r.defaultType, types, d.defaultType),
+    defaultAudio: option(r.defaultAudio, [...audioFilters], d.defaultAudio),
     handsFree: flag(r.handsFree, d.handsFree),
     commandLangs: option(r.commandLangs, commandLangOptions, d.commandLangs) as CommandLangs,
     commandTimeoutSec: number(r.commandTimeoutSec, 0, 120, d.commandTimeoutSec, true),

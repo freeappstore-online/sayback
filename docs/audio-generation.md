@@ -92,7 +92,15 @@ A recording that is missing or unreachable falls through to the next. The code i
 The repository holds 2,560 recordings in `web/public/audio/en-zh-v1/` that were rendered locally before this rule. They
 stay only as the fallback for entries the platform has not generated yet (`resolveClip`: platform artifact first,
 otherwise the bundled file), and the 32 `core` entries' files are precached for offline use. They are never added to or
-regenerated. Entries added from now on have no bundled file: they play the browser voice until the platform has their artifact.
+regenerated: `web/src/audio/bundled.json` lists exactly those ids (the pack test checks it), so the app never asks for
+a bundled file that does not exist. Entries added from now on have no bundled file: they play the browser voice until the platform has their artifact.
 
 The local tools that made those files (`generate-audio.py`, `kokoro_zh.py`, `compare-voices.py`) were removed in #24;
 they remain in git history for the record of `docs/audio-voices.md`.
+
+## Filtering by audio (#30)
+
+Filters > Audio keeps entries by where their audio comes from, judged by the weaker language: **Platform** (both
+languages have a platform recording), **Recorded** (platform or bundled in both), **Browser voice** (at least one
+language falls back to the browser's voice). A conversation passes when all its lines do. Profile > Default audio sets
+the one the practice screen opens with.

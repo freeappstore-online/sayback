@@ -78,7 +78,7 @@ test.describe(() => {
     await page.getByRole('button', { name: /^Filters/ }).click();
     const sheet = page.getByRole('dialog', { name: 'Filters' });
     await sheet.getByRole('group', { name: 'Topic' }).getByRole('button', { name: 'Health', exact: true }).click();
-    await expect(sheet.getByText('No conversations match this topic and difficulty.')).toBeVisible();
+    await expect(sheet.getByText('No conversations match these filters.')).toBeVisible();
     await sheet.getByRole('button', { name: 'Apply filters' }).click();
     await expect(page.getByText('No conversations match these filters.')).toBeVisible();
   });

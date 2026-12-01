@@ -3,6 +3,7 @@ import { existsSync, statSync } from 'node:fs';
 import { loadPack, type Conversation, type Entry, type Line, type PackManifest } from './packLoader';
 import { syllableCount, validatePack, type Allowlist } from './packValidation';
 import allowlist from './packs/en-zh-v1.allowlist.json';
+import bundledIds from '../audio/bundled.json';
 
 const pack = loadPack();
 
@@ -16,6 +17,13 @@ test('every core entry has both bundled recordings', () => {
   const missing = pack.entries.filter((e) => e.core).flatMap((e) => (['en', 'zh'] as const).map((l) => `${e.id}-${l}.m4a`))
     .filter((f) => { const p = new URL(`../../public/audio/en-zh-v1/${f}`, import.meta.url); return !existsSync(p) || statSync(p).size === 0; });
   expect(missing).toEqual([]);
+});
+
+// The bundled set is frozen (#24): bundled.json names exactly the entries with both files, so the app never asks for a missing one (#30).
+test('bundled.json lists exactly the entries that have both bundled recordings', () => {
+  const has = (id: string) => (['en', 'zh'] as const).every((l) => existsSync(new URL(`../../public/audio/en-zh-v1/${id}-${l}.m4a`, import.meta.url)));
+  expect(bundledIds.every(has)).toBe(true);
+  expect(pack.entries.filter((e) => has(e.id)).map((e) => e.id).sort()).toEqual(bundledIds);
 });
 
 test('the first 32 ids are unchanged and core', () => {

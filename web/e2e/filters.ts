@@ -8,10 +8,10 @@ export async function stopSession(page: Page) {
 }
 
 /** Opens the filter sheet, picks the given values and applies them. */
-export async function applyFilters(page: Page, f: { topic?: string; difficulty?: string; type?: string; conversation?: string }) {
+export async function applyFilters(page: Page, f: { topic?: string; difficulty?: string; type?: string; conversation?: string; audio?: string }) {
   await page.getByRole('button', { name: /^Filters/ }).click();
   const sheet = page.getByRole('dialog', { name: 'Filters' });
-  for (const [group, value] of [['Topic', f.topic], ['Difficulty', f.difficulty], ['Type', f.type], ['Conversation', f.conversation]] as const) {
+  for (const [group, value] of [['Topic', f.topic], ['Difficulty', f.difficulty], ['Type', f.type], ['Conversation', f.conversation], ['Audio', f.audio]] as const) {
     if (value) await sheet.getByRole('group', { name: group }).getByRole('button', { name: value, exact: true }).click();
   }
   await sheet.getByRole('button', { name: 'Apply filters' }).click();
