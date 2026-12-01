@@ -8,7 +8,7 @@ import { findPlayable, type Entry } from './data/packLoader';
 import { PatternSettings } from './PatternSettings';
 import { IconButton } from './ui/IconButton';
 import { PhrasesIcon, TrashIcon } from './ui/icons';
-import { difficulties, modeLabel, modes, topicLabel, topics, types, type Mode } from './ui/filters';
+import { difficulties, topicLabel, topics, types } from './ui/filters';
 import { OfflineDownload } from './OfflineDownload';
 
 const label = (value: string) => (value === 'all' ? 'All' : value);
@@ -65,7 +65,6 @@ export function PracticeSettings({ settings, phrases, onChange, onOpenPhrases }:
             </div>
           ))}
         </fieldset>
-        <label className="field">Start with<select value={s.defaultMode} onChange={(e) => update({ defaultMode: e.target.value as Mode })}>{modes.map((m) => <option key={m} value={m}>{modeLabel[m]}</option>)}</select></label>
         <label className="field">Default topic<select value={s.defaultTopic} onChange={(e) => update({ defaultTopic: e.target.value })}>{topics.map((t) => <option key={t} value={t}>{topicLabel(t)}</option>)}</select></label>
         <label className="field">Default difficulty<select value={s.defaultDifficulty} onChange={(e) => update({ defaultDifficulty: e.target.value })}>{difficulties.map((d) => <option key={d} value={d}>{label(d)}</option>)}</select></label>
         <label className="field">Default type<select value={s.defaultType} onChange={(e) => update({ defaultType: e.target.value })}>{types.map((t) => <option key={t} value={t}>{label(t)}</option>)}</select></label>

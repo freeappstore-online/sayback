@@ -37,7 +37,7 @@ test('with nothing saved, the defaults apply', () => {
 });
 
 test('saved settings are read back after a reload', () => {
-  const saved = { ...defaultSettings, reverse: true, thinkingSec: 3, sessionMinutes: 10, maxPhrases: 20, loop: true, shuffle: true, repeatCount: 3, sourceRate: 1.25, targetRate: 0.75, showPinyin: false, hideTarget: true, defaultMode: 'conversations' as const, defaultTopic: 'food', defaultDifficulty: 'beginner', defaultType: 'word' };
+  const saved = { ...defaultSettings, reverse: true, thinkingSec: 3, sessionMinutes: 10, maxPhrases: 20, loop: true, shuffle: true, repeatCount: 3, sourceRate: 1.25, targetRate: 0.75, showPinyin: false, hideTarget: true, defaultTopic: 'food', defaultDifficulty: 'beginner', defaultType: 'conversation' };
   expect(saveSettings(saved)).toBe(true);
   expect(loadSettings()).toEqual(saved);
 });

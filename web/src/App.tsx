@@ -30,7 +30,7 @@ const tabBar = ({ items, currentPath, onNavigate }: ShellNavContext) => (
   </nav>
 );
 const currentPath = () => window.location.pathname.replace(/\/+$/, '') || '/';
-const startPosition = (s: Settings): Position => ({ mode: s.defaultMode, conversation: '', topic: s.defaultTopic, difficulty: s.defaultDifficulty, type: s.defaultType, index: 0 });
+const startPosition = (s: Settings): Position => ({ conversation: '', topic: s.defaultTopic, difficulty: s.defaultDifficulty, type: s.defaultType, index: 0 });
 
 /**
  * Settings and the queue position live here, above both screens: Profile replaces Practice,
@@ -62,7 +62,7 @@ export default function App() {
   const change = (patch: Partial<Settings>) => {
     const next = { ...settings, ...patch };
     setSettings(next);
-    if ('defaultMode' in patch || 'defaultTopic' in patch || 'defaultDifficulty' in patch || 'defaultType' in patch) setPosition(startPosition(next));
+    if ('defaultTopic' in patch || 'defaultDifficulty' in patch || 'defaultType' in patch) setPosition(startPosition(next));
     return saveSettings(next);
   };
 

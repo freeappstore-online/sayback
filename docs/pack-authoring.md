@@ -92,9 +92,9 @@ Watch the polyphonic characters in particular: 行 (xíng/háng), 长 (cháng/zh
 
 ## Conversations
 
-`conversations` in the same pack file is a list of short everyday dialogs, practised from the **Conversations** choice
-at the top of the practice screen (Profile > Start with sets which of the two opens). Picking a dialog queues its lines
-in order (never shuffled); each line is played with the current pattern, speeds, hands-free and pronunciation check, and
+`conversations` in the same pack file is a list of short everyday dialogs, practised by choosing **conversation** in the
+Type filter (Filters, next to word and phrase; Profile > Default type can open on it). The Filters sheet then lists the
+conversations matching the topic and difficulty. Picking one queues its lines in order (never shuffled; Loop replays it); each line is played with the current pattern, speeds, hands-free and pronunciation check, and
 the card shows who speaks.
 
 ```json

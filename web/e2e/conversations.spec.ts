@@ -12,12 +12,22 @@ test.beforeEach(({ page }) =>
 declare global { interface Window { __spoken: string[] } }
 const fast = { thinkingSec: 0, practiceSec: 0, delaySec: 0 };
 const play = (page: Page) => page.getByRole('button', { name: 'Play', exact: true }).click();
-const pickList = (page: Page) => page.locator('.conversation-pick select');
 const speaker = (page: Page) => page.getByTestId('speaker');
-const openConversations = async (page: Page) => {
+/** Conversation is a value of the Type filter (sayback#28); the sheet then also picks which conversation. */
+const openConversations = async (page: Page, conversation?: string) => {
   await page.goto('/');
-  await page.getByRole('group', { name: 'Practice category' }).getByRole('button', { name: 'Conversations' }).click();
+  await applyFilters(page, { type: 'conversation', conversation });
 };
+/** The conversations the Filters sheet offers, after picking the given topic and difficulty in the draft (then applied). */
+async function offered(page: Page, f: { topic?: string; difficulty?: string } = {}) {
+  await page.getByRole('button', { name: /^Filters/ }).click();
+  const sheet = page.getByRole('dialog', { name: 'Filters' });
+  if (f.topic) await sheet.getByRole('group', { name: 'Topic' }).getByRole('button', { name: f.topic, exact: true }).click();
+  if (f.difficulty) await sheet.getByRole('group', { name: 'Difficulty' }).getByRole('button', { name: f.difficulty, exact: true }).click();
+  const titles = await sheet.getByRole('group', { name: 'Conversation' }).getByRole('button').allTextContents();
+  await sheet.getByRole('button', { name: 'Apply filters' }).click();
+  return titles;
+}
 
 /** A speechSynthesis that records each utterance as `lang:text` and ends it shortly after. A plain object cannot be assigned as utterance.voice, so it offers none. */
 async function fakeBrowserVoice(page: Page) {
@@ -34,14 +44,19 @@ async function fakeBrowserVoice(page: Page) {
 test.describe(() => {
   test.use({ serviceWorkers: 'block' });
 
-  test('Conversations lists dialogs; picking one queues its lines in order with the speaker shown', async ({ page }) => {
+  test('the conversation type lists dialogs in Filters; picking one queues its lines in order with the speaker shown', async ({ page }) => {
     await openConversations(page);
-    const pick = pickList(page);
-    await expect(pick.locator('option')).toHaveCount(12);
-    await expect(pick.locator('option').first()).toHaveText('Meeting a neighbour (Greetings, beginner)');
+    // No category buttons or picker on the practice screen: it is all in Filters.
+    await expect(page.locator('.practice select, .practice .chip')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Filters, 1 active' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Meeting a neighbour' })).toBeVisible();
     await expect(speaker(page)).toHaveText('Speaker A');
     await expect(page.locator('.card .english')).toHaveText('Hello, I am your new neighbour');
-    await pick.selectOption({ label: 'At the doctor (Health, intermediate)' });
+    const titles = await offered(page);
+    expect(titles).toHaveLength(12);
+    expect(titles[0]).toBe('Meeting a neighbour');
+    await applyFilters(page, { conversation: 'At the doctor' });
+    await expect(page.getByRole('heading', { name: 'At the doctor' })).toBeVisible();
     await expect(page.locator('.card .english')).toHaveText('Where do you feel unwell?');
     await expect(page.getByTestId('topbar-progress')).toHaveText('1/8');
     // The queue names the speaker of each line, in order.
@@ -49,24 +64,22 @@ test.describe(() => {
     await expect(rows).toHaveCount(8);
     await expect(rows.nth(0)).toContainText('A: Where do you feel unwell?');
     await expect(rows.nth(1)).toContainText('B: I have a headache and a slight fever');
-    // Phrases are untouched.
-    await page.getByRole('button', { name: 'Phrases', exact: true }).click();
-    await expect(pickList(page)).toHaveCount(0);
+    // Back to phrases through the same Type filter.
+    await applyFilters(page, { type: 'All' });
+    await expect(page.getByRole('heading', { name: 'Queue' })).toBeVisible();
     await expect(page.locator('.card .english')).toHaveText('Hello');
     await expect(speaker(page)).toHaveCount(0);
   });
 
-  test('the topic and difficulty filters narrow the dialogs, and the type filter is not offered', async ({ page }) => {
+  test('the topic and difficulty filters narrow the conversations offered', async ({ page }) => {
     await openConversations(page);
+    expect(await offered(page, { difficulty: 'beginner' })).toHaveLength(5);
+    expect(await offered(page, { topic: 'Weather' })).toEqual(['Weather and hometowns']);
     await page.getByRole('button', { name: /^Filters/ }).click();
     const sheet = page.getByRole('dialog', { name: 'Filters' });
-    await expect(sheet.getByRole('group', { name: 'Type' })).toHaveCount(0);
+    await sheet.getByRole('group', { name: 'Topic' }).getByRole('button', { name: 'Health', exact: true }).click();
+    await expect(sheet.getByText('No conversations match this topic and difficulty.')).toBeVisible();
     await sheet.getByRole('button', { name: 'Apply filters' }).click();
-    await applyFilters(page, { difficulty: 'beginner' });
-    await expect(pickList(page).locator('option')).toHaveCount(5);
-    await applyFilters(page, { topic: 'Weather' });
-    await expect(pickList(page).locator('option')).toHaveText(['Weather and hometowns (Weather, beginner)']);
-    await applyFilters(page, { topic: 'Health' });
     await expect(page.getByText('No conversations match these filters.')).toBeVisible();
   });
 
@@ -75,8 +88,7 @@ test.describe(() => {
     await seed(page, { ...fast, maxPhrases: 4 });
     const requested: string[] = [];
     page.on('request', (r) => { if (r.url().includes('/audio/en-zh-v1/')) requested.push(r.url()); });
-    await openConversations(page);
-    await pickList(page).selectOption({ label: 'At the doctor (Health, intermediate)' });
+    await openConversations(page, 'At the doctor');
     await play(page);
     await expect(page.locator('.source')).toHaveText('Audio: browser voice');
     await expect(speaker(page)).toHaveText('Speaker A');
@@ -94,8 +106,7 @@ test.describe(() => {
   test('a dialog stops after its last line, even with shuffle on', async ({ page }) => {
     await fakeBrowserVoice(page);
     await seed(page, { ...fast, shuffle: true });
-    await openConversations(page);
-    await pickList(page).selectOption({ label: 'Ordering noodles (Restaurant, beginner)' });
+    await openConversations(page, 'Ordering noodles');
     await play(page);
     await expect(page.locator('.status')).toHaveText('Queue complete', { timeout: 30000 });
     const spoken = await page.evaluate(() => window.__spoken);
@@ -119,11 +130,11 @@ test.describe(() => {
   });
 });
 
-test('Profile chooses what the practice screen starts with', async ({ page }) => {
+test('Profile can start the practice screen on conversations through the default type', async ({ page }) => {
   await page.goto('/profile');
-  await page.getByLabel('Start with').selectOption('conversations');
+  await page.getByLabel('Default type').selectOption('conversation');
   await page.goto('/');
-  await expect(pickList(page)).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Conversations', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('heading', { name: 'Meeting a neighbour' })).toBeVisible();
+  await expect(speaker(page)).toHaveText('Speaker A');
   await page.screenshot({ path: 'test-results/conversations-mobile.png' });
 });
