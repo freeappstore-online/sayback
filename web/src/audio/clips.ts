@@ -1,6 +1,6 @@
 import config from './config.json';
 import { clipKey } from './phraseJobs.mjs';
-import { loadPack } from '../data/packLoader';
+import { isOwnId, loadPack } from '../data/packLoader';
 
 export type Lang = 'en' | 'zh';
 /** One platform job set (docs/audio-generation.md). Within a language, `config.sets` lists them best first. */
@@ -26,9 +26,11 @@ export function bundledUrl(id: string, lang: Lang): string {
 /**
  * The recordings to try for one clip, in order (sayback#25): the platform sets of that language best first, where
  * the set has the recording, then the bundled file. The player speaks the text with the browser's voice when none
- * of them plays.
+ * of them plays. Own phrases have none, so they go straight to the browser voice.
  */
 export function clipsFor(id: string, lang: Lang, takes: SetTakes, sets: AudioSet[] = SETS): Clip[] {
+  // The learner's own phrases (sayback#26) have no recording, and none can be requested for private text: no lookup, no 404.
+  if (isOwnId(id)) return [];
   const key = clipKey(id, lang);
   const platform = sets.flatMap((set): Clip[] => {
     const url = set.language === lang ? takes.get(set.id)?.get(key) : undefined;

@@ -7,7 +7,7 @@ import { loadHistory, clearHistory } from './history';
 import { loadPack } from './data/packLoader';
 import { PatternSettings } from './PatternSettings';
 import { IconButton } from './ui/IconButton';
-import { TrashIcon } from './ui/icons';
+import { PhrasesIcon, TrashIcon } from './ui/icons';
 import { difficulties, topicLabel, topics, types } from './ui/filters';
 import { OfflineDownload } from './OfflineDownload';
 
@@ -15,7 +15,7 @@ const pack = loadPack();
 const label = (value: string) => (value === 'all' ? 'All' : value);
 
 /** The Practice section of Profile. Every change is saved on this device as it is made. */
-export function PracticeSettings({ settings, onChange }: { settings: Settings; onChange: (patch: Partial<Settings>) => boolean }) {
+export function PracticeSettings({ settings, onChange, onOpenPhrases }: { settings: Settings; onChange: (patch: Partial<Settings>) => boolean; onOpenPhrases: () => void }) {
   const toast = useToast();
   const update = (patch: Partial<Settings>) => {
     if (!onChange(patch)) toast.show('Could not save settings on this device', { variant: 'error' });
@@ -71,6 +71,9 @@ export function PracticeSettings({ settings, onChange }: { settings: Settings; o
         <label className="field">Default type<select value={s.defaultType} onChange={(e) => update({ defaultType: e.target.value })}>{types.map((t) => <option key={t} value={t}>{label(t)}</option>)}</select></label>
       </form>
       <OfflineDownload />
+      <h3>My phrases</h3>
+      <p className="hint">Add your own phrases and words to practise. They stay on this device.</p>
+      <IconButton label="Open My phrases" icon={<PhrasesIcon />} onClick={onOpenPhrases} />
       <h3 id="speech-heading">Speech recognition</h3>
       {!supported ? (
         <p data-testid="handsfree-unsupported">Hands-free mode and the pronunciation check need speech recognition, which this browser does not provide (Firefox and some iOS versions do not). Sayback keeps moving on by itself here. Chrome, Edge and Safari on recent systems support it.</p>

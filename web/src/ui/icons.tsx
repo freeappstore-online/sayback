@@ -17,3 +17,5 @@ export const PlusIcon = () => <Svg><path d="M12 5v14M5 12h14" /></Svg>;
 export const ArrowUpIcon = () => <Svg><path d="m18 15-6-6-6 6" /></Svg>;
 export const ArrowDownIcon = () => <Svg><path d="m6 9 6 6 6-6" /></Svg>;
 export const TrashIcon = () => <Svg><path d="M3 6h18" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></Svg>;
+export const EditIcon = () => <Svg><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></Svg>;
+export const PhrasesIcon = () => <Svg><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" /></Svg>;

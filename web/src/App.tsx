@@ -3,15 +3,19 @@ import { ProfilePage, Shell, type ShellNavContext } from '@freeappstore/sdk/ui';
 import { fas } from './fas';
 import Practice, { type Position } from './Practice';
 import { PracticeSettings } from './PracticeSettings';
+import { MyPhrases } from './MyPhrases';
+import { loadPhrases, savePhrases } from './phraseStore';
+import type { Entry } from './data/packLoader';
 import { usePhone } from './ui/phone';
 import { loadSettings, saveSettings, type Settings } from './session';
 
-const nav = [{ label: 'Practice', href: '/' }];
+const nav = [{ label: 'Practice', href: '/' }, { label: 'My phrases', href: '/phrases' }];
 const Icon = ({ children }: { children: ReactNode }) => (
   <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{children}</svg>
 );
 const icons: Record<string, ReactNode> = {
   '/': <Icon><polygon points="6 3 20 12 6 21 6 3" /></Icon>,
+  '/phrases': <Icon><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" /></Icon>,
 };
 /** Tabs in the top bar on every screen size; Profile is the Shell's avatar link. Phones keep the bottom for playback (sayback#21). */
 const tabBar = ({ items, currentPath, onNavigate }: ShellNavContext) => (
@@ -37,9 +41,10 @@ export default function App() {
   const [settings, setSettings] = useState(loadSettings);
   // The Shell top bar slot the Practice screen renders its playback buttons into.
   const [controls, setControls] = useState<HTMLElement | null>(null);
+  const [phrases, setPhrases] = useState<Entry[]>(loadPhrases);
   const [position, setPosition] = useState(() => startPosition(settings));
   // On a phone, Practice shows the status bar under its playback bar instead.
-  const phonePractice = usePhone() && path !== '/profile';
+  const phonePractice = usePhone() && path !== '/profile' && path !== '/phrases';
 
   useEffect(() => {
     const sync = () => setPath(currentPath());
@@ -61,15 +66,19 @@ export default function App() {
     return saveSettings(next);
   };
 
+  const changePhrases = (next: Entry[]) => { setPhrases(next); return savePhrases(next); };
+
   return (
     <Shell app={fas} appName="Sayback" nav={nav} renderNav={tabBar} onNavigate={navigate} profileHref="/profile" headerAppearance={false} statusBar={!phonePractice} headerActions={<div ref={setControls} className="topbar-slot" />}>
       <div className={phonePractice ? "pb-28" : undefined}>
       {path === '/profile' ? (
         <ProfilePage app={fas} appName="Sayback" about="Listen to a phrase in English or Mandarin, think, and say it back. Your settings stay on this device.">
-          <PracticeSettings settings={settings} onChange={change} />
+          <PracticeSettings settings={settings} onChange={change} onOpenPhrases={() => navigate('/phrases')} />
         </ProfilePage>
+      ) : path === '/phrases' ? (
+        <MyPhrases phrases={phrases} onChange={changePhrases} />
       ) : (
-        <Practice settings={settings} position={position} setPosition={setPosition} controls={controls} />
+        <Practice settings={settings} mine={phrases} position={position} setPosition={setPosition} controls={controls} />
       )}
       </div>
     </Shell>

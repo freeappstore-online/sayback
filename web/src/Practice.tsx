@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import { createPortal } from 'react-dom';
-import { coreKeys, loadTakes, warmTakes, type ClipSource } from './audio/clips'; import { loadPack } from './data/packLoader'; import { filterEntries } from './ui/filters'; import { IconButton } from './ui/IconButton'; import { FilterSheet, activeFilters } from './ui/FilterSheet'; import { usePhone } from './ui/phone'; import { StatusBar } from '@freeappstore/sdk/ui'; import { FilterIcon, NextIcon, PauseIcon, PlayIcon, PreviousIcon, ReplayIcon, StopIcon } from './ui/icons'; import { Player } from './audio/player';
+import { coreKeys, loadTakes, warmTakes, type ClipSource } from './audio/clips'; import { loadPack, type Entry } from './data/packLoader'; import { filterEntries } from './ui/filters'; import { IconButton } from './ui/IconButton'; import { FilterSheet, activeFilters } from './ui/FilterSheet'; import { usePhone } from './ui/phone'; import { StatusBar } from '@freeappstore/sdk/ui'; import { FilterIcon, NextIcon, PauseIcon, PlayIcon, PreviousIcon, ReplayIcon, StopIcon } from './ui/icons'; import { Player } from './audio/player';
 import { listenForCommand, listenForPhrase, type PhraseListener } from './speech/listener'; import type { CheckResult, Level } from './speech/compare'; import { addSession } from './history'; import { commandWords, type Command } from './speech/commands'; import { isRecognitionSupported } from './speech/recognizer';
 import { stepsFor } from './audio/pattern';
 import { buildOrder, formatClock, stopMessages, stopReason, type Settings } from './session';
@@ -15,7 +15,7 @@ const levelLabel: Record<Level, string> = { match: 'Match', close: 'Close', miss
 export type Position = { topic: string; difficulty: string; type: string; index: number };
 
 /** `controls` is the slot in the Shell top bar that the filters (and, above phone width, the playback buttons) are rendered into. */
-export default function Practice({settings,position,setPosition,controls}:{settings:Settings;position:Position;setPosition:Dispatch<SetStateAction<Position>>;controls:HTMLElement|null}) {
+export default function Practice({settings,mine,position,setPosition,controls}:{settings:Settings;mine:Entry[];position:Position;setPosition:Dispatch<SetStateAction<Position>>;controls:HTMLElement|null}) {
  const {topic,difficulty,type,index}=position;
  const [sheet,setSheet]=useState(false);
  const setIndex=(v:number)=>setPosition(p=>({...p,index:v}));
@@ -24,7 +24,7 @@ export default function Practice({settings,position,setPosition,controls}:{setti
  const [listening,setListening]=useState<null|'command'|'phrase'>(null);
  const [result,setResult]=useState<CheckView|null>(null), [summary,setSummary]=useState<Summary|null>(null), [checkNote,setCheckNote]=useState<string|null>(null);
  const [progress,setProgress]=useState({completed:0,leftMs:null as number|null});
- const [showMore,setShowMore]=useState(0); const player=useRef(new Player()).current; const queue=filterEntries(pack.entries,topic,difficulty,type); const current=queue[index];
+ const [showMore,setShowMore]=useState(0); const player=useRef(new Player()).current; const entries=[...pack.entries,...mine]; const queue=filterEntries(entries,topic,difficulty,type); const current=queue[index];
  const { reverse, maxPhrases, showPinyin, hideTarget } = settings;
  // Size is per-device inline; the typeface is a `.card-font-<id>` class from index.css.
  const text=(k:'original'|'translation'|'pinyin',cls:string)=>({className:`${cls} card-font-${settings[`${k}Font`]}`,style:{fontSize:`${settings[`${k}Size`]}px`}});
@@ -197,9 +197,9 @@ export default function Practice({settings,position,setPosition,controls}:{setti
   <section className="card" aria-live="polite">{current ? <>{(!reverse||!veiled)&&<p lang="en" {...text(enRole,'english')}>{current.en}</p>}{(reverse||!veiled)&&<><p lang="zh-Hans" {...text(zhRole,'chinese')}>{current.zh}</p>{showPinyin&&<p lang="zh-Latn-pinyin" {...text('pinyin','pinyin')}>{current.pinyin}</p>}</>}{veiled&&<p>Target hidden until it has been spoken.</p>}</> : <p>No entries match these filters.</p>}
    {running&&<p className="progress">Phrase {shown}{maxPhrases>0?` of ${maxPhrases}`:''}{progress.leftMs!==null?` - ${formatClock(progress.leftMs)} left`:''}</p>}
    {listening&&<p className="listening" data-testid="listening"><span className="dot" aria-hidden="true"/>{listening==='phrase'?'Listening. Say the phrase aloud':`Listening. Say: ${commandWords(settings.commandLangs).join(', ')}`}</p>}
-   {result&&<div className="check-result" data-testid="check-result" data-level={result.level}><strong>{pack.entries.find(e=>e.id===result.id)?.[settings.reverse?'en':'zh']}</strong> <span className="badge">{result.heard?levelLabel[result.level]:'Nothing heard'}</span>{result.replayed&&<span> (after a replay)</span>}{result.heard&&<p>Heard: {result.heard}</p>}{result.diffs.length>0&&<p>Differs: {result.diffs.map(d=>`${d.text}${d.kind==='tone'?' (tone)':d.kind==='missing'?' (missing)':''}`).join(', ')}</p>}<p className="hint">A guide only: speech recognition can mishear you.</p></div>}
+   {result&&<div className="check-result" data-testid="check-result" data-level={result.level}><strong>{entries.find(e=>e.id===result.id)?.[settings.reverse?'en':'zh']}</strong> <span className="badge">{result.heard?levelLabel[result.level]:'Nothing heard'}</span>{result.replayed&&<span> (after a replay)</span>}{result.heard&&<p>Heard: {result.heard}</p>}{result.diffs.length>0&&<p>Differs: {result.diffs.map(d=>`${d.text}${d.kind==='tone'?' (tone)':d.kind==='missing'?' (missing)':''}`).join(', ')}</p>}<p className="hint">A guide only: speech recognition can mishear you.</p></div>}
    {checkNote&&<p role="status" className="hint">{checkNote}</p>}
    <p className="status">{status}</p>{source&&<p className="source" data-source={source.kind}>Audio: {source.label}</p>}</section>
-  {summary&&<section className="card summary" aria-label="Pronunciation summary" data-testid="check-summary"><h2>Pronunciation check</h2><p>{summary.matched} matched, {summary.close} close, {summary.missed} missed. A guide, not a grade.</p>{summary.practise.length>0&&<p>Practise again: {summary.practise.map(id=>pack.entries.find(e=>e.id===id)?.en).join(', ')}</p>}</section>}
+  {summary&&<section className="card summary" aria-label="Pronunciation summary" data-testid="check-summary"><h2>Pronunciation check</h2><p>{summary.matched} matched, {summary.close} close, {summary.missed} missed. A guide, not a grade.</p>{summary.practise.length>0&&<p>Practise again: {summary.practise.map(id=>entries.find(e=>e.id===id)?.en).join(', ')}</p>}</section>}
   <section><h2>Queue</h2><ol>{queue.slice(0,shownCount).map((e,i)=><li key={e.id}><button className={i===index?'selected':''} onClick={()=>choose(i)}><span>{reverse?e.zh:e.en}</span>{!hideTarget&&<span>{reverse?e.en:e.zh}</span>}</button></li>)}{queue.length>shownCount&&<li><button type="button" className="show-more" onClick={()=>setShowMore(n=>n+100)}>Show more ({queue.length-shownCount} more)</button></li>}</ol></section><footer>Phrase pack v{pack.version} - <a href="https://freeappstore.online">FreeAppStore</a></footer></div>;
 }

@@ -24,7 +24,7 @@ test('on a phone the top bar has the Practice tab, Filters and Profile, and keep
   const box = (await header.boundingBox())!;
   expect(box.y).toBe(0);
   expect(box.height).toBeLessThan(70); // one row
-  await expect(tabs(page).getByRole('link')).toHaveText(['Practice']);
+  await expect(tabs(page).getByRole('link')).toHaveText(['Practice', 'My phrases']);
   await expect(tabs(page).getByRole('link', { name: 'Practice' })).toHaveAttribute('aria-current', 'page');
   const profile = header.getByRole('link', { name: 'Profile', exact: true });
   for (const target of [tabs(page).getByRole('link', { name: 'Practice' }), header.getByRole('button', { name: 'Filters', exact: true }), profile]) {

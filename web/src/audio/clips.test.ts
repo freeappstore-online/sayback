@@ -10,6 +10,10 @@ const manifest = {
   ],
 };
 
+test('own phrases have no recordings to try', () => {
+  expect(clipsFor('own_abc', 'zh', new Map())).toEqual([]);
+});
+
 test('manifest artifacts become absolute URLs by job key', () => {
   const takes = takesFromManifest(manifest);
   expect([...takes.keys()]).toEqual(['hello-zh', 'goodbye-en']);

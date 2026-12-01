@@ -224,3 +224,19 @@ html { touch-action: manipulation; }
 .steps { list-style: none; margin: 0.5rem 0; padding: 0; }
 .step { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0.5rem 0; padding: 0.5rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm); }
 }
+
+/* My phrases (sayback#26) */
+@layer components {
+.my-phrases { max-width: 720px; width: 100%; margin: 0 auto; padding: 1.5rem 1.1rem 3.75rem; }
+.my-phrases h2, .phrase-form h2 { font-size: 1.5rem; font-weight: 600; margin: 0; }
+.my-phrases .hint, .phrase-form .hint { font-size: 0.85rem; margin: 0.5rem 0; }
+.phrase-list { list-style: none; margin: 1rem 0 0; padding: 0; }
+.phrase-list li { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.6rem 0.9rem; margin: 0.5rem 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+.phrase-list p { margin: 0; overflow-wrap: anywhere; }
+.phrase-en { font-weight: 700; }
+.phrase-form .field { display: flex; flex-direction: column; gap: 0.4rem; margin: 1rem 0 0; font-size: 0.9rem; font-weight: 600; }
+.phrase-form input, .phrase-form select { font: inherit; font-weight: 400; min-height: 44px; width: 100%; padding: 0.55rem 0.9rem; color: inherit; background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); }
+.phrase-form input[aria-invalid=true] { border-color: var(--danger); }
+.field-error { margin: 0.35rem 0 0; font-size: 0.85rem; font-weight: 600; color: var(--danger); }
+.phrase-form select { text-transform: capitalize; }
+}
