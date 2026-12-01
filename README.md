@@ -41,7 +41,7 @@ The My phrases tab (also linked from Profile) lets a learner add, edit and delet
 English, Mandarin characters, pinyin (filled in from the characters with pinyin-pro, loaded only when the form is
 used, and editable), type and an optional difficulty. They are stored on this device only
 (`@freeappstore/sdk/persist`, key `myPhrases`, `web/src/phraseStore.ts`); FAS keeps no app data on the server. In
-practice they are the `My phrases` topic of the filters (and a Profile default topic) and play like pack entries.
+practice they are the `My phrases` topic of the filters and play like pack entries. The app reopens on the last filters and queue position, and History lists what was played (both kept on the device).
 Their ids start with `own_` (not `my-`: pack ids such as `my-wife-is-a-nurse` already do), which is not kebab-case
 so it can never be a pack id. No recording exists for them and none can be requested for private text, so
 `clipsFor` returns nothing for them and the player goes straight to the browser voice (labelled on the card).

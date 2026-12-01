@@ -4,6 +4,7 @@ import { stepsFor } from '../audio/pattern';
 import type { Player } from '../audio/player';
 import type { Playable } from '../data/packLoader';
 import { addSession } from '../history';
+import { lastPlayed, recordPlayed } from '../played';
 import { buildOrder, stopMessages, stopReason, type Settings } from '../session';
 import type { Command } from '../speech/commands';
 import type { CheckResult, Level } from '../speech/compare';
@@ -66,14 +67,20 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
     grace: undefined as ReturnType<typeof setTimeout> | undefined, token: 0, replayed: false, records: new Map<string, Level>(),
   });
 
-  // A session starting at `start`: shuffled, the block holding `start` first and the rest in random order; otherwise
-  // the whole queue in order. Either way positioned at `start`, so Previous can go back before it (sayback#32).
-  const orderFrom = (start: number) => {
-    const order = buildOrder(blocks.current, live.current.shuffle, start);
-    return { order, cursor: order.indexOf(start) };
+  // Shuffled orders put what was played longest ago (or never) first (sayback#40).
+  const order = (first?: number) => {
+    const last = lastPlayed();
+    return buildOrder(blocks.current, { shuffle: live.current.shuffle, first, played: (i) => last.get(items.current[i].id) ?? 0 });
+  };
+  // A session from `start`: shuffled, the block holding `start` first and the rest by recency; otherwise the whole
+  // queue in order. Either way positioned at `start`, so Previous can go back before it (sayback#32). A shuffled
+  // session started with Play leads with the selection only if it has never been played.
+  const orderFrom = (start: number, lead = true) => {
+    const o = order(lead ? start : undefined);
+    return { order: o, cursor: lead ? o.indexOf(start) : 0 };
   };
   // A new pass of a looping session: the whole queue, reshuffled when shuffling (no entry pinned first).
-  const nextPass = () => buildOrder(blocks.current, live.current.shuffle);
+  const nextPass = () => order();
   const lastPhrase = () => live.current.maxPhrases > 0 && session.current.completed + 1 >= live.current.maxPhrases;
   // No wait after the phrase that ends the session.
   const delayMs = () => (session.current.expired || lastPhrase() ? 0 : live.current.delaySec * 1000);
@@ -177,7 +184,7 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
       onSource: setSource,
     });
   }
-  function go(i: number) { session.current.plays = 0; check.current.replayed = false; setIndex(i); run(i); }
+  function go(i: number) { session.current.plays = 0; check.current.replayed = false; setIndex(i); recordPlayed(items.current[i].id); run(i); }
 
   function stopCheckListener() {
     const c = check.current;
@@ -257,6 +264,7 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
     player.pause(); pausedRef.current = true; setPaused(true);
   }
   function resume() {
+    player.unlockSpeech();
     player.resume();
     const c = check.current;
     if (c.state === 'listening') { if (c.atEnd) settleCheck(); else openCheckListener(); }
@@ -264,19 +272,22 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
     pausedRef.current = false; setPaused(false);
   }
   function start() {
+    player.unlockSpeech();
     if (!items.current[index]) return;
     // A tapped item's preview or a recording chip may still be playing (sayback#32).
     player.stop(); chipToken.current++; setPlayingChip(null);
     const minutes = live.current.sessionMinutes;
-    session.current = { ...orderFrom(index), completed: 0, plays: 0, leftMs: minutes > 0 ? minutes * 60000 : null, expired: false };
+    const fresh = !live.current.shuffle || !lastPlayed().has(items.current[index].id);
+    session.current = { ...orderFrom(index, fresh), completed: 0, plays: 0, leftMs: minutes > 0 ? minutes * 60000 : null, expired: false };
     setProgress({ completed: 0, leftMs: session.current.leftMs }); setSummary(null); setResult(null); setCheckNote(null);
     check.current.records = new Map(); check.current.replayed = false;
     if (live.current.checkPronunciation) void import('../speech/compare');
     active.current = true; pausedRef.current = false; setRunning(true); setPaused(false);
-    run(index);
+    go(session.current.order[session.current.cursor]);
   }
   /** Jump within the running session by `delta` places in play order (0 replays the phrase); outside one, move the selection. */
   function move(delta: number) {
+    player.unlockSpeech();
     player.skip(); pausedRef.current = false; setPaused(false);
     if (!active.current) { setIndex(Math.max(0, Math.min(items.current.length - 1, index + delta))); return; }
     const s = session.current;
@@ -289,9 +300,10 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
   }
   /** A tapped queue item: jump there in a running session, else select it and play it once. */
   function choose(i: number) {
+    player.unlockSpeech();
     player.skip(); pausedRef.current = false; setPaused(false);
     if (active.current) { Object.assign(session.current, orderFrom(i)); go(i); }
-    else { setIndex(i); run(i, true); }
+    else { setIndex(i); recordPlayed(items.current[i].id); run(i, true); }
   }
   /** Plays one recording of an entry once, outside a session (sayback#23); `clip` null is the browser voice. */
   function playChip(e: Playable, lang: Lang, clip: Clip | null) {

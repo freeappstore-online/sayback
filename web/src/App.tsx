@@ -1,7 +1,9 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { ProfilePage, Shell, type ShellNavContext } from '@freeappstore/sdk/ui';
 import { fas } from './fas';
-import Practice, { type Position } from './Practice';
+import PlayedHistory from './PlayedHistory';
+import Practice from './Practice';
+import { loadPosition, savePosition } from './position';
 import { PracticeSettings } from './PracticeSettings';
 import { MyPhrases } from './MyPhrases';
 import { loadPhrases, savePhrases } from './phraseStore';
@@ -9,13 +11,14 @@ import type { Entry } from './data/packLoader';
 import { usePhone } from './ui/phone';
 import { loadSettings, saveSettings, type Settings } from './session';
 
-const nav = [{ label: 'Practice', href: '/' }, { label: 'My phrases', href: '/phrases' }];
+const nav = [{ label: 'Practice', href: '/' }, { label: 'My phrases', href: '/phrases' }, { label: 'History', href: '/history' }];
 const Icon = ({ children }: { children: ReactNode }) => (
   <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{children}</svg>
 );
 const icons: Record<string, ReactNode> = {
   '/': <Icon><polygon points="6 3 20 12 6 21 6 3" /></Icon>,
   '/phrases': <Icon><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" /></Icon>,
+  '/history': <Icon><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Icon>,
 };
 /**
  * Tabs in the top bar on every screen size; Profile is the Shell's avatar link. Phones keep the bottom for playback (sayback#21).
@@ -33,7 +36,6 @@ const tabBar = ({ items, currentPath, onNavigate }: ShellNavContext) => (
   </nav>
 );
 const currentPath = () => window.location.pathname.replace(/\/+$/, '') || '/';
-const startPosition = (s: Settings): Position => ({ conversation: '', topic: s.defaultTopic, difficulty: s.defaultDifficulty, type: s.defaultType, audio: s.defaultAudio, index: 0 });
 
 /**
  * Settings and the queue position live here, above both screens: Profile replaces Practice,
@@ -45,9 +47,11 @@ export default function App() {
   // The Shell top bar slot the Practice screen renders its playback buttons into.
   const [controls, setControls] = useState<HTMLElement | null>(null);
   const [phrases, setPhrases] = useState<Entry[]>(loadPhrases);
-  const [position, setPosition] = useState(() => startPosition(settings));
+  // The filters and queue position: App owns them so they survive Profile and My phrases, and they are saved so the app reopens there (sayback#39).
+  const [position, setPosition] = useState(loadPosition);
+  useEffect(() => { savePosition(position); }, [position]);
   // On a phone, Practice shows the status bar under its playback bar instead.
-  const phonePractice = usePhone() && path !== '/profile' && path !== '/phrases';
+  const phonePractice = usePhone() && path !== '/profile' && path !== '/phrases' && path !== '/history';
 
   useEffect(() => {
     const sync = () => setPath(currentPath());
@@ -61,11 +65,9 @@ export default function App() {
     setPath(currentPath());
   };
 
-  // A changed default filter also moves the main screen to it.
   const change = (patch: Partial<Settings>) => {
     const next = { ...settings, ...patch };
     setSettings(next);
-    if ('defaultTopic' in patch || 'defaultDifficulty' in patch || 'defaultType' in patch || 'defaultAudio' in patch) setPosition(startPosition(next));
     return saveSettings(next);
   };
 
@@ -78,6 +80,8 @@ export default function App() {
         <ProfilePage app={fas} appName="Sayback" about="Listen to a phrase in English or Mandarin, think, and say it back. Your settings stay on this device.">
           <PracticeSettings settings={settings} phrases={phrases} onChange={change} onOpenPhrases={() => navigate('/phrases')} />
         </ProfilePage>
+      ) : path === '/history' ? (
+        <PlayedHistory mine={phrases} />
       ) : path === '/phrases' ? (
         <MyPhrases phrases={phrases} onChange={changePhrases} />
       ) : (

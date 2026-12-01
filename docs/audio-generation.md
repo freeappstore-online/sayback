@@ -151,4 +151,4 @@ back to the browser. Selecting Browser voice keeps everything. A conversation pa
 
 A session plays only the selected sources, in the fallback order above, and the browser voice only when it is selected
 (`allowedClips` and `browserAllowed` in `clips.ts`, `Player.sources`). The card's chips still list every recording, for
-comparison. Profile > Default audio ticks the sources the practice screen opens with.
+comparison. The selection is saved with the other filters, so the app reopens with it.

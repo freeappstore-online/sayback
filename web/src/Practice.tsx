@@ -8,6 +8,7 @@ import { Card, CheckSummary } from './practice/Card';
 import { PlaybackBar } from './practice/PlaybackBar';
 import { Queue } from './practice/Queue';
 import { usePracticeSession } from './practice/usePracticeSession';
+import type { Position } from './position';
 import type { Settings } from './session';
 import { FilterSheet, activeFilters, type Filters } from './ui/FilterSheet';
 import { CONVERSATION, filterConversations, filterEntries, withTalks } from './ui/filters';
@@ -20,8 +21,6 @@ const pack = loadPack();
 let loadedTakes: SetTakes | null = null;
 const noTakes: SetTakes = new Map();
 
-/** Where the learner is: the filters and the queue position. App owns it, so it survives a visit to Profile or My phrases. */
-export type Position = Filters & { index: number };
 
 /** `controls` is the slot in the Shell top bar that the filters (and, above phone width, the playback buttons) are rendered into. */
 export default function Practice({ settings, mine, position, setPosition, controls }: {

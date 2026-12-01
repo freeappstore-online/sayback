@@ -197,6 +197,16 @@ test('falls through unreachable recordings to the browser voice, reporting each 
   vi.unstubAllGlobals();
 });
 
+// sayback#38: iOS only lets the browser voice speak once it was started inside a gesture; the session calls this from one.
+test('unlockSpeech speaks a silent empty utterance', () => {
+  const speak = vi.fn();
+  vi.stubGlobal('speechSynthesis', { speak });
+  vi.stubGlobal('SpeechSynthesisUtterance', class { text: string; volume = 1; constructor(t: string) { this.text = t; } });
+  new Player().unlockSpeech();
+  expect(speak).toHaveBeenCalledWith(expect.objectContaining({ text: '', volume: 0 }));
+  vi.unstubAllGlobals();
+});
+
 // sayback#33: a session plays only the selected sources, and no browser voice unless it is selected.
 test('plays only the selected sources and fails instead of speaking when the browser voice is not selected', async () => {
   const speak = vi.fn();

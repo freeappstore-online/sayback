@@ -35,7 +35,7 @@ async function fakeBrowserVoice(page: Page) {
     window.__spoken = [];
     Object.defineProperty(window, 'speechSynthesis', { value: {
       getVoices: () => [], cancel() {}, pause() {}, resume() {},
-      speak(u: SpeechSynthesisUtterance) { window.__spoken.push(`${u.lang}:${u.text}`); setTimeout(() => u.onend?.(new Event('end') as SpeechSynthesisEvent), 150); },
+      speak(u: SpeechSynthesisUtterance) { if (!u.text) return; window.__spoken.push(`${u.lang}:${u.text}`); setTimeout(() => u.onend?.(new Event('end') as SpeechSynthesisEvent), 150); },
     } });
   });
 }
@@ -165,11 +165,27 @@ test.describe(() => {
   });
 });
 
-test('Profile can start the practice screen on conversations through the default type', async ({ page }) => {
-  await page.goto('/profile');
-  await page.getByRole('checkbox', { name: 'conversation', exact: true }).check();
+test('the practice screen reopens on conversations when they were the last type chosen (sayback#39)', async ({ page }) => {
   await page.goto('/');
+  await applyFilters(page, { type: 'conversation' });
+  await page.reload();
   await expect(page.getByRole('heading', { name: 'Meeting a neighbour' })).toBeVisible();
   await expect(speaker(page)).toHaveText('Speaker A');
   await page.screenshot({ path: 'test-results/conversations-mobile.png' });
+});
+
+// sayback#40: what is played is listed in History, newest first.
+test('History lists what was played, newest first, and can be cleared', async ({ page }) => {
+  await page.goto('/');
+  await applyFilters(page, { type: 'conversation', conversation: 'Ordering noodles' });
+  const rows = page.locator('.practice ol li button');
+  await rows.nth(0).click();
+  await rows.nth(1).click();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'History' }).click();
+  const played = page.getByTestId('played').locator('li');
+  await expect(played).toHaveCount(2);
+  await expect(played.nth(0)).toContainText('B: Two. Do you have a menu?');
+  await expect(played.nth(1)).toContainText('A: Hello, how many people?');
+  await page.getByRole('button', { name: 'Clear history' }).click();
+  await expect(page.getByText('Nothing played yet.')).toBeVisible();
 });

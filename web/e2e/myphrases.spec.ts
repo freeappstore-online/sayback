@@ -111,9 +111,10 @@ test('own phrases play with the browser voice and ask for no recording', async (
       // A plain object cannot be assigned as utterance.voice, so the mock offers none.
       getVoices: () => [],
       cancel() {}, pause() {}, resume() {},
-      speak(u: SpeechSynthesisUtterance) { spoken.push(`${u.lang}:${u.text}`); setTimeout(() => u.onend?.(new Event('end') as SpeechSynthesisEvent), 100); },
+      speak(u: SpeechSynthesisUtterance) { if (!u.text) return; spoken.push(`${u.lang}:${u.text}`); setTimeout(() => u.onend?.(new Event('end') as SpeechSynthesisEvent), 100); },
     } });
-    localStorage.setItem('fas:sayback:settings', JSON.stringify({ thinkingSec: 0, practiceSec: 0, delaySec: 0, maxPhrases: 1, defaultTopic: 'my-phrases' }));
+    localStorage.setItem('fas:sayback:settings', JSON.stringify({ thinkingSec: 0, practiceSec: 0, delaySec: 0, maxPhrases: 1 }));
+    localStorage.setItem('fas:sayback:position', JSON.stringify({ topic: 'my-phrases' }));
     localStorage.setItem('fas:sayback:myPhrases', JSON.stringify([{ id: 'own_a', en: 'Good luck', zh: '祝你好运', pinyin: 'zhù nǐ hǎo yùn', topic: 'my-phrases', difficulty: '', type: 'phrase' }]));
   });
   await page.goto('/');
@@ -133,7 +134,7 @@ test('a shorter queue starts at the top again, and the history names own phrases
       { id: 'own_a', en: 'Good luck', zh: '祝你好运', pinyin: 'zhù nǐ hǎo yùn', topic: 'my-phrases', difficulty: '', type: 'phrase' },
       { id: 'own_b', en: 'Tea', zh: '茶', pinyin: 'chá', topic: 'my-phrases', difficulty: 'beginner', type: 'word' },
     ]));
-    localStorage.setItem('fas:sayback:settings', JSON.stringify({ defaultTopic: 'my-phrases' }));
+    localStorage.setItem('fas:sayback:position', JSON.stringify({ topic: 'my-phrases' }));
     localStorage.setItem('fas:sayback:history', JSON.stringify([{ at: '2026-01-01T00:00:00.000Z', matched: 0, close: 0, missed: 1, practise: ['own_b'] }]));
   });
   await page.goto('/');

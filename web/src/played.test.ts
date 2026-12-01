@@ -1,0 +1,21 @@
+// @vitest-environment happy-dom
+import { beforeEach, expect, test } from 'vitest';
+import { clearPlayed, lastPlayed, loadPlayed, normalizePlayed, recordPlayed } from './played';
+
+beforeEach(() => localStorage.clear());
+
+// sayback#40: what was played is kept on the device, newest first.
+test('records played items newest first and knows when each was last played', () => {
+  recordPlayed('hello', 1); recordPlayed('goodbye', 2); recordPlayed('hello', 3);
+  expect(loadPlayed()).toEqual([{ id: 'hello', at: 3 }, { id: 'goodbye', at: 2 }, { id: 'hello', at: 1 }]);
+  expect(lastPlayed()).toEqual(new Map([['hello', 3], ['goodbye', 2]]));
+  clearPlayed();
+  expect(loadPlayed()).toEqual([]);
+});
+
+test('keeps the latest 1,000 and drops invalid saved items', () => {
+  for (let i = 0; i < 1002; i++) recordPlayed(`e${i}`, i);
+  expect(loadPlayed()).toHaveLength(1000);
+  expect(loadPlayed()[0].id).toBe('e1001');
+  expect(normalizePlayed([{ id: 'a', at: 1 }, { id: 2, at: 1 }, null, { id: 'b' }])).toEqual([{ id: 'a', at: 1 }]);
+});

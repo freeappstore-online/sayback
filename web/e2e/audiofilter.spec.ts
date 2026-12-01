@@ -47,11 +47,11 @@ test('the Audio filter keeps entries with a recording from the selected sources 
   await expect(page.getByText('No conversations match these filters.')).toBeVisible();
 });
 
-test('Profile sets the audio sources the practice screen starts with', async ({ page }) => {
+test('the audio sources are remembered when the app is opened again (sayback#39)', async ({ page }) => {
   await page.route('**/v1/apps/sayback/generation/sets/*/manifest', (route) => route.fulfill({ headers: cors, json: { artifacts: [] } }));
-  await page.goto('/profile');
-  await page.getByRole('checkbox', { name: 'Human' }).check();
   await page.goto('/');
+  await applyFilters(page, { audio: ['Human'] });
+  await page.reload();
   await expect(page.getByTestId('topbar-progress')).toHaveText('1/312');
   await expect(page.getByRole('button', { name: 'Filters, 1 active' })).toBeVisible();
 });

@@ -1,8 +1,6 @@
 import { getPreference, setPreference } from '@freeappstore/sdk/persist';
 import { commandLangOptions, type CommandLangs } from './speech/commands';
 import { MAX_RATE, MIN_RATE, defaultPatternId, normalizeSteps, patternIds, presets, type Step } from './audio/pattern';
-import { difficulties, topics, types } from './ui/filters';
-import { audioSources } from './audio/clips';
 
 /** Card typefaces: brand fonts and generic families only (FAS brand rule, sayback#17). Stacks live in index.css as `.card-font-<id>`. */
 export const cardFonts = { sans: 'Sans', serif: 'Serif', display: 'Display', mono: 'Monospace' } as const;
@@ -47,13 +45,6 @@ export type Settings = {
   originalFont: CardFont;
   translationFont: CardFont;
   pinyinFont: CardFont;
-  /** Filters the main screen starts with. */
-  defaultTopic: string;
-  defaultDifficulty: string;
-  /** The types the main screen starts with (sayback#34); empty is every type. */
-  defaultType: string[];
-  /** The Audio filter sources the main screen starts with (sayback#33); empty is every source. */
-  defaultAudio: string[];
   /** Hands-free mode: after the practice pause, wait for a spoken command word (sayback#7). */
   handsFree: boolean;
   /** Which languages the command words are listened for in. */
@@ -93,10 +84,6 @@ export const defaultSettings: Settings = {
   originalFont: 'sans',
   translationFont: 'sans',
   pinyinFont: 'sans',
-  defaultTopic: 'all',
-  defaultDifficulty: 'all',
-  defaultType: [],
-  defaultAudio: [],
   handsFree: false,
   commandLangs: 'both',
   commandTimeoutSec: 15,
@@ -111,7 +98,6 @@ const number = (v: unknown, min: number, max: number, fallback: number, whole = 
 const fontIds = Object.keys(cardFonts);
 const flag = (v: unknown, fallback: boolean) => (typeof v === 'boolean' ? v : fallback);
 const option = (v: unknown, options: string[], fallback: string) => (typeof v === 'string' && options.includes(v) ? v : fallback);
-const sourceIds = audioSources().map((s) => s.id);
 
 /** Valid saved values are kept, anything missing or invalid falls back to its default. */
 export function normalizeSettings(raw: unknown): Settings {
@@ -141,10 +127,6 @@ export function normalizeSettings(raw: unknown): Settings {
     originalFont: option(r.originalFont, fontIds, d.originalFont) as CardFont,
     translationFont: option(r.translationFont, fontIds, d.translationFont) as CardFont,
     pinyinFont: option(r.pinyinFont, fontIds, d.pinyinFont) as CardFont,
-    defaultTopic: option(r.defaultTopic, topics, d.defaultTopic),
-    defaultDifficulty: option(r.defaultDifficulty, difficulties, d.defaultDifficulty),
-    defaultType: Array.isArray(r.defaultType) ? types.filter((t) => (r.defaultType as unknown[]).includes(t)) : d.defaultType,
-    defaultAudio: Array.isArray(r.defaultAudio) ? sourceIds.filter((id) => (r.defaultAudio as unknown[]).includes(id)) : d.defaultAudio,
     handsFree: flag(r.handsFree, d.handsFree),
     commandLangs: option(r.commandLangs, commandLangOptions, d.commandLangs) as CommandLangs,
     commandTimeoutSec: number(r.commandTimeoutSec, 0, 120, d.commandTimeoutSec, true),
@@ -175,11 +157,13 @@ export const stopMessages: Record<StopReason, string> = {
 };
 
 /**
- * Queue indices in play order (sayback#34). `groups` names each item's conversation, null for an entry: a
+ * Queue indices in play order (sayback#34, #40). `groups` names each item's conversation, null for an entry: a
  * conversation's lines are one block that keeps its order, every entry is a block of its own. In queue order, or
- * with the blocks shuffled and the block holding `first` leading.
+ * shuffled: the block holding `first` leads, then the blocks least recently `played` first (never played: 0), in
+ * random order among equals, so a shuffle does not repeat what was just heard.
  */
-export function buildOrder(groups: (string | null)[], shuffle: boolean, first?: number, random: () => number = Math.random): number[] {
+export function buildOrder(groups: (string | null)[], o: { shuffle: boolean; first?: number; played?: (i: number) => number; random?: () => number }): number[] {
+  const { shuffle, first, played = () => 0, random = Math.random } = o;
   const blocks: number[][] = [];
   groups.forEach((g, i) => { if (g !== null && i > 0 && groups[i - 1] === g) blocks[blocks.length - 1].push(i); else blocks.push([i]); });
   if (!shuffle) return blocks.flat();
@@ -189,6 +173,8 @@ export function buildOrder(groups: (string | null)[], shuffle: boolean, first?: 
     const j = Math.floor(random() * (i + 1));
     [rest[i], rest[j]] = [rest[j], rest[i]];
   }
+  const recency = (b: number[]) => Math.max(...b.map(played));
+  rest.sort((a, b) => recency(a) - recency(b));
   return [...(lead < 0 ? [] : blocks[lead]), ...rest.flat()];
 }
 

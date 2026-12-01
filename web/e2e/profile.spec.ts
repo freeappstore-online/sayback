@@ -53,9 +53,6 @@ test('practice settings are saved on the device and still applied after a reload
   await page.getByLabel('Shuffle').check();
   await page.getByLabel('Show pinyin').uncheck();
   await page.getByLabel('Hide the target text').check();
-  await page.getByLabel('Default topic').selectOption('food');
-  await page.getByLabel('Default difficulty').selectOption('beginner');
-  await page.getByRole('checkbox', { name: 'word', exact: true }).check();
 
   await page.reload();
   await expect(page.getByLabel('Language direction')).toHaveValue('zh-en');
@@ -71,12 +68,11 @@ test('practice settings are saved on the device and still applied after a reload
   await expect(page.getByLabel('Shuffle')).toBeChecked();
   await expect(page.getByLabel('Show pinyin')).not.toBeChecked();
   await expect(page.getByLabel('Hide the target text')).toBeChecked();
-  await expect(page.getByLabel('Default topic')).toHaveValue('food');
-  await expect(page.getByLabel('Default difficulty')).toHaveValue('beginner');
-  await expect(page.getByRole('checkbox', { name: 'word', exact: true })).toBeChecked();
 
-  // The main screen starts from the saved defaults and direction.
+  // The main screen reopens on the last filters and position (sayback#39), in the saved direction.
   await page.goto('/');
+  await applyFilters(page, { topic: 'Food and drink', difficulty: 'beginner', type: 'word' });
+  await page.reload();
   await expect(page.getByRole('button', { name: 'Filters, 3 active' })).toBeVisible();
   await page.getByRole('button', { name: /^Filters/ }).click();
   for (const [group, value] of [['Topic', 'Food and drink'], ['Difficulty', 'beginner'], ['Type', 'word']]) await expect(page.getByRole('group', { name: group }).getByRole('button', { name: value, exact: true })).toHaveAttribute('aria-pressed', 'true');
@@ -160,8 +156,8 @@ test('the practice screen has no settings and Profile has them all', async ({ pa
   await page.locator('header').getByRole('link', { name: 'Profile', exact: true }).click();
   await expect(page.locator('.practice-settings input[type=range]')).toHaveCount(8);
   await expect(page.locator('.practice-settings input[type=number]')).toHaveCount(3);
-  await expect(page.locator('.practice-settings input[type=checkbox]')).toHaveCount(19); // five (with Continue to the next conversation), one per Default type (three) and Default audio source (nine), plus the hands-free and pronunciation check toggles (shown where the browser has speech recognition)
-  await expect(page.locator('.practice-settings select')).toHaveCount(6); // three plus a font for each card line
+  await expect(page.locator('.practice-settings input[type=checkbox]')).toHaveCount(7); // five (with Continue to the next conversation), plus the hands-free and pronunciation check toggles (shown where the browser has speech recognition)
+  await expect(page.locator('.practice-settings select')).toHaveCount(4); // the direction plus a font for each card line
 });
 
 test('card text size and font apply to the original, translation and pinyin separately', async ({ page }) => {

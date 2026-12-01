@@ -7,11 +7,11 @@ beforeEach(() => localStorage.clear());
 const entries = (n: number) => Array<string | null>(n).fill(null);
 
 test('buildOrder keeps queue order', () => {
-  expect(buildOrder(entries(4), false, 2)).toEqual([0, 1, 2, 3]);
+  expect(buildOrder(entries(4), { shuffle: false, first: 2 })).toEqual([0, 1, 2, 3]);
 });
 
 test('buildOrder shuffles the rest but keeps the chosen entry first', () => {
-  const order = buildOrder(entries(5), true, 2, () => 0);
+  const order = buildOrder(entries(5), { shuffle: true, first: 2, random: () => 0 });
   expect(order[0]).toBe(2);
   expect([...order].sort()).toEqual([0, 1, 2, 3, 4]);
   expect(order).not.toEqual([2, 0, 1, 3, 4]);
@@ -21,12 +21,23 @@ test('buildOrder shuffles the rest but keeps the chosen entry first', () => {
 test('buildOrder shuffles conversations as whole blocks', () => {
   const groups = [null, null, 'a', 'a', 'a', 'b', 'b'];
   for (let k = 0; k < 20; k++) {
-    const order = buildOrder(groups, true);
+    const order = buildOrder(groups, { shuffle: true });
     const pos = (i: number) => order.indexOf(i);
     expect([...order].sort()).toEqual([0, 1, 2, 3, 4, 5, 6]);
     expect([pos(3) - pos(2), pos(4) - pos(3), pos(6) - pos(5)]).toEqual([1, 1, 1]);
   }
-  expect(buildOrder(groups, true, 3, () => 0).slice(0, 3)).toEqual([2, 3, 4]);
+  expect(buildOrder(groups, { shuffle: true, first: 3, random: () => 0 }).slice(0, 3)).toEqual([2, 3, 4]);
+});
+
+// sayback#40: shuffling plays what was never played, or played longest ago, first; a conversation counts by its latest line.
+test('buildOrder shuffles the least recently played first', () => {
+  const played = [0, 500, 0, 100, 50, 0, 300];
+  const groups = [null, null, null, null, 'a', 'a', null];
+  for (let k = 0; k < 20; k++) {
+    const order = buildOrder(groups, { shuffle: true, played: (i) => played[i] });
+    expect(order.slice(0, 2).sort()).toEqual([0, 2]);
+    expect(order.slice(2)).toEqual([4, 5, 3, 6, 1]);
+  }
 });
 
 test('stopReason: max phrases, then time, then the end of a queue that does not loop', () => {
@@ -50,11 +61,11 @@ test('formatClock rounds up to whole seconds', () => {
 
 test('with nothing saved, the defaults apply', () => {
   expect(loadSettings()).toEqual(defaultSettings);
-  expect(defaultSettings).toMatchObject({ sourceRate: 1, targetRate: 1, repeatCount: 1, showPinyin: true, hideTarget: false, defaultTopic: 'all' });
+  expect(defaultSettings).toMatchObject({ sourceRate: 1, targetRate: 1, repeatCount: 1, showPinyin: true, hideTarget: false });
 });
 
 test('saved settings are read back after a reload', () => {
-  const saved = { ...defaultSettings, reverse: true, thinkingSec: 3, sessionMinutes: 10, maxPhrases: 20, loop: true, shuffle: true, repeatCount: 3, sourceRate: 1.25, targetRate: 0.75, showPinyin: false, hideTarget: true, defaultTopic: 'food', defaultDifficulty: 'beginner', defaultType: ['phrase', 'conversation'], continueConversations: true };
+  const saved = { ...defaultSettings, reverse: true, thinkingSec: 3, sessionMinutes: 10, maxPhrases: 20, loop: true, shuffle: true, repeatCount: 3, sourceRate: 1.25, targetRate: 0.75, showPinyin: false, hideTarget: true, continueConversations: true };
   expect(saveSettings(saved)).toBe(true);
   expect(loadSettings()).toEqual(saved);
 });

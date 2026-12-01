@@ -1,0 +1,35 @@
+import { getPreference, setPreference } from '@freeappstore/sdk/persist';
+
+/** One item played: an entry or conversation line id and when it started (ms since epoch), kept on this device (sayback#40). */
+export type Played = { id: string; at: number };
+
+const MAX_PLAYED = 1000;
+
+/** Valid saved items only, newest first. */
+export function normalizePlayed(raw: unknown): Played[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter((p): p is Played => typeof p?.id === 'string' && typeof p?.at === 'number' && Number.isFinite(p.at))
+    .slice(0, MAX_PLAYED);
+}
+
+export function loadPlayed(): Played[] {
+  const saved = getPreference<unknown>('sayback', 'played');
+  return normalizePlayed(saved.ok ? saved.value : undefined);
+}
+
+/** Adds an item at the front and keeps the latest 1,000. False when the device refused the write. */
+export function recordPlayed(id: string, at = Date.now()): boolean {
+  return setPreference('sayback', 'played', [{ id, at }, ...loadPlayed()].slice(0, MAX_PLAYED)).ok;
+}
+
+export function clearPlayed(): boolean {
+  return setPreference('sayback', 'played', []).ok;
+}
+
+/** When each id was last played. */
+export function lastPlayed(played: Played[] = loadPlayed()): Map<string, number> {
+  const last = new Map<string, number>();
+  for (const p of played) if (!last.has(p.id)) last.set(p.id, p.at);
+  return last;
+}

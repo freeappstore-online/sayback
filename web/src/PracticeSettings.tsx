@@ -8,13 +8,8 @@ import { findPlayable, type Entry } from './data/packLoader';
 import { PatternSettings } from './PatternSettings';
 import { IconButton } from './ui/IconButton';
 import { PhrasesIcon, TrashIcon } from './ui/icons';
-import { difficulties, toggleIn, topicLabel, topics, types } from './ui/filters';
-import { audioSources } from './audio/clips';
 import { MAX_RATE, MIN_RATE, RATE_STEP } from './audio/pattern';
 import { OfflineDownload } from './OfflineDownload';
-
-const label = (value: string) => (value === 'all' ? 'All' : value);
-const sourceIds = audioSources().map((o) => o.id);
 
 /** The Practice section of Profile. Every change is saved on this device as it is made. */
 export function PracticeSettings({ settings, phrases, onChange, onOpenPhrases }: { settings: Settings; phrases: Entry[]; onChange: (patch: Partial<Settings>) => boolean; onOpenPhrases: () => void }) {
@@ -68,18 +63,6 @@ export function PracticeSettings({ settings, phrases, onChange, onOpenPhrases }:
               <label className="field">{name} font<select value={s[`${k}Font`]} onChange={(e) => update({ [`${k}Font`]: e.target.value as CardFont })}>{Object.entries(cardFonts).map(([id, n]) => <option key={id} value={id}>{n}</option>)}</select></label>
             </div>
           ))}
-        </fieldset>
-        <label className="field">Default topic<select value={s.defaultTopic} onChange={(e) => update({ defaultTopic: e.target.value })}>{topics.map((t) => <option key={t} value={t}>{topicLabel(t)}</option>)}</select></label>
-        <label className="field">Default difficulty<select value={s.defaultDifficulty} onChange={(e) => update({ defaultDifficulty: e.target.value })}>{difficulties.map((d) => <option key={d} value={d}>{label(d)}</option>)}</select></label>
-        <fieldset className="pattern">
-          <legend>Default type</legend>
-          <p className="hint">None ticked starts with every type.</p>
-          {types.map((t) => <label key={t} className="check"><input type="checkbox" checked={s.defaultType.includes(t)} onChange={() => update({ defaultType: toggleIn(types, s.defaultType, t) })} /> <span className="capitalize">{t}</span></label>)}
-        </fieldset>
-        <fieldset className="pattern">
-          <legend>Default audio</legend>
-          <p className="hint">Practice plays only the ticked sources. None ticked plays every source.</p>
-          {audioSources().map((o) => <label key={o.id} className="check"><input type="checkbox" checked={s.defaultAudio.includes(o.id)} onChange={() => update({ defaultAudio: toggleIn(sourceIds, s.defaultAudio, o.id) })} /> {o.label}</label>)}
         </fieldset>
       </form>
       <OfflineDownload />

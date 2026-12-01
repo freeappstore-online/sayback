@@ -42,7 +42,7 @@ test.beforeEach(async ({ page }) => {
     // A plain object cannot be assigned as utterance.voice, so the fake offers no voice.
     Object.defineProperty(window, 'speechSynthesis', { value: {
       getVoices: () => [], cancel() {}, pause() {}, resume() {},
-      speak(u: SpeechSynthesisUtterance) { window.__spoken.push(`${u.lang}:${u.text}`); setTimeout(() => u.onend?.(new Event('end') as SpeechSynthesisEvent), 100); },
+      speak(u: SpeechSynthesisUtterance) { if (!u.text) return; window.__spoken.push(`${u.lang}:${u.text}`); setTimeout(() => u.onend?.(new Event('end') as SpeechSynthesisEvent), 100); },
     } });
   });
   await page.goto('/');

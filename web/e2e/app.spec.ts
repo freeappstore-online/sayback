@@ -67,7 +67,7 @@ test.describe('platform recordings', () => {
         // A plain object cannot be assigned as utterance.voice, so the mock offers none.
         getVoices: () => [],
         cancel() {}, pause() {}, resume() {},
-        speak(u: SpeechSynthesisUtterance) { spoken.push(`${u.lang}:${u.text}`); setTimeout(() => u.onend?.(new Event('end') as SpeechSynthesisEvent), 300); },
+        speak(u: SpeechSynthesisUtterance) { if (!u.text) return; spoken.push(`${u.lang}:${u.text}`); setTimeout(() => u.onend?.(new Event('end') as SpeechSynthesisEvent), 300); },
       } });
     });
     await page.addInitScript(() => localStorage.setItem('fas:sayback:settings', JSON.stringify({ thinkingSec: 0, practiceSec: 0, delaySec: 0, maxPhrases: 1 })));
