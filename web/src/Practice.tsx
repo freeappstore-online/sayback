@@ -16,6 +16,9 @@ import { FilterIcon } from './ui/icons';
 import { usePhone } from './ui/phone';
 
 const pack = loadPack();
+/** The platform manifests, kept for the page's lifetime: a revisit starts from them instead of an empty set (sayback#32). */
+let loadedTakes: SetTakes | null = null;
+const noTakes: SetTakes = new Map();
 
 /** Where the learner is: the filters and the queue position. App owns it, so it survives a visit to Profile or My phrases. */
 export type Position = Filters & { index: number };
@@ -26,8 +29,11 @@ export default function Practice({ settings, mine, position, setPosition, contro
 }) {
   const { conversation, topic, difficulty, type, audio, index } = position;
   const [player] = useState(() => new Player());
-  // The platform's recordings, by set: loaded once, they drive the audio fallback and the Audio filter (sayback#25, #30).
-  const [takes, setTakes] = useState<SetTakes>(new Map());
+  // The platform's recordings, by set: they drive the audio fallback and the Audio filter (sayback#25, #30). Null until first loaded.
+  const [loaded, setLoaded] = useState(loadedTakes);
+  const takes = loaded ?? noTakes;
+  // With an Audio filter, the queue is only known once the manifests are in.
+  const settled = loaded !== null || audio === 'all';
   const [sheet, setSheet] = useState(false);
   const phone = usePhone();
 
@@ -47,11 +53,12 @@ export default function Practice({ settings, mine, position, setPosition, contro
 
   useEffect(() => {
     let on = true;
-    void loadTakes().then((t) => { if (!on) return; player.takes = t; setTakes(t); void warmTakes(t, coreKeys); });
+    if (loadedTakes) player.takes = loadedTakes;
+    void loadTakes().then((t) => { loadedTakes = t; if (!on) return; player.takes = t; setLoaded(t); void warmTakes(t, coreKeys); });
     return () => { on = false; };
   }, [player]);
   // The position outlives this screen: a queue that got shorter meanwhile, such as deleted own phrases, starts again at the top (sayback#27).
-  useEffect(() => { if (index > 0 && index >= queue.length) setIndex(0); }, [index, queue.length]);
+  useEffect(() => { if (settled && index > 0 && index >= queue.length) setIndex(0); }, [settled, index, queue.length]);
 
   const filters: Filters = { conversation: talk?.id ?? conversation, topic, difficulty, type, audio };
   const filtersOn = activeFilters(filters);
@@ -62,7 +69,7 @@ export default function Practice({ settings, mine, position, setPosition, contro
   };
 
   const playback = (
-    <PlaybackBar canPlay={!!current} running={session.running} paused={session.paused} position={index} total={queue.length} leftMs={session.progress.leftMs}
+    <PlaybackBar canPlay={settled && !!current} running={session.running} paused={session.paused} position={index} total={queue.length} leftMs={session.progress.leftMs}
       onPlay={session.start} onPause={session.pause} onResume={session.resume} onMove={session.move} onReplay={session.replay} onStop={session.stop} />
   );
   const filterButton = <IconButton label={filtersOn ? `Filters, ${filtersOn} active` : 'Filters'} icon={<FilterIcon />} badge={filtersOn} onClick={() => setSheet(true)} />;

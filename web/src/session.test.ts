@@ -69,3 +69,11 @@ test('the pronunciation check settings are off by default and validated', () => 
   expect(defaultSettings).toMatchObject({ checkPronunciation: false, replayMissed: false, keepHistory: false });
   expect(normalizeSettings({ checkPronunciation: true, replayMissed: 'yes', keepHistory: true })).toMatchObject({ checkPronunciation: true, replayMissed: false, keepHistory: true });
 });
+
+// sayback#32: a new pass of a looping session pins nothing first; unshuffled it is the whole queue in order.
+test('buildOrder with start = length orders the whole queue', () => {
+  expect(buildOrder(4, 4, false)).toEqual([0, 1, 2, 3]);
+  const seq = [0.9, 0.1, 0.5];
+  expect(buildOrder(4, 4, true, () => seq.shift() ?? 0).sort()).toEqual([0, 1, 2, 3]);
+  expect(buildOrder(3, 3, true, () => 0)[0]).not.toBe(0);
+});

@@ -13,7 +13,7 @@ export function Queue({ title, queue, index, reverse, hideTarget, onChoose }: {
       <ol>
         {queue.slice(0, shown).map((e, i) => (
           <li key={e.id}>
-            <button className={i === index ? 'selected' : ''} onClick={() => onChoose(i)}>
+            <button className={i === index ? 'selected' : ''} aria-current={i === index ? 'true' : undefined} onClick={() => onChoose(i)}>
               <span>{e.speaker && `${e.speaker}: `}{reverse ? e.zh : e.en}</span>
               {!hideTarget && <span>{reverse ? e.en : e.zh}</span>}
             </button>

@@ -1,0 +1,74 @@
+import { test, expect, type Page } from '@playwright/test';
+import { fakeRecognizer, seed } from './fakeSpeech';
+import { applyFilters } from './filters';
+
+// Session fixes from review (sayback#32).
+test.use({ serviceWorkers: 'block' });
+const cors = { 'access-control-allow-origin': '*' };
+test.beforeEach(({ page }) =>
+  page.route('**/v1/apps/sayback/generation/sets/*/manifest', (route) => route.fulfill({ json: { artifacts: [] }, headers: cors })),
+);
+const bar = (page: Page) => page.locator('.bottom-bar');
+const progress = (page: Page) => page.getByTestId('topbar-progress');
+
+test('leaving Practice during the pronunciation check turns the microphone off and ends the session', async ({ page }) => {
+  await fakeRecognizer(page);
+  await seed(page, { thinkingSec: 0, practiceSec: 3, delaySec: 0, checkPronunciation: true, handsFree: true, commandTimeoutSec: 1 });
+  await page.goto('/');
+  await bar(page).getByRole('button', { name: 'Play', exact: true }).click();
+  await expect(page.getByTestId('listening')).toContainText('Say the phrase aloud', { timeout: 15000 });
+  await page.locator('header').getByRole('link', { name: 'Profile', exact: true }).click();
+  await expect(page).toHaveURL(/\/profile$/);
+  expect(await page.evaluate(() => window.__speech.listening())).toBe(false);
+  const starts = await page.evaluate(() => window.__speech.starts.length);
+  // Past the check's grace time and the command timeout: nothing starts listening again, and the place is kept.
+  await page.waitForTimeout(4500);
+  expect(await page.evaluate(() => window.__speech.starts.length)).toBe(starts);
+  expect(await page.evaluate(() => window.__speech.listening())).toBe(false);
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Practice' }).click();
+  await expect(progress(page)).toHaveText(/^1\//);
+});
+
+test('Previous goes back before the phrase the session started on', async ({ page }) => {
+  await seed(page, { thinkingSec: 5, practiceSec: 5, delaySec: 0 });
+  await page.goto('/');
+  for (let i = 0; i < 2; i++) await bar(page).getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(progress(page)).toHaveText(/^3\//);
+  await bar(page).getByRole('button', { name: 'Play', exact: true }).click();
+  await bar(page).getByRole('button', { name: 'Previous', exact: true }).click();
+  await expect(progress(page)).toHaveText(/^2\//);
+  await bar(page).getByRole('button', { name: 'Previous', exact: true }).click();
+  await expect(progress(page)).toHaveText(/^1\//);
+  await expect(page.locator('ol li button[aria-current="true"]')).toContainText('Hello');
+});
+
+test('the session timer ends a session that waits for a spoken command without a timeout', async ({ page }) => {
+  await fakeRecognizer(page);
+  // Three seconds of session; the command wait has no timeout.
+  await seed(page, { thinkingSec: 0, practiceSec: 0, delaySec: 0, handsFree: true, commandTimeoutSec: 0, sessionMinutes: 0.05 });
+  await page.goto('/');
+  await bar(page).getByRole('button', { name: 'Play', exact: true }).click();
+  await expect(page.locator('.status')).toHaveText('Listening', { timeout: 15000 });
+  await expect(page.locator('.status')).toHaveText('Session complete: time is up', { timeout: 10000 });
+  expect(await page.evaluate(() => window.__speech.listening())).toBe(false);
+});
+
+test('with an Audio filter, the place is kept across a visit to Profile even while the manifests load', async ({ page }) => {
+  // The first five pack entries have platform recordings in both languages; the manifests take a moment to arrive.
+  const ids = ['hello', 'good-morning', 'good-evening', 'goodbye', 'thank-you'];
+  const artifacts = ids.flatMap((id) => ['en', 'zh'].map((l) => ({ key: `${id}-${l}`, url: `https://api.freeappstore.online/a/${id}-${l}?v=1` })));
+  await page.route('**/v1/apps/sayback/generation/sets/*/manifest', async (route) => {
+    await new Promise((r) => setTimeout(r, 800));
+    await route.fulfill({ json: { artifacts }, headers: cors });
+  });
+  await page.goto('/');
+  await applyFilters(page, { audio: 'Platform' });
+  await expect(progress(page)).toHaveText('1/5');
+  for (let i = 0; i < 3; i++) await bar(page).getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(progress(page)).toHaveText('4/5');
+  await page.locator('header').getByRole('link', { name: 'Profile', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Practice' }).click();
+  await expect(progress(page)).toHaveText('4/5');
+  await page.waitForTimeout(1200);
+  await expect(progress(page)).toHaveText('4/5');
+});

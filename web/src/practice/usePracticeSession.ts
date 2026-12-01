@@ -67,6 +67,14 @@ export function usePracticeSession({ player, settings, queue, index, setIndex, i
   });
 
   const shuffled = () => live.current.shuffle && !ordered.current;
+  // A session starting at `start`: shuffled, `start` first and the rest in random order; otherwise the whole queue in
+  // order, positioned at `start`, so Previous can go back before it (sayback#32).
+  const orderFrom = (start: number) => {
+    const n = items.current.length;
+    return shuffled() ? { order: buildOrder(n, start, true), cursor: 0 } : { order: buildOrder(n, n, false), cursor: start };
+  };
+  // A new pass of a looping session: the whole queue, reshuffled when shuffling (no entry pinned first).
+  const nextPass = () => buildOrder(items.current.length, items.current.length, shuffled());
   const lastPhrase = () => live.current.maxPhrases > 0 && session.current.completed + 1 >= live.current.maxPhrases;
   // No wait after the phrase that ends the session.
   const delayMs = () => (session.current.expired || lastPhrase() ? 0 : live.current.delaySec * 1000);
@@ -85,7 +93,7 @@ export function usePracticeSession({ player, settings, queue, index, setIndex, i
       const atEnd = s.cursor + 1 >= s.order.length;
       const reason = stopReason({ completed: s.completed, maxPhrases: live.current.maxPhrases, expired: s.expired, atEnd, loop: live.current.loop });
       if (reason) { finish(stopMessages[reason]); return; }
-      if (atEnd) { s.order = buildOrder(items.current.length, 0, shuffled()); s.cursor = 0; } else s.cursor++;
+      if (atEnd) { s.order = nextPass(); s.cursor = 0; } else s.cursor++;
       setProgress((p) => ({ ...p, completed: s.completed }));
       go(s.order[s.cursor]);
     };
@@ -113,7 +121,8 @@ export function usePracticeSession({ player, settings, queue, index, setIndex, i
       player.removeEventListener('ended', ended);
       player.removeEventListener('practiced', practiced);
       player.removeEventListener('error', error);
-      stopListening();
+      // Leaving the screen ends the session: no listener, timer or later step may run on another screen (sayback#32).
+      resetCheck(); stopListening(); awaiting.current = false; active.current = false;
       player.stop();
     };
   }, [player]);
@@ -126,7 +135,11 @@ export function usePracticeSession({ player, settings, queue, index, setIndex, i
       const s = session.current;
       if (!active.current || pausedRef.current || s.leftMs === null || s.expired) return;
       s.leftMs = Math.max(0, s.leftMs - dt);
-      if (s.leftMs === 0) s.expired = true;
+      if (s.leftMs === 0) {
+        s.expired = true;
+        // Waiting for a spoken command (possibly without a timeout): time is up, so the session ends now (sayback#32).
+        if (awaiting.current) { stopListening(); awaiting.current = false; advance.current(); }
+      }
       setProgress((p) => ({ ...p, leftMs: s.leftMs }));
     }, TICK_MS);
     return () => clearInterval(id);
@@ -249,8 +262,10 @@ export function usePracticeSession({ player, settings, queue, index, setIndex, i
   }
   function start() {
     if (!items.current[index]) return;
+    // A tapped item's preview or a recording chip may still be playing (sayback#32).
+    player.stop(); chipToken.current++; setPlayingChip(null);
     const minutes = live.current.sessionMinutes;
-    session.current = { order: buildOrder(items.current.length, index, shuffled()), cursor: 0, completed: 0, plays: 0, leftMs: minutes > 0 ? minutes * 60000 : null, expired: false };
+    session.current = { ...orderFrom(index), completed: 0, plays: 0, leftMs: minutes > 0 ? minutes * 60000 : null, expired: false };
     setProgress({ completed: 0, leftMs: session.current.leftMs }); setSummary(null); setResult(null); setCheckNote(null);
     check.current.records = new Map(); check.current.replayed = false;
     if (live.current.checkPronunciation) void import('../speech/compare');
@@ -264,7 +279,7 @@ export function usePracticeSession({ player, settings, queue, index, setIndex, i
     const s = session.current;
     let c = s.cursor + delta;
     if (c >= s.order.length) {
-      if (live.current.loop) { s.order = buildOrder(items.current.length, 0, shuffled()); c = 0; } else c = s.order.length - 1;
+      if (live.current.loop) { s.order = nextPass(); c = 0; } else c = s.order.length - 1;
     }
     s.cursor = Math.max(0, c);
     go(s.order[s.cursor]);
@@ -272,7 +287,7 @@ export function usePracticeSession({ player, settings, queue, index, setIndex, i
   /** A tapped queue item: jump there in a running session, else select it and play it once. */
   function choose(i: number) {
     player.skip(); pausedRef.current = false; setPaused(false);
-    if (active.current) { session.current.order = buildOrder(items.current.length, i, shuffled()); session.current.cursor = 0; go(i); }
+    if (active.current) { Object.assign(session.current, orderFrom(i)); go(i); }
     else { setIndex(i); run(i, true); }
   }
   /** Plays one recording of an entry once, outside a session (sayback#23); `clip` null is the browser voice. */

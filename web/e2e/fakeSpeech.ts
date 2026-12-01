@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 
-type Spoken = { starts: { lang: string; whilePlaying: boolean }[]; micRequests: number; say: (text: string) => void };
+type Spoken = { starts: { lang: string; whilePlaying: boolean }[]; micRequests: number; say: (text: string) => void; /** A recognizer is running. */ listening: () => boolean };
 declare global { interface Window { __speech: Spoken } }
 
 /** A fake SpeechRecognition (the app is given it as the browser's own) and a fake microphone prompt. */
@@ -12,7 +12,7 @@ export async function fakeRecognizer(page: Page, { mic = true }: { mic?: boolean
     HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) { media.add(this); return play.call(this); };
     let current: any;
     const speech: Spoken = {
-      starts: [], micRequests: 0,
+      starts: [], micRequests: 0, listening: () => current !== undefined,
       say: (text) => { current?.onresult?.({ resultIndex: 0, results: [Object.assign([{ transcript: text, confidence: 0.9 }], { isFinal: true })] }); },
     };
     window.__speech = speech;
