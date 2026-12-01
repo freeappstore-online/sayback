@@ -1,6 +1,7 @@
 import { expect, test, vi } from 'vitest';
 import { loadPack } from '../data/packLoader';
-import { audioLevel, bundledUrl, clipsFor, matchesAudio, loadTakes, manifestUrls, takesFromManifest, warmTakes, type AudioSet } from './clips';
+import humanManifest from './human.json';
+import { audioLevel, bundledUrl, clipsFor, humanUrl, licenceUrl, matchesAudio, loadTakes, manifestUrls, takesFromManifest, warmTakes, type AudioSet, type Human } from './clips';
 
 const manifest = {
   artifacts: [
@@ -34,27 +35,27 @@ test('tries the platform sets of the language best first, then the bundled recor
     ['zh-best', takesFromManifest({ artifacts: [{ key: 'hello-zh', url: '/a/best' }] })],
     ['zh-lower', takesFromManifest({ artifacts: [{ key: 'hello-zh', url: '/a/lower' }, { key: 'goodbye-zh', url: '/a/bye' }] })],
   ]);
-  expect(clipsFor('hello', 'zh', takes, sets)).toEqual([
-    { url: 'https://api.freeappstore.online/a/best', kind: 'platform', label: 'Best (platform)' },
-    { url: 'https://api.freeappstore.online/a/lower', kind: 'platform', label: 'Lower (platform)' },
-    { url: bundledUrl('hello', 'zh'), kind: 'bundled', label: 'bundled recording' },
+  expect(clipsFor('hello', 'zh', takes, sets, {})).toEqual([
+    { url: 'https://api.freeappstore.online/a/best', kind: 'platform', label: 'Best (platform)', chip: 'Best' },
+    { url: 'https://api.freeappstore.online/a/lower', kind: 'platform', label: 'Lower (platform)', chip: 'Lower' },
+    { url: bundledUrl('hello', 'zh'), kind: 'bundled', label: 'bundled recording', chip: 'Bundled' },
   ]);
-  expect(clipsFor('goodbye', 'zh', takes, sets).map((c) => c.label)).toEqual(['Lower (platform)', 'bundled recording']);
-  expect(clipsFor('hello', 'en', takes, sets)).toEqual([{ url: bundledUrl('hello', 'en'), kind: 'bundled', label: 'bundled recording' }]);
+  expect(clipsFor('goodbye', 'zh', takes, sets, {}).map((c) => c.label)).toEqual(['Lower (platform)', 'bundled recording']);
+  expect(clipsFor('hello', 'en', takes, sets, {})).toEqual([{ url: bundledUrl('hello', 'en'), kind: 'bundled', label: 'bundled recording', chip: 'Bundled' }]);
   expect(bundledUrl('hello', 'en')).toBe('/audio/en-zh-v1/hello-en.m4a');
 });
 
 test('a conversation line has no bundled recording to ask for', () => {
   const [line] = loadPack().conversations[0].lines;
   const takes = new Map([['zh-best', takesFromManifest({ artifacts: [{ key: `${line.id}-zh`, url: '/a/line' }] })]]);
-  expect(clipsFor(line.id, 'zh', takes, sets).map((c) => c.kind)).toEqual(['platform']);
-  expect(clipsFor(line.id, 'en', takes, sets)).toEqual([]);
+  expect(clipsFor(line.id, 'zh', takes, sets, {}).map((c) => c.kind)).toEqual(['platform']);
+  expect(clipsFor(line.id, 'en', takes, sets, {})).toEqual([]);
 });
 
 test('an entry without a bundled file offers only its platform recordings', () => {
   const takes = new Map([['zh-best', takesFromManifest({ artifacts: [{ key: 'new-entry-zh', url: '/a/new' }] })]]);
-  expect(clipsFor('new-entry', 'zh', takes, sets).map((c) => c.kind)).toEqual(['platform']);
-  expect(clipsFor('new-entry', 'en', takes, sets)).toEqual([]);
+  expect(clipsFor('new-entry', 'zh', takes, sets, {}).map((c) => c.kind)).toEqual(['platform']);
+  expect(clipsFor('new-entry', 'en', takes, sets, {})).toEqual([]);
 });
 
 // sayback#30: the Audio filter judges an entry by its weaker language.
@@ -91,4 +92,49 @@ test('loads the manifest, and warming fetches each wanted recording once', async
   expect(fetcher).toHaveBeenCalledTimes(1);
   await warmTakes(takes, new Set(['hello-zh', 'goodbye-en']), fetcher as unknown as typeof fetch);
   expect(fetcher).toHaveBeenCalledTimes(3);
+});
+
+const person: Human = { speaker: 'Speaker1', licence: 'CC BY-SA 4.0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:x.wav' };
+
+test('a human recording comes after the platform ones and before the bundled file (sayback#23)', () => {
+  const takes = new Map([['zh-best', takesFromManifest({ artifacts: [{ key: 'hello-zh', url: '/a/best' }] })]]);
+  const clips = clipsFor('hello', 'zh', takes, sets, { 'hello-zh': person });
+  expect(clips.map((c) => [c.kind, c.chip])).toEqual([['platform', 'Best'], ['human', 'Human · Speaker1'], ['bundled', 'Bundled']]);
+  expect(clips[1]).toMatchObject({ url: '/audio/human/hello-zh.m4a', label: 'human recording by Speaker1', human: { ...person, source: 'Lingua Libre on Wikimedia Commons', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' } });
+  // The other language has no human recording.
+  expect(clipsFor('hello', 'en', takes, sets, { 'hello-zh': person }).map((c) => c.kind)).toEqual(['bundled']);
+});
+
+test('a conversation line has only its human recording when the platform has none', () => {
+  const [line] = loadPack().conversations[0].lines;
+  expect(clipsFor(line.id, 'zh', new Map(), sets, { [`${line.id}-zh`]: person }).map((c) => c.kind)).toEqual(['human']);
+});
+
+test('every human recording in the manifest is licensed for redistribution, attributed and in the pack', async () => {
+  const { existsSync } = await import('node:fs');
+  const keys = new Set(loadPack().entries.flatMap((e) => (['en', 'zh'] as const).map((l) => `${e.id}-${l}`)));
+  for (const l of loadPack().conversations.flatMap((c) => c.lines)) for (const lang of ['en', 'zh']) keys.add(`${l.id}-${lang}`);
+  for (const [key, h] of Object.entries(humanManifest as Record<string, Human>)) {
+    expect(keys.has(key), key).toBe(true);
+    expect(licenceUrl(h.licence), key).toMatch(/^https:\/\/creativecommons\.org\//);
+    expect(existsSync(new URL(`../../public${humanUrl(key)}`, import.meta.url)), key).toBe(true);
+    expect(h.licence, key).toMatch(/^(CC0|CC BY|CC BY-SA)\b/);
+    expect(h.licence, key).not.toMatch(/NC|ND/);
+    expect(h.speaker, key).toBeTruthy();
+    expect(h.sourceUrl, key).toMatch(/^https:\/\//);
+  }
+});
+
+test('a human recording counts as recorded, not platform, for the Audio filter', () => {
+  const id = Object.keys(humanManifest).map((k) => k.slice(0, -3)).find((i) => `${i}-en` in humanManifest && `${i}-zh` in humanManifest)!;
+  expect(audioLevel(id, new Map(), sets)).toBe('recorded');
+  const platform = new Map([['zh-best', takesFromManifest({ artifacts: [{ key: `${id}-zh`, url: '/z' }] })], ['en-best', takesFromManifest({ artifacts: [{ key: `${id}-en`, url: '/e' }] })]]);
+  expect(audioLevel(id, platform, sets)).toBe('platform');
+});
+
+test('the licence link points to the licence the manifest names', () => {
+  expect(licenceUrl('CC0')).toBe('https://creativecommons.org/publicdomain/zero/1.0/');
+  expect(licenceUrl('CC BY 4.0')).toBe('https://creativecommons.org/licenses/by/4.0/');
+  expect(licenceUrl('CC BY-SA 3.0')).toBe('https://creativecommons.org/licenses/by-sa/3.0/');
+  expect(licenceUrl('GFDL')).toBe('');
 });

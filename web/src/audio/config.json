@@ -10,6 +10,15 @@
       "communitySet": "8b5402a5-193a-444f-98d6-afa5b71660e3"
     },
     {
+      "id": "en-kokoro-michael",
+      "language": "en",
+      "model": "kokoro",
+      "modelVersion": "v1.0",
+      "voice": "am_michael",
+      "label": "Kokoro v1.0 · am_michael",
+      "communitySet": ""
+    },
+    {
       "id": "zh-kokoro-yunxi",
       "language": "zh",
       "model": "kokoro",
@@ -17,6 +26,33 @@
       "voice": "zm_yunxi",
       "label": "Kokoro v1.0 · zm_yunxi",
       "communitySet": "df8b0e6b-0da6-4cb8-a0f3-d15592f73135"
+    },
+    {
+      "id": "zh-kokoro-xiaoyi",
+      "language": "zh",
+      "model": "kokoro",
+      "modelVersion": "v1.0",
+      "voice": "zf_xiaoyi",
+      "label": "Kokoro v1.0 · zf_xiaoyi",
+      "communitySet": ""
+    },
+    {
+      "id": "zh-kokoro-v11-001",
+      "language": "zh",
+      "model": "kokoro",
+      "modelVersion": "v1.1-zh",
+      "voice": "zf_001",
+      "label": "Kokoro v1.1-zh · zf_001",
+      "communitySet": ""
+    },
+    {
+      "id": "zh-melotts",
+      "language": "zh",
+      "model": "melotts",
+      "modelVersion": "zh_en",
+      "voice": "melo",
+      "label": "MeloTTS zh_en · melo",
+      "communitySet": ""
     }
   ]
 }

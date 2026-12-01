@@ -3,6 +3,9 @@ import { beforeEach, expect, test, vi } from 'vitest';
 import { Player } from './player';
 import { loadPack } from '../data/packLoader';
 
+// These tests are about the platform, bundled and browser-voice fallbacks: no human recordings.
+vi.mock('./human.json', () => ({ default: {} }));
+
 let elements: FakeAudio[];
 let played: string[];
 class FakeAudio {
@@ -192,4 +195,28 @@ test('falls through unreachable recordings to the browser voice, reporting each 
   await vi.advanceTimersByTimeAsync(10);
   await done;
   vi.unstubAllGlobals();
+});
+
+// sayback#23: a tapped chip plays that one recording once, at the given speed, without a session.
+test('playOne plays only the chosen recording, once, and a second one replaces it', async () => {
+  const p = new Player(), ended = vi.fn(), sources: string[] = [];
+  p.addEventListener('ended', ended);
+  const first = p.playOne(entry(), 'zh', { url: '/a/one.m4a', kind: 'human', label: 'human recording by X', chip: 'Human · X' }, 0.75, (s) => sources.push(`${s.kind}:${s.label}`));
+  await vi.waitFor(() => expect(played).toEqual(['/a/one.m4a']));
+  expect(el().playbackRate).toBe(0.75);
+  const second = p.playOne(entry(), 'zh', { url: '/a/two.m4a', kind: 'platform', label: 'Two (platform)', chip: 'Two' }, 1, (s) => sources.push(`${s.kind}:${s.label}`));
+  await vi.waitFor(() => expect(played).toEqual(['/a/one.m4a', '/a/two.m4a']));
+  await first;
+  el().onended?.();
+  await second;
+  expect(sources).toEqual(['human:human recording by X', 'platform:Two (platform)']);
+  expect(ended).not.toHaveBeenCalled();
+});
+
+test('playOne rejects when its recording cannot be played', async () => {
+  const p = new Player();
+  const done = p.playOne(entry(), 'en', { url: '/a/missing.m4a', kind: 'bundled', label: 'bundled recording', chip: 'Bundled' }, 1);
+  await vi.waitFor(() => expect(played).toHaveLength(1));
+  el().onerror?.();
+  await expect(done).rejects.toThrow('Recording unavailable');
 });

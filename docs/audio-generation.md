@@ -1,7 +1,8 @@
 # Audio generation: the platform generates, we never do
 
 **Rule (owner decision, #24): Sayback never renders audio locally.** No TTS model is run on a developer machine or in CI
-to make app audio, and no new recording is committed to `web/public/audio/`. Every recording is *requested* from the
+to make app audio, and no new generated recording is committed to `web/public/audio/` (downloaded human recordings
+are the one exception: `web/public/audio/human/`, see "Human recordings"). Every recording is *requested* from the
 FreeAppStore platform's community generation and played from the platform's public manifest. To get audio for new
 text, a new voice or a new model, queue jobs (below) and wait for them to be generated.
 
@@ -40,12 +41,20 @@ Sayback uses it.
 `label` (shown on the card) and `communitySet` (the platform's set id, written by the workflow). **Within a language
 the list is ordered best first**: the app plays the first set that has the recording and falls down the list.
 
-| Language | `language` | Model | Voice |
-|---|---|---|---|
-| English | `en` | `kokoro` `v1.0` | `af_heart` |
-| Mandarin | `zh` | `kokoro` `v1.0` | `zm_yunxi` |
+| Order | Language | Set id | Model | Voice |
+|---|---|---|---|---|
+| 1 | English | `en-kokoro-heart` | `kokoro` `v1.0` | `af_heart` |
+| 2 | English | `en-kokoro-michael` | `kokoro` `v1.0` | `am_michael` |
+| 1 | Mandarin | `zh-kokoro-yunxi` | `kokoro` `v1.0` | `zm_yunxi` |
+| 2 | Mandarin | `zh-kokoro-xiaoyi` | `kokoro` `v1.0` | `zf_xiaoyi` |
+| 3 | Mandarin | `zh-kokoro-v11-001` | `kokoro` `v1.1-zh` | `zf_001` |
+| 4 | Mandarin | `zh-melotts` | `melotts` `zh_en` | `melo` |
 
-The voice choice is evidence-based (ASR comparison of the catalogue's eligible Mandarin models: `docs/audio-voices.md`).
+The Mandarin order follows the ASR evidence in `docs/audio-voices.md` (CER with Whisper `small`: `zm_yunxi` 4.0%,
+`zf_xiaoyi` 7.6%, Kokoro v1.1-zh `zf_001` 9.1%, MeloTTS 42.2%). The second set of each language and the lower Mandarin
+ones exist so the owner can compare recordings on the card (#23); they are also the fallbacks. Every model and voice is
+in the platform catalogue with `supported` Android, iOS and desktop runtimes. The Matcha baker model is excluded
+(non-commercial data).
 
 ## Requesting audio
 
@@ -82,8 +91,9 @@ running the phone or desktop apps.
 For every clip the player tries, in order, and the card shows which one plays (`Audio: …`):
 
 1. the platform recordings of that language's sets, best first (`Kokoro v1.0 · zm_yunxi (platform)`);
-2. the bundled recording (`bundled recording`), see below;
-3. the browser's own speech synthesis (`browser voice <name>`), at the step's speed. It always works where the browser
+2. a human recording where one exists (`human recording by <speaker>`), see "Human recordings" below;
+3. the bundled recording (`bundled recording`), see below;
+4. the browser's own speech synthesis (`browser voice <name>`), at the step's speed. It always works where the browser
    has a voice for the language, so text the platform has not generated yet (new entries) still plays.
 
 A recording that is missing or unreachable falls through to the next. The code is `clipsFor` in
@@ -94,6 +104,40 @@ stay only as the fallback for entries the platform has not generated yet (`resol
 otherwise the bundled file), and the 32 `core` entries' files are precached for offline use. They are never added to or
 regenerated: `web/src/audio/bundled.json` lists exactly those ids (the pack test checks it), so the app never asks for
 a bundled file that does not exist. Entries added from now on have no bundled file: they play the browser voice until the platform has their artifact.
+
+## Human recordings (#23)
+
+Downloading a human recording is not generating audio, so the "never generate locally" rule does not apply. They are
+there so the owner can compare TTS with human speech; the app never calls a TTS recording human or native-verified.
+
+- **Script:** `node scripts/human-audio.mjs` (needs ffmpeg; `--dry-run` lists without downloading, `--lang en|zh`
+  for one language, `--tatoeba` adds Tatoeba). It reads Commons' public API with a generic User-Agent, converts each
+  download to mono AAC 48 kbit/s `web/public/audio/human/<key>.m4a`, and writes the provenance manifest
+  `web/src/audio/human.json` (`key` → `{ speaker, licence, sourceUrl }`). Re-running keeps files that exist.
+- **Source:** Lingua Libre pronunciations on Wikimedia Commons (`Category:Lingua Libre pronunciation-cmn` and `-eng`).
+  The file's own Commons licence must be CC0, CC BY or CC BY-SA (a file with any other or an unreadable licence is
+  skipped). A file matches a pack text when the word or phrase it records is that text, ignoring case and end
+  punctuation only (so `Water` matches `water`, `你好！` matches `你好`). One recording per key: CC0 first, then CC BY,
+  then CC BY-SA, then file name. Mostly single words, so mostly the pack's `word` entries and short phrases.
+- **Tatoeba:** audio is only usable where its own licence is CC0 or CC BY. On 2026-12-01 all 5,826 Mandarin
+  recordings had no licence recorded (5,742) or CC BY-NC (84), and the first 8,000 English ones were CC BY-NC-ND (7,719),
+  CC BY-NC (31) or unrecorded (250): none qualifies, so none is used. (The English audio list was not scanned beyond
+  8,000 recordings.)
+- **Playback order:** platform sets best first, then the human recording, then the bundled file, then the browser
+  voice. The human files are not precached (the service worker caches one when it is played or by Profile > Download
+  all for offline).
+- **On the card:** each language has a row of chips, one per recording, in that order, plus **Browser voice**.
+  Tapping a chip plays that recording once, outside any session. Under the chips, a credit line names each human
+  recording's speaker, links its licence and its Commons file page (attribution as CC BY and CC BY-SA require).
+
+| Source / licence | English | Mandarin |
+|---|---|---|
+| Lingua Libre (Commons) / CC0 | 478 | 135 |
+| Lingua Libre (Commons) / CC BY 4.0 | 8 | 0 |
+| Lingua Libre (Commons) / CC BY-SA 4.0 | 54 | 234 |
+
+909 recordings, 6.2 MB in `web/public/audio/human/`. Their licences are as stated on each file's Commons page, read
+when the script ran; the manifest links the page so it can be checked again.
 
 The local tools that made those files (`generate-audio.py`, `kokoro_zh.py`, `compare-voices.py`) were removed in #24;
 they remain in git history for the record of `docs/audio-voices.md`.

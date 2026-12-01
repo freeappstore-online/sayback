@@ -1,5 +1,7 @@
 import { expect, test, vi } from 'vitest';
 import { loadPack } from '../data/packLoader';
+// These tests are about the platform and bundled recordings: no human ones.
+vi.mock('./human.json', () => ({ default: {} }));
 import { countSaved, downloadAll, wantedClips, BUNDLED_CACHE, COMMUNITY_CACHE } from './offline';
 
 const entries = [

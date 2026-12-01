@@ -1,0 +1,4547 @@
+{
+  "a-few-en": {
+    "speaker": "Aquild",
+    "licence": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Aquild-a_few.wav"
+  },
+  "a-few-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%87%A0%E4%B8%AA.wav"
+  },
+  "address-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-address.wav"
+  },
+  "address-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%9C%B0%E5%9D%80.wav"
+  },
+  "after-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-after.wav"
+  },
+  "afternoon-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-afternoon.wav"
+  },
+  "afternoon-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E4%B8%8B%E5%8D%88.wav"
+  },
+  "airport-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-airport.wav"
+  },
+  "already-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-already.wav"
+  },
+  "also-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-also.wav"
+  },
+  "also-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E4%B9%9F.wav"
+  },
+  "although-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-although.wav"
+  },
+  "always-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-always.wav"
+  },
+  "and-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-and.wav"
+  },
+  "and-you-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E4%BD%A0%E5%91%A2%3F.wav"
+  },
+  "and-zh": {
+    "speaker": "Shangkuanlc",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q727694_(cmn)-Shangkuanlc-%E5%92%8C.wav"
+  },
+  "angry-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-angry.wav"
+  },
+  "angry-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E7%94%9F%E6%B0%94.wav"
+  },
+  "apartment-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-apartment.wav"
+  },
+  "apartment-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%85%AC%E5%AF%93.wav"
+  },
+  "appetiser-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-appetiser.wav"
+  },
+  "apple-en": {
+    "speaker": "Boredcookie",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Boredcookie-apple.wav"
+  },
+  "apple-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E8%8B%B9%E6%9E%9C.wav"
+  },
+  "april-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-April.wav"
+  },
+  "april-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%9B%9B%E6%9C%88.wav"
+  },
+  "arm-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-arm.wav"
+  },
+  "artificial-intelligence-en": {
+    "speaker": "Vininn126",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vininn126-artificial_intelligence.wav"
+  },
+  "atm-en": {
+    "speaker": "Arlo Barnes",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Arlo_Barnes-atm.wav"
+  },
+  "august-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-august.wav"
+  },
+  "august-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%85%AB%E6%9C%88.wav"
+  },
+  "autumn-en": {
+    "speaker": "Back ache",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-Autumn.wav"
+  },
+  "baby-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-baby.wav"
+  },
+  "back-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-back.wav"
+  },
+  "back-zh": {
+    "speaker": "雲角",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-%E9%9B%B2%E8%A7%92-%E8%83%8C.wav"
+  },
+  "bad-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-bad.wav"
+  },
+  "bad-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E5%9D%8F.wav"
+  },
+  "bag-en": {
+    "speaker": "Dev Jadiya",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Dev_Jadiya-bag.wav"
+  },
+  "banana-en": {
+    "speaker": "Louisalphonse28",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Louisalphonse28-Banana.wav"
+  },
+  "banana-zh": {
+    "speaker": "Shangkuanlc",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q727694_(cmn)-Shangkuanlc-%E9%A6%99%E8%95%89.wav"
+  },
+  "bank-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-bank.wav"
+  },
+  "basketball-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-basketball.wav"
+  },
+  "basketball-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E7%AF%AE%E7%90%83.wav"
+  },
+  "bathroom-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-bathroom.wav"
+  },
+  "battery-en": {
+    "speaker": "Status 401",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Status_401-Battery.wav"
+  },
+  "be-careful-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%B0%8F%E5%BF%83.wav"
+  },
+  "beautiful-en": {
+    "speaker": "Baswameenakshi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Baswameenakshi-beautiful.wav"
+  },
+  "because-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-because.wav"
+  },
+  "because-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%9B%A0%E4%B8%BA.wav"
+  },
+  "bed-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-bed.wav"
+  },
+  "bed-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%BA%8A.wav"
+  },
+  "bedroom-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-bedroom.wav"
+  },
+  "beef-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-beef.wav"
+  },
+  "beef-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E7%89%9B%E8%82%89.wav"
+  },
+  "beer-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-beer.wav"
+  },
+  "beer-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%95%A4%E9%85%92.wav"
+  },
+  "before-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-before.wav"
+  },
+  "before-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E4%BB%A5%E5%89%8D.wav"
+  },
+  "behind-en": {
+    "speaker": "Baswameenakshi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Baswameenakshi-behind.wav"
+  },
+  "bicycle-en": {
+    "speaker": "Benoît Prieur",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Beno%C3%AEt_Prieur-bicycle.wav"
+  },
+  "bicycle-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E8%87%AA%E8%A1%8C%E8%BD%A6.wav"
+  },
+  "big-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-big.wav"
+  },
+  "big-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E5%A4%A7.wav"
+  },
+  "bill-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-bill.wav"
+  },
+  "bird-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-bird.wav"
+  },
+  "bird-zh": {
+    "speaker": "雲角",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-%E9%9B%B2%E8%A7%92-%E9%B8%9F.wav"
+  },
+  "bitter-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-bitter.wav"
+  },
+  "bitter-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E8%8B%A6.wav"
+  },
+  "black-en": {
+    "speaker": "Baswameenakshi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Baswameenakshi-black.wav"
+  },
+  "blood-en": {
+    "speaker": "Baswameenakshi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Baswameenakshi-blood.wav"
+  },
+  "blood-test-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-blood_test.wav"
+  },
+  "blood-zh": {
+    "speaker": "雲角",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-%E9%9B%B2%E8%A7%92-%E8%A1%80.wav"
+  },
+  "blue-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-blue.wav"
+  },
+  "body-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-body.wav"
+  },
+  "bone-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-bone.wav"
+  },
+  "book-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-book.wav"
+  },
+  "book-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E4%B9%A6.wav"
+  },
+  "bookshop-en": {
+    "speaker": "Wodencafe",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-bookshop.wav"
+  },
+  "bookshop-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E4%B9%A6%E5%BA%97.wav"
+  },
+  "bored-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-bored.wav"
+  },
+  "bored-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E6%97%A0%E8%81%8A.wav"
+  },
+  "boss-en": {
+    "speaker": "Baswameenakshi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Baswameenakshi-boss.wav"
+  },
+  "boyfriend-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-boyfriend.wav"
+  },
+  "brain-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-brain.wav"
+  },
+  "brave-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-brave.wav"
+  },
+  "brave-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%8B%87%E6%95%A2.wav"
+  },
+  "bread-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-bread.wav"
+  },
+  "bread-zh": {
+    "speaker": "Shangkuanlc",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q727694_(cmn)-Shangkuanlc-%E9%9D%A2%E5%8C%85.wav"
+  },
+  "breakfast-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-breakfast.wav"
+  },
+  "breakfast-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%97%A9%E9%A4%90.wav"
+  },
+  "bridge-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-bridge.wav"
+  },
+  "bridge-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E6%A1%A5.wav"
+  },
+  "brown-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-brown.wav"
+  },
+  "brown-zh": {
+    "speaker": "Fake estate",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Fake_estate-%E6%A3%95%E8%89%B2.wav"
+  },
+  "budget-en": {
+    "speaker": "Status 401",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Status_401-Budget.wav"
+  },
+  "budget-zh": {
+    "speaker": "Fake estate",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Fake_estate-%E9%A2%84%E7%AE%97.wav"
+  },
+  "bus-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-bus.wav"
+  },
+  "bus-stop-en": {
+    "speaker": "Flame, not lame",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-bus_stop.wav"
+  },
+  "busy-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-busy.wav"
+  },
+  "busy-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E5%BF%99.wav"
+  },
+  "but-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-but.wav"
+  },
+  "but-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E4%BD%86%E6%98%AF.wav"
+  },
+  "butterfly-en": {
+    "speaker": "Simplificationalizer",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Simplificationalizer-butterfly.wav"
+  },
+  "butterfly-zh": {
+    "speaker": "Shangkuanlc",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q727694_(cmn)-Shangkuanlc-%E8%9D%B4%E8%9D%B6.wav"
+  },
+  "cafe-en": {
+    "speaker": "Wodencafe",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-cafe.wav"
+  },
+  "calm-down-en": {
+    "speaker": "Flame, not lame",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-calm_down.wav"
+  },
+  "car-en": {
+    "speaker": "Che Xu king",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Che_Xu_king-car.wav"
+  },
+  "careful-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-careful.wav"
+  },
+  "careful-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E4%BB%94%E7%BB%86.wav"
+  },
+  "cash-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-cash.wav"
+  },
+  "cash-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E7%8E%B0%E9%87%91.wav"
+  },
+  "cat-en": {
+    "speaker": "Dev Jadiya",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Dev_Jadiya-cat.wav"
+  },
+  "cat-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E7%8C%AB.wav"
+  },
+  "chair-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-chair.wav"
+  },
+  "chair-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%A4%85%E5%AD%90.wav"
+  },
+  "change-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-change.wav"
+  },
+  "change-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E9%9B%B6%E9%92%B1.wav"
+  },
+  "character-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-character.wav"
+  },
+  "character-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%B1%89%E5%AD%97.wav"
+  },
+  "charger-en": {
+    "speaker": "Simplificationalizer",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Simplificationalizer-charger.wav"
+  },
+  "charger-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%85%85%E7%94%B5%E5%99%A8.wav"
+  },
+  "cheap-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-cheap.wav"
+  },
+  "cheap-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E4%BE%BF%E5%AE%9C.wav"
+  },
+  "cheers-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-cheers.wav"
+  },
+  "cheers-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%B9%B2%E6%9D%AF.wav"
+  },
+  "cheese-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-cheese.wav"
+  },
+  "chest-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-chest.wav"
+  },
+  "chicken-en": {
+    "speaker": "Arlo Barnes",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Arlo_Barnes-chicken.wav"
+  },
+  "chicken-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E9%B8%A1%E8%82%89.wav"
+  },
+  "child-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-child.wav"
+  },
+  "child-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%AD%A9%E5%AD%90.wav"
+  },
+  "chocolate-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-chocolate.wav"
+  },
+  "chocolate-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%B7%A7%E5%85%8B%E5%8A%9B.wav"
+  },
+  "chopsticks-en": {
+    "speaker": "Persent101",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Persent101-chopsticks.wav"
+  },
+  "chopsticks-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E7%AD%B7%E5%AD%90.wav"
+  },
+  "church-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-church.wav"
+  },
+  "cinema-en": {
+    "speaker": "Liyah26",
+    "licence": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Liyah26-cinema.wav"
+  },
+  "city-en": {
+    "speaker": "Baswameenakshi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Baswameenakshi-city.wav"
+  },
+  "city-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%9F%8E%E5%B8%82.wav"
+  },
+  "class-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-class.wav"
+  },
+  "class-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E8%AF%BE.wav"
+  },
+  "classmate-en": {
+    "speaker": "Arlo Barnes",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Arlo_Barnes-classmate.wav"
+  },
+  "classroom-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%95%99%E5%AE%A4.wav"
+  },
+  "clean-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-clean.wav"
+  },
+  "clever-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-clever.wav"
+  },
+  "clever-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E8%81%AA%E6%98%8E.wav"
+  },
+  "clothes-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-clothes.wav"
+  },
+  "clothes-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E8%A1%A3%E6%9C%8D.wav"
+  },
+  "cloud-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-cloud.wav"
+  },
+  "cloud-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E4%BA%91.wav"
+  },
+  "coat-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-coat.wav"
+  },
+  "coat-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%A4%96%E5%A5%97.wav"
+  },
+  "coffee-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-coffee.wav"
+  },
+  "coffee-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%92%96%E5%95%A1.wav"
+  },
+  "cold-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-cold.wav"
+  },
+  "cold-zh": {
+    "speaker": "Shangkuanlc",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q727694_(cmn)-Shangkuanlc-%E5%86%B7.wav"
+  },
+  "colleague-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-colleague.wav"
+  },
+  "colleague-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%90%8C%E4%BA%8B.wav"
+  },
+  "colour-en": {
+    "speaker": "Samuel Muldoon",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Samuel_Muldoon_(Muldoonsamuel55)-colour.wav"
+  },
+  "colour-zh": {
+    "speaker": "Shangkuanlc",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q727694_(cmn)-Shangkuanlc-%E9%A2%9C%E8%89%B2.wav"
+  },
+  "colourful-en": {
+    "speaker": "Vininn126",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vininn126-colourful.wav"
+  },
+  "comfortable-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-comfortable.wav"
+  },
+  "company-en": {
+    "speaker": "Baswameenakshi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Baswameenakshi-company.wav"
+  },
+  "company-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%85%AC%E5%8F%B8.wav"
+  },
+  "computer-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-computer.wav"
+  },
+  "computer-zh": {
+    "speaker": "Shangkuanlc",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q727694_(cmn)-Shangkuanlc-%E7%94%B5%E8%84%91.wav"
+  },
+  "congratulations-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-congratulations.wav"
+  },
+  "congratulations-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E6%81%AD%E5%96%9C.wav"
+  },
+  "contract-en": {
+    "speaker": "Wodencafe",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-contract.wav"
+  },
+  "convenient-en": {
+    "speaker": "Wodencafe",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-convenient.wav"
+  },
+  "cooking-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-cooking.wav"
+  },
+  "correct-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-correct.wav"
+  },
+  "correct-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%AF%B9!.wav"
+  },
+  "cow-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-cow.wav"
+  },
+  "cow-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E7%89%9B.wav"
+  },
+  "credit-card-en": {
+    "speaker": "Jjamesryan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Jjamesryan-credit_card.wav"
+  },
+  "credit-card-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E4%BF%A1%E7%94%A8%E5%8D%A1.wav"
+  },
+  "crossroads-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-crossroads.wav"
+  },
+  "cup-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-cup.wav"
+  },
+  "cup-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%9D%AF%E5%AD%90.wav"
+  },
+  "customer-en": {
+    "speaker": "Arlo Barnes",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Arlo_Barnes-customer.wav"
+  },
+  "customer-zh": {
+    "speaker": "Fake estate",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Fake_estate-%E5%AE%A2%E6%88%B7.wav"
+  },
+  "dancing-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-dancing.wav"
+  },
+  "danger-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-danger.wav"
+  },
+  "danger-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%8D%B1%E9%99%A9.wav"
+  },
+  "daughter-en": {
+    "speaker": "Baswameenakshi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Baswameenakshi-daughter.wav"
+  },
+  "deadline-en": {
+    "speaker": "Back ache",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-deadline.wav"
+  },
+  "december-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-December.wav"
+  },
+  "december-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%8D%81%E4%BA%8C%E6%9C%88.wav"
+  },
+  "delicious-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-delicious.wav"
+  },
+  "delicious-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%A5%BD%E5%90%83.wav"
+  },
+  "dentist-en": {
+    "speaker": "Drkirstyross",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Drkirstyross-dentist.wav"
+  },
+  "desert-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-desert.wav"
+  },
+  "desert-zh": {
+    "speaker": "Shangkuanlc",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q727694_(cmn)-Shangkuanlc-%E6%B2%99%E6%BC%A0.wav"
+  },
+  "dessert-en": {
+    "speaker": "Liyah26",
+    "licence": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Liyah26-dessert.wav"
+  },
+  "difficult-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-difficult.wav"
+  },
+  "difficult-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E9%9A%BE.wav"
+  },
+  "dirty-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-dirty.wav"
+  },
+  "dirty-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E8%84%8F.wav"
+  },
+  "disappointed-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-disappointed.wav"
+  },
+  "disappointed-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%A4%B1%E6%9C%9B.wav"
+  },
+  "do-you-accept-credit-cards-en": {
+    "speaker": "Flame, not lame",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-do_you_accept_credit_cards.wav"
+  },
+  "do-you-know-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-do_you_know.wav"
+  },
+  "do-you-speak-english-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-do_you_speak_English.wav"
+  },
+  "dog-en": {
+    "speaker": "ALFONSIUS26",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-ALFONSIUS26-dog.wav"
+  },
+  "dog-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E7%8B%97.wav"
+  },
+  "dollar-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-dollar.wav"
+  },
+  "door-en": {
+    "speaker": "Che Xu king",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Che_Xu_king-door.wav"
+  },
+  "door-zh": {
+    "speaker": "Shangkuanlc",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q727694_(cmn)-Shangkuanlc-%E9%97%A8.wav"
+  },
+  "download-en": {
+    "speaker": "Samuel Muldoon",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Samuel_Muldoon_(Muldoonsamuel55)-download.wav"
+  },
+  "download-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E4%B8%8B%E8%BD%BD.wav"
+  },
+  "dress-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-dress.wav"
+  },
+  "dumplings-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E9%A5%BA%E5%AD%90.wav"
+  },
+  "ear-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-ear.wav"
+  },
+  "early-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-early.wav"
+  },
+  "early-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E6%97%A9.wav"
+  },
+  "east-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-east.wav"
+  },
+  "east-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E4%B8%9C.wav"
+  },
+  "easy-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-easy.wav"
+  },
+  "easy-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%AE%B9%E6%98%93.wav"
+  },
+  "egg-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-egg.wav"
+  },
+  "eight-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-eight.wav"
+  },
+  "eight-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E5%85%AB.wav"
+  },
+  "elephant-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-elephant.wav"
+  },
+  "elephant-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%A4%A7%E8%B1%A1.wav"
+  },
+  "elevator-en": {
+    "speaker": "Arlo Barnes",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Arlo_Barnes-elevator.wav"
+  },
+  "eleven-en": {
+    "speaker": "Back ache",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-eleven.wav"
+  },
+  "eleven-zh": {
+    "speaker": "Shangkuanlc",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q727694_(cmn)-Shangkuanlc-%E5%8D%81%E4%B8%80.wav"
+  },
+  "email-en": {
+    "speaker": "Wodencafe",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-email.wav"
+  },
+  "embarrassed-en": {
+    "speaker": "Flame, not lame",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-embarrassed.wav"
+  },
+  "embarrassed-zh": {
+    "speaker": "Fake estate",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Fake_estate-%E5%B0%B4%E5%B0%AC.wav"
+  },
+  "emergency-exit-en": {
+    "speaker": "FraPlan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-FraPlan-emergency_exit.wav"
+  },
+  "employee-en": {
+    "speaker": "Rachlel",
+    "licence": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Rachlel-employee.wav"
+  },
+  "employee-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%91%98%E5%B7%A5.wav"
+  },
+  "empty-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-empty.wav"
+  },
+  "empty-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E7%A9%BA.wav"
+  },
+  "evening-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-evening.wav"
+  },
+  "evening-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%99%9A%E4%B8%8A.wav"
+  },
+  "every-day-en": {
+    "speaker": "SchwaSoup",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-SchwaSoup-every_day.wav"
+  },
+  "every-day-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%AF%8F%E5%A4%A9.wav"
+  },
+  "exactly-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-exactly.wav"
+  },
+  "exam-en": {
+    "speaker": "Arlo Barnes",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Arlo_Barnes-exam.wav"
+  },
+  "exchange-rate-en": {
+    "speaker": "Flame, not lame",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-exchange_rate.wav"
+  },
+  "excited-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-excited.wav"
+  },
+  "excited-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%85%B4%E5%A5%8B.wav"
+  },
+  "excuse-me-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-excuse_me.wav"
+  },
+  "excuse-me-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E4%B8%8D%E5%A5%BD%E6%84%8F%E6%80%9D.wav"
+  },
+  "exercise-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-exercise.wav"
+  },
+  "expensive-en": {
+    "speaker": "Arlo Barnes",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Arlo_Barnes-expensive.wav"
+  },
+  "expensive-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E8%B4%B5.wav"
+  },
+  "eye-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-eye.wav"
+  },
+  "eye-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E7%9C%BC%E7%9D%9B.wav"
+  },
+  "face-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-face.wav"
+  },
+  "face-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E8%84%B8.wav"
+  },
+  "family-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-family.wav"
+  },
+  "family-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%AE%B6%E4%BA%BA.wav"
+  },
+  "far-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-far.wav"
+  },
+  "fast-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-fast.wav"
+  },
+  "father-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-father.wav"
+  },
+  "father-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E7%88%B8%E7%88%B8.wav"
+  },
+  "february-en": {
+    "speaker": "Commonsense1776",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Commonsense1776-February.wav"
+  },
+  "february-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E4%BA%8C%E6%9C%88.wav"
+  },
+  "finger-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-finger.wav"
+  },
+  "finger-zh": {
+    "speaker": "Shangkuanlc",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q727694_(cmn)-Shangkuanlc-%E6%89%8B%E6%8C%87.wav"
+  },
+  "fire-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-fire.wav"
+  },
+  "first-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-first.wav"
+  },
+  "first-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E7%AC%AC%E4%B8%80.wav"
+  },
+  "fish-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-fish.wav"
+  },
+  "fish-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E9%B1%BC.wav"
+  },
+  "five-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-five.wav"
+  },
+  "five-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E4%BA%94.wav"
+  },
+  "flood-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-Flood.wav"
+  },
+  "floor-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-floor.wav"
+  },
+  "flower-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-flower.wav"
+  },
+  "flower-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E8%8A%B1.wav"
+  },
+  "fog-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-fog.wav"
+  },
+  "foot-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-foot.wav"
+  },
+  "foot-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E8%84%9A.wav"
+  },
+  "football-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-football.wav"
+  },
+  "football-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E8%B6%B3%E7%90%83.wav"
+  },
+  "forest-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-forest.wav"
+  },
+  "forest-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E6%A3%AE%E6%9E%97.wav"
+  },
+  "fork-en": {
+    "speaker": "Status 401",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Status_401-Fork.wav"
+  },
+  "forty-eight-en": {
+    "speaker": "Back ache",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-forty-eight.wav"
+  },
+  "four-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-four.wav"
+  },
+  "four-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E5%9B%9B.wav"
+  },
+  "free-not-busy-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%9C%89%E7%A9%BA.wav"
+  },
+  "friday-en": {
+    "speaker": "Aluka247",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Aluka247-friday.wav"
+  },
+  "friday-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%98%9F%E6%9C%9F%E4%BA%94.wav"
+  },
+  "fried-rice-en": {
+    "speaker": "Flame, not lame",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-fried_rice.wav"
+  },
+  "friend-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-friend.wav"
+  },
+  "friend-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%9C%8B%E5%8F%8B.wav"
+  },
+  "front-en": {
+    "speaker": "Baswameenakshi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Baswameenakshi-front.wav"
+  },
+  "front-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%89%8D%E9%9D%A2.wav"
+  },
+  "full-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-full.wav"
+  },
+  "full-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E6%BB%A1.wav"
+  },
+  "game-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-game.wav"
+  },
+  "game-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E6%B8%B8%E6%88%8F.wav"
+  },
+  "garden-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-garden.wav"
+  },
+  "generous-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-generous.wav"
+  },
+  "generous-zh": {
+    "speaker": "Fake estate",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Fake_estate-%E6%85%B7%E6%85%A8.wav"
+  },
+  "girlfriend-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-girlfriend.wav"
+  },
+  "gold-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-gold.wav"
+  },
+  "good-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-good.wav"
+  },
+  "good-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E5%A5%BD.wav"
+  },
+  "goodbye-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-goodbye.wav"
+  },
+  "grammar-en": {
+    "speaker": "Back ache",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-grammar.wav"
+  },
+  "grammar-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E8%AF%AD%E6%B3%95.wav"
+  },
+  "grandfather-on-the-mothers-side-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%A4%96%E5%85%AC.wav"
+  },
+  "grapes-en": {
+    "speaker": "Samuel Muldoon",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Samuel_Muldoon_(Muldoonsamuel55)-grapes.wav"
+  },
+  "grapes-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E8%91%A1%E8%90%84.wav"
+  },
+  "grass-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-grass.wav"
+  },
+  "grass-zh": {
+    "speaker": "雲角",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-%E9%9B%B2%E8%A7%92-%E8%8D%89.wav"
+  },
+  "grateful-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-grateful.wav"
+  },
+  "green-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-green.wav"
+  },
+  "green-tea-en": {
+    "speaker": "Flame, not lame",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-green_tea.wav"
+  },
+  "green-tea-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E7%BB%BF%E8%8C%B6.wav"
+  },
+  "grey-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-grey.wav"
+  },
+  "gym-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-gym.wav"
+  },
+  "hair-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-hair.wav"
+  },
+  "hair-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%A4%B4%E5%8F%91.wav"
+  },
+  "half-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-half.wav"
+  },
+  "hand-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-hand.wav"
+  },
+  "hand-zh": {
+    "speaker": "雲角",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-%E9%9B%B2%E8%A7%92-%E6%89%8B.wav"
+  },
+  "happy-birthday-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-happy_birthday.wav"
+  },
+  "happy-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-happy.wav"
+  },
+  "happy-new-year-en": {
+    "speaker": "Flame, not lame",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-happy_New_Year.wav"
+  },
+  "happy-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%BC%80%E5%BF%83.wav"
+  },
+  "hard-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-hard.wav"
+  },
+  "haste-makes-waste-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-haste_makes_waste.wav"
+  },
+  "hat-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-hat.wav"
+  },
+  "head-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-head.wav"
+  },
+  "head-zh": {
+    "speaker": "雲角",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-%E9%9B%B2%E8%A7%92-%E5%A4%B4.wav"
+  },
+  "health-insurance-en": {
+    "speaker": "Neøn",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Ne%C3%B8n-health_insurance.wav"
+  },
+  "healthy-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-healthy.wav"
+  },
+  "heart-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-heart.wav"
+  },
+  "heavy-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-heavy.wav"
+  },
+  "heavy-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E9%87%8D.wav"
+  },
+  "hello-en": {
+    "speaker": "Dumbledore",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Dumbledore_(Dumbledore12)-hello.wav"
+  },
+  "hello-zh": {
+    "speaker": "Bakerkobe",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Bakerkobe-%E4%BD%A0%E5%A5%BD.wav"
+  },
+  "help-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-help.wav"
+  },
+  "here-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-here.wav"
+  },
+  "here-zh": {
+    "speaker": "Wang Cheng",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Wang_Cheng_(Yug)-%E8%BF%99%E9%87%8C.wav"
+  },
+  "hiking-en": {
+    "speaker": "Arlo Barnes",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Arlo_Barnes-hiking.wav"
+  },
+  "hiking-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E7%88%AC%E5%B1%B1.wav"
+  },
+  "hobby-en": {
+    "speaker": "I learned some phrases",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-I_learned_some_phrases-hobby.wav"
+  },
+  "holiday-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-holiday.wav"
+  },
+  "home-en": {
+    "speaker": "Flame, not lame",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-Home.wav"
+  },
+  "home-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E5%AE%B6.wav"
+  },
+  "homework-en": {
+    "speaker": "Flame, not lame",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-homework.wav"
+  },
+  "honest-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-honest.wav"
+  },
+  "honest-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E8%AF%9A%E5%AE%9E.wav"
+  },
+  "horse-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-horse.wav"
+  },
+  "horse-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E9%A9%AC.wav"
+  },
+  "hospital-places-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-hospital.wav"
+  },
+  "hot-en": {
+    "speaker": "Baswameenakshi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Baswameenakshi-hot.wav"
+  },
+  "hot-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E7%83%AD.wav"
+  },
+  "hotel-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-hotel.wav"
+  },
+  "house-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-house.wav"
+  },
+  "house-zh": {
+    "speaker": "Shangkuanlc",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q727694_(cmn)-Shangkuanlc-%E6%88%BF%E5%AD%90.wav"
+  },
+  "how-are-you-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E4%BD%A0%E5%A5%BD%E5%90%97%3F.wav"
+  },
+  "how-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-how.wav"
+  },
+  "how-many-a-small-number-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%87%A0%E4%B8%AA.wav"
+  },
+  "how-much-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%A4%9A%E5%B0%91%E9%92%B1%3F.wav"
+  },
+  "how-old-are-you-en": {
+    "speaker": "Flame, not lame",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-how_old_are_you.wav"
+  },
+  "hungry-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-hungry.wav"
+  },
+  "hungry-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E9%A5%BF.wav"
+  },
+  "husband-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-husband.wav"
+  },
+  "i-love-you-en": {
+    "speaker": "Jatinder190124",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Jatinder190124-i_love_you.wav"
+  },
+  "if-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-if.wav"
+  },
+  "if-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%A6%82%E6%9E%9C.wav"
+  },
+  "important-en": {
+    "speaker": "Baswameenakshi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Baswameenakshi-important.wav"
+  },
+  "important-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E9%87%8D%E8%A6%81.wav"
+  },
+  "incorrect-en": {
+    "speaker": "Ajshul",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Ajshul-incorrect.wav"
+  },
+  "injection-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-injection.wav"
+  },
+  "injection-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E6%89%93%E9%92%88.wav"
+  },
+  "insurance-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-insurance.wav"
+  },
+  "interest-rate-en": {
+    "speaker": "Flame, not lame",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-interest_rate.wav"
+  },
+  "interesting-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-interesting.wav"
+  },
+  "internet-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-internet.wav"
+  },
+  "internet-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E7%BD%91%E7%BB%9C.wav"
+  },
+  "interview-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-interview.wav"
+  },
+  "island-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-island.wav"
+  },
+  "it-depends-en": {
+    "speaker": "Sapaa",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Sapaa-it_depends.wav"
+  },
+  "january-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-January.wav"
+  },
+  "january-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E4%B8%80%E6%9C%88.wav"
+  },
+  "jealous-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-jealous.wav"
+  },
+  "jealous-zh": {
+    "speaker": "Fake estate",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Fake_estate-%E5%AB%89%E5%A6%92.wav"
+  },
+  "juice-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-juice.wav"
+  },
+  "juice-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E6%9E%9C%E6%B1%81.wav"
+  },
+  "july-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-July.wav"
+  },
+  "july-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E4%B8%83%E6%9C%88.wav"
+  },
+  "june-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-June.wav"
+  },
+  "june-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%85%AD%E6%9C%88.wav"
+  },
+  "just-now-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-just_now.wav"
+  },
+  "just-now-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%88%9A%E6%89%8D.wav"
+  },
+  "key-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-key.wav"
+  },
+  "key-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E9%92%A5%E5%8C%99.wav"
+  },
+  "kill-two-birds-with-one-stone-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E4%B8%80%E4%B8%BE%E4%B8%A4%E5%BE%97.wav"
+  },
+  "kitchen-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-kitchen.wav"
+  },
+  "kitchen-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%8E%A8%E6%88%BF.wav"
+  },
+  "knee-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-knee.wav"
+  },
+  "knee-zh": {
+    "speaker": "Fake estate",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Fake_estate-%E8%86%9D%E7%9B%96.wav"
+  },
+  "lake-en": {
+    "speaker": "AcornFrog",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-AcornFrog-lake.wav"
+  },
+  "lamp-en": {
+    "speaker": "VETBAITEDLV",
+    "licence": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-VETBAITEDLV-lamp.wav"
+  },
+  "last-year-en": {
+    "speaker": "Neøn",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Ne%C3%B8n-last_year.wav"
+  },
+  "last-year-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%8E%BB%E5%B9%B4.wav"
+  },
+  "late-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-late.wav"
+  },
+  "late-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E6%99%9A.wav"
+  },
+  "later-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-later.wav"
+  },
+  "later-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E7%AD%89%E4%B8%80%E4%B8%8B.wav"
+  },
+  "lazy-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-lazy.wav"
+  },
+  "lazy-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E6%87%92.wav"
+  },
+  "left-en": {
+    "speaker": "AnshulBhagwat",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-AnshulBhagwat-left.wav"
+  },
+  "left-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%B7%A6%E8%BE%B9.wav"
+  },
+  "leg-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-leg.wav"
+  },
+  "leg-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E8%85%BF.wav"
+  },
+  "library-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-library.wav"
+  },
+  "library-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%9B%BE%E4%B9%A6%E9%A6%86.wav"
+  },
+  "light-in-weight-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E8%BD%BB.wav"
+  },
+  "like-father-like-son-en": {
+    "speaker": "Flame, not lame",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-like_father,_like_son.wav"
+  },
+  "living-room-en": {
+    "speaker": "Vininn126",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vininn126-living_room.wav"
+  },
+  "living-room-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%AE%A2%E5%8E%85.wav"
+  },
+  "lonely-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-lonely.wav"
+  },
+  "long-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-long.wav"
+  },
+  "long-time-no-see-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%A5%BD%E4%B9%85%E4%B8%8D%E8%A7%81.wav"
+  },
+  "long-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E9%95%BF.wav"
+  },
+  "love-en": {
+    "speaker": "Dev Jadiya",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Dev_Jadiya-love.wav"
+  },
+  "love-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E7%88%B1.wav"
+  },
+  "low-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-low.wav"
+  },
+  "low-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E4%BD%8E.wav"
+  },
+  "luggage-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-luggage.wav"
+  },
+  "lung-en": {
+    "speaker": "ALFONSIUS26",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-ALFONSIUS26-Lung.wav"
+  },
+  "lung-zh": {
+    "speaker": "Fake estate",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Fake_estate-%E8%82%BA.wav"
+  },
+  "main-course-en": {
+    "speaker": "Flame, not lame",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-main_course.wav"
+  },
+  "mall-en": {
+    "speaker": "Liyah26",
+    "licence": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Liyah26-mall.wav"
+  },
+  "man-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-man.wav"
+  },
+  "manager-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-manager.wav"
+  },
+  "map-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-map.wav"
+  },
+  "march-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-march.wav"
+  },
+  "march-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E4%B8%89%E6%9C%88.wav"
+  },
+  "market-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-market.wav"
+  },
+  "may-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-may.wav"
+  },
+  "may-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E4%BA%94%E6%9C%88.wav"
+  },
+  "maybe-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-maybe.wav"
+  },
+  "maybe-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E4%B9%9F%E8%AE%B8.wav"
+  },
+  "medicine-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-medicine.wav"
+  },
+  "meeting-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-meeting.wav"
+  },
+  "menu-en": {
+    "speaker": "Back ache",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-Menu.wav"
+  },
+  "menu-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E8%8F%9C%E5%8D%95.wav"
+  },
+  "message-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-message.wav"
+  },
+  "message-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E6%B6%88%E6%81%AF.wav"
+  },
+  "milk-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-milk.wav"
+  },
+  "milk-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E7%89%9B%E5%A5%B6.wav"
+  },
+  "monday-en": {
+    "speaker": "Aluka247",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Aluka247-monday.wav"
+  },
+  "monday-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%98%9F%E6%9C%9F%E4%B8%80.wav"
+  },
+  "money-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-money.wav"
+  },
+  "monkey-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-monkey.wav"
+  },
+  "moon-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-moon.wav"
+  },
+  "moon-zh": {
+    "speaker": "KhawaChenpo",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-KhawaChenpo-%E6%9C%88%E4%BA%AE.wav"
+  },
+  "morning-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-morning.wav"
+  },
+  "morning-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%97%A9%E4%B8%8A.wav"
+  },
+  "mother-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-mother.wav"
+  },
+  "mother-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%A6%88%E5%A6%88.wav"
+  },
+  "mountain-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-mountain.wav"
+  },
+  "mountain-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%B1%B1.wav"
+  },
+  "mouth-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-mouth.wav"
+  },
+  "mouth-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%98%B4.wav"
+  },
+  "movie-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-movie.wav"
+  },
+  "movie-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E7%94%B5%E5%BD%B1.wav"
+  },
+  "muscle-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-muscle.wav"
+  },
+  "museum-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-museum.wav"
+  },
+  "music-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-music.wav"
+  },
+  "music-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E9%9F%B3%E4%B9%90.wav"
+  },
+  "narrow-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-narrow.wav"
+  },
+  "narrow-zh": {
+    "speaker": "雲角",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-%E9%9B%B2%E8%A7%92-%E7%AA%84.wav"
+  },
+  "near-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-near.wav"
+  },
+  "neck-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-neck.wav"
+  },
+  "neighbour-en": {
+    "speaker": "Ov3for",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Ov3for-Neighbour.wav"
+  },
+  "nervous-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-nervous.wav"
+  },
+  "nervous-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E7%B4%A7%E5%BC%A0.wav"
+  },
+  "never-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-never.wav"
+  },
+  "new-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-new.wav"
+  },
+  "new-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E6%96%B0.wav"
+  },
+  "next-time-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E4%B8%8B%E6%AC%A1.wav"
+  },
+  "next-to-en": {
+    "speaker": "Y. Dongchen",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Y._Dongchen-next_to.wav"
+  },
+  "next-to-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%97%81%E8%BE%B9.wav"
+  },
+  "next-year-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%98%8E%E5%B9%B4.wav"
+  },
+  "nine-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-nine.wav"
+  },
+  "nine-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E4%B9%9D.wav"
+  },
+  "ninety-nine-en": {
+    "speaker": "Back ache",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-ninety-nine.wav"
+  },
+  "no-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-no.wav"
+  },
+  "no-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E4%B8%8D%E6%98%AF.wav"
+  },
+  "noisy-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-noisy.wav"
+  },
+  "noon-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-noon.wav"
+  },
+  "noon-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E4%B8%AD%E5%8D%88.wav"
+  },
+  "north-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-north.wav"
+  },
+  "north-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%8C%97.wav"
+  },
+  "nose-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-nose.wav"
+  },
+  "nose-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E9%BC%BB%E5%AD%90.wav"
+  },
+  "notebook-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-notebook.wav"
+  },
+  "notebook-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E7%AC%94%E8%AE%B0%E6%9C%AC.wav"
+  },
+  "novel-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-novel.wav"
+  },
+  "novel-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%B0%8F%E8%AF%B4.wav"
+  },
+  "november-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-November.wav"
+  },
+  "november-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%8D%81%E4%B8%80%E6%9C%88.wav"
+  },
+  "now-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-now.wav"
+  },
+  "now-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E7%8E%B0%E5%9C%A8.wav"
+  },
+  "nurse-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-nurse.wav"
+  },
+  "nurse-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E6%8A%A4%E5%A3%AB.wav"
+  },
+  "october-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-October.wav"
+  },
+  "october-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%8D%81%E6%9C%88.wav"
+  },
+  "of-course-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%BD%93%E7%84%B6.wav"
+  },
+  "office-en": {
+    "speaker": "Baswameenakshi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Baswameenakshi-office.wav"
+  },
+  "office-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%8A%9E%E5%85%AC%E5%AE%A4.wav"
+  },
+  "often-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-often.wav"
+  },
+  "old-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-old.wav"
+  },
+  "older-brother-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%93%A5%E5%93%A5.wav"
+  },
+  "one-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-one.wav"
+  },
+  "one-hundred-en": {
+    "speaker": "Back ache",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-one_hundred.wav"
+  },
+  "one-thousand-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E4%B8%80%E5%8D%83.wav"
+  },
+  "one-zh": {
+    "speaker": "Wang Cheng",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Wang_Cheng_(Yug)-%E4%B8%80.wav"
+  },
+  "only-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-only.wav"
+  },
+  "only-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%8F%AA%E6%9C%89.wav"
+  },
+  "opposite-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-opposite.wav"
+  },
+  "opposite-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%AF%B9%E9%9D%A2.wav"
+  },
+  "or-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-or.wav"
+  },
+  "or-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E6%88%96%E8%80%85.wav"
+  },
+  "orange-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-orange.wav"
+  },
+  "overtime-en": {
+    "speaker": "Status 401",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Status_401-Overtime.wav"
+  },
+  "overtime-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%8A%A0%E7%8F%AD.wav"
+  },
+  "painting-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-painting.wav"
+  },
+  "panda-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-panda.wav"
+  },
+  "parents-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-parents.wav"
+  },
+  "park-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-park.wav"
+  },
+  "park-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%85%AC%E5%9B%AD.wav"
+  },
+  "passport-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-passport.wav"
+  },
+  "password-en": {
+    "speaker": "Arlo Barnes",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Arlo_Barnes-password.wav"
+  },
+  "password-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%AF%86%E7%A0%81.wav"
+  },
+  "patient-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-patient.wav"
+  },
+  "patient-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E8%80%90%E5%BF%83.wav"
+  },
+  "pen-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-pen.wav"
+  },
+  "pen-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E7%AC%94.wav"
+  },
+  "phone-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-phone.wav"
+  },
+  "phone-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%89%8B%E6%9C%BA.wav"
+  },
+  "photo-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-photo.wav"
+  },
+  "photo-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E7%85%A7%E7%89%87.wav"
+  },
+  "pig-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-pig.wav"
+  },
+  "pig-zh": {
+    "speaker": "Shangkuanlc",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q727694_(cmn)-Shangkuanlc-%E7%8C%AA.wav"
+  },
+  "pink-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-pink.wav"
+  },
+  "pink-zh": {
+    "speaker": "Fake estate",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Fake_estate-%E7%B2%89%E8%89%B2.wav"
+  },
+  "please-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-please.wav"
+  },
+  "please-speak-more-slowly-en": {
+    "speaker": "Sapaa",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Sapaa-please_speak_more_slowly.wav"
+  },
+  "pleased-to-meet-you-en": {
+    "speaker": "Sapaa",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Sapaa-pleased_to_meet_you.wav"
+  },
+  "police-station-en": {
+    "speaker": "StuckInLagToad",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-StuckInLagToad-police_station.wav"
+  },
+  "polite-en": {
+    "speaker": "Nattes à chat",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Nattes_%C3%A0_chat-polite.wav"
+  },
+  "poor-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-poor.wav"
+  },
+  "poor-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E7%A9%B7.wav"
+  },
+  "pork-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-pork.wav"
+  },
+  "post-office-en": {
+    "speaker": "Berrely",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Berrely-post_office.wav"
+  },
+  "post-office-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E9%82%AE%E5%B1%80.wav"
+  },
+  "potato-en": {
+    "speaker": "Samuel Muldoon",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Samuel_Muldoon_(Muldoonsamuel55)-potato.wav"
+  },
+  "potato-zh": {
+    "speaker": "Shangkuanlc",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q727694_(cmn)-Shangkuanlc-%E5%9C%9F%E8%B1%86.wav"
+  },
+  "practice-makes-perfect-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-practice_makes_perfect.wav"
+  },
+  "presentation-en": {
+    "speaker": "Back ache",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-presentation.wav"
+  },
+  "price-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-price.wav"
+  },
+  "price-tag-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-price_tag.wav"
+  },
+  "price-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E4%BB%B7%E6%A0%BC.wav"
+  },
+  "project-en": {
+    "speaker": "Wodencafe",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-project.wav"
+  },
+  "proud-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-proud.wav"
+  },
+  "purple-en": {
+    "speaker": "Samuel Muldoon",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Samuel_Muldoon_(Muldoonsamuel55)-purple.wav"
+  },
+  "quiet-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-quiet.wav"
+  },
+  "rabbit-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-rabbit.wav"
+  },
+  "rain-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-rain.wav"
+  },
+  "rain-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E9%9B%A8.wav"
+  },
+  "receipt-en": {
+    "speaker": "Back ache",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-Receipt.wav"
+  },
+  "reception-en": {
+    "speaker": "CaulkyAlphabet",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-CaulkyAlphabet-reception.wav"
+  },
+  "red-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-red.wav"
+  },
+  "red-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E7%BA%A2%E8%89%B2.wav"
+  },
+  "refrigerator-en": {
+    "speaker": "Status 401",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Status_401-Refrigerator.wav"
+  },
+  "refrigerator-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%86%B0%E7%AE%B1.wav"
+  },
+  "relaxed-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-relaxed.wav"
+  },
+  "relaxed-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E6%94%BE%E6%9D%BE.wav"
+  },
+  "rent-en": {
+    "speaker": "AnshulBhagwat",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-AnshulBhagwat-rent.wav"
+  },
+  "research-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-research.wav"
+  },
+  "research-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E7%A0%94%E7%A9%B6.wav"
+  },
+  "reservation-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-reservation.wav"
+  },
+  "restaurant-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-restaurant.wav"
+  },
+  "restaurant-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E9%A4%90%E5%8E%85.wav"
+  },
+  "resume-en": {
+    "speaker": "Back ache",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-Resume.wav"
+  },
+  "rice-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-rice.wav"
+  },
+  "rich-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-rich.wav"
+  },
+  "right-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-right.wav"
+  },
+  "right-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%8F%B3%E8%BE%B9.wav"
+  },
+  "river-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-river.wav"
+  },
+  "river-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E6%B2%B3.wav"
+  },
+  "room-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-room.wav"
+  },
+  "rooster-en": {
+    "speaker": "Wodencafe",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-rooster.wav"
+  },
+  "running-en": {
+    "speaker": "Baswameenakshi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Baswameenakshi-running.wav"
+  },
+  "sad-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-sad.wav"
+  },
+  "safe-en": {
+    "speaker": "Baswameenakshi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Baswameenakshi-safe.wav"
+  },
+  "safe-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%AE%89%E5%85%A8.wav"
+  },
+  "salary-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-salary.wav"
+  },
+  "salary-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%B7%A5%E8%B5%84.wav"
+  },
+  "salt-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-salt.wav"
+  },
+  "salt-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E7%9B%90.wav"
+  },
+  "salty-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%92%B8.wav"
+  },
+  "satisfied-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-satisfied.wav"
+  },
+  "saturday-en": {
+    "speaker": "Aluka247",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Aluka247-saturday.wav"
+  },
+  "saturday-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%98%9F%E6%9C%9F%E5%85%AD.wav"
+  },
+  "scared-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-scared.wav"
+  },
+  "scared-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%AE%B3%E6%80%95.wav"
+  },
+  "school-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-school.wav"
+  },
+  "school-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%AD%A6%E6%A0%A1.wav"
+  },
+  "screen-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-screen.wav"
+  },
+  "screen-zh": {
+    "speaker": "Fake estate",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Fake_estate-%E5%B1%8F%E5%B9%95.wav"
+  },
+  "sea-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-sea.wav"
+  },
+  "sea-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E6%B5%B7.wav"
+  },
+  "second-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-second.wav"
+  },
+  "september-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-September.wav"
+  },
+  "september-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E4%B9%9D%E6%9C%88.wav"
+  },
+  "seven-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-seven.wav"
+  },
+  "seven-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E4%B8%83.wav"
+  },
+  "shake-hands-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-shake_hands.wav"
+  },
+  "sheep-en": {
+    "speaker": "Flame, not lame",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-Sheep.wav"
+  },
+  "sheep-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E7%BE%8A.wav"
+  },
+  "ship-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-ship.wav"
+  },
+  "shirt-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-shirt.wav"
+  },
+  "shoes-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-shoes.wav"
+  },
+  "shop-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-shop.wav"
+  },
+  "shopping-8-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-over_there.wav"
+  },
+  "short-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-short.wav"
+  },
+  "short-zh": {
+    "speaker": "雲角",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-%E9%9B%B2%E8%A7%92-%E7%9F%AD.wav"
+  },
+  "shoulder-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-shoulder.wav"
+  },
+  "silver-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-silver.wav"
+  },
+  "singing-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-singing.wav"
+  },
+  "singing-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%94%B1%E6%AD%8C.wav"
+  },
+  "single-room-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-single_room.wav"
+  },
+  "six-en": {
+    "speaker": "Baswameenakshi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Baswameenakshi-six.wav"
+  },
+  "six-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%85%AD.wav"
+  },
+  "size-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-size.wav"
+  },
+  "skin-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-skin.wav"
+  },
+  "skin-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E7%9A%AE%E8%82%A4.wav"
+  },
+  "slow-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-slow.wav"
+  },
+  "small-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-small.wav"
+  },
+  "small-zh": {
+    "speaker": "雲角",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-%E9%9B%B2%E8%A7%92-%E5%B0%8F.wav"
+  },
+  "snow-en": {
+    "speaker": "Baswameenakshi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Baswameenakshi-snow.wav"
+  },
+  "snow-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E9%9B%AA.wav"
+  },
+  "so-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-so.wav"
+  },
+  "so-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%89%80%E4%BB%A5.wav"
+  },
+  "sofa-en": {
+    "speaker": "Status 401",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Status_401-Sofa.wav"
+  },
+  "sofa-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E6%B2%99%E5%8F%91.wav"
+  },
+  "soft-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-soft.wav"
+  },
+  "sometimes-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-sometimes.wav"
+  },
+  "son-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-son.wav"
+  },
+  "soon-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-soon.wav"
+  },
+  "soon-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E9%A9%AC%E4%B8%8A.wav"
+  },
+  "sorry-en": {
+    "speaker": "Arlo Barnes",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Arlo_Barnes-sorry..wav"
+  },
+  "sorry-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%AF%B9%E4%B8%8D%E8%B5%B7.wav"
+  },
+  "soup-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-soup.wav"
+  },
+  "soup-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E6%B1%A4.wav"
+  },
+  "sour-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E9%85%B8.wav"
+  },
+  "south-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-south.wav"
+  },
+  "south-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%8D%97.wav"
+  },
+  "souvenir-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-souvenir.wav"
+  },
+  "speed-limit-en": {
+    "speaker": "Pvanp7",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Pvanp7-speed_limit.wav"
+  },
+  "spicy-en": {
+    "speaker": "PRB",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-PRB-spicy.wav"
+  },
+  "spicy-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E8%BE%A3.wav"
+  },
+  "spoon-en": {
+    "speaker": "Status 401",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Status_401-Spoon.wav"
+  },
+  "spoon-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%8B%BA%E5%AD%90.wav"
+  },
+  "spring-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-spring.wav"
+  },
+  "spring-zh": {
+    "speaker": "Shangkuanlc",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q727694_(cmn)-Shangkuanlc-%E6%98%A5%E5%A4%A9.wav"
+  },
+  "square-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-square.wav"
+  },
+  "star-en": {
+    "speaker": "Arlo Barnes",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Arlo_Barnes-star.wav"
+  },
+  "star-zh": {
+    "speaker": "KhawaChenpo",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-KhawaChenpo-%E6%98%9F%E6%98%9F.wav"
+  },
+  "steamed-bun-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%8C%85%E5%AD%90.wav"
+  },
+  "stomach-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-stomach.wav"
+  },
+  "stomach-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E8%82%9A%E5%AD%90.wav"
+  },
+  "strawberry-en": {
+    "speaker": "Xavier hillier",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Xavier_hillier-strawberry.wav"
+  },
+  "strawberry-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E8%8D%89%E8%8E%93.wav"
+  },
+  "strong-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-strong.wav"
+  },
+  "student-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-student.wav"
+  },
+  "student-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%AD%A6%E7%94%9F.wav"
+  },
+  "subway-en": {
+    "speaker": "Muldoonsamuel55",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Muldoonsamuel55-Subway.wav"
+  },
+  "sugar-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-sugar.wav"
+  },
+  "sugar-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E7%B3%96.wav"
+  },
+  "summer-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-summer.wav"
+  },
+  "summer-zh": {
+    "speaker": "Shangkuanlc",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q727694_(cmn)-Shangkuanlc-%E5%A4%8F%E5%A4%A9.wav"
+  },
+  "sun-en": {
+    "speaker": "Arihant25",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Arihant25-sun.wav"
+  },
+  "sun-zh": {
+    "speaker": "KhawaChenpo",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-KhawaChenpo-%E5%A4%AA%E9%98%B3.wav"
+  },
+  "sunday-en": {
+    "speaker": "Aluka247",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Aluka247-sunday.wav"
+  },
+  "sunday-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E6%98%9F%E6%9C%9F%E5%A4%A9.wav"
+  },
+  "supermarket-en": {
+    "speaker": "Simplificationalizer",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Simplificationalizer-supermarket.wav"
+  },
+  "surprised-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-surprised.wav"
+  },
+  "surprised-zh": {
+    "speaker": "Fake estate",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Fake_estate-%E6%83%8A%E8%AE%B6.wav"
+  },
+  "sweet-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-sweet.wav"
+  },
+  "sweet-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E7%94%9C.wav"
+  },
+  "swimming-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-swimming.wav"
+  },
+  "swimming-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%B8%B8%E6%B3%B3.wav"
+  },
+  "table-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-table.wav"
+  },
+  "table-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%A1%8C%E5%AD%90.wav"
+  },
+  "take-care-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-take_care.wav"
+  },
+  "tall-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-tall.wav"
+  },
+  "tall-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E9%AB%98.wav"
+  },
+  "tax-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-tax.wav"
+  },
+  "taxi-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-taxi.wav"
+  },
+  "taxi-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%87%BA%E7%A7%9F%E8%BD%A6.wav"
+  },
+  "tea-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-tea.wav"
+  },
+  "tea-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E8%8C%B6.wav"
+  },
+  "teacher-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-teacher.wav"
+  },
+  "teacher-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E8%80%81%E5%B8%88.wav"
+  },
+  "temperature-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-temperature.wav"
+  },
+  "temperature-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E6%B8%A9%E5%BA%A6.wav"
+  },
+  "temple-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-temple.wav"
+  },
+  "temple-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%AF%BA%E5%BA%99.wav"
+  },
+  "ten-en": {
+    "speaker": "ALFONSIUS26",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-ALFONSIUS26-ten.wav"
+  },
+  "ten-thousand-en": {
+    "speaker": "VGPaleontologist",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-VGPaleontologist-ten_thousand.wav"
+  },
+  "ten-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E5%8D%81.wav"
+  },
+  "thank-you-very-much-en": {
+    "speaker": "Flame, not lame",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-thank_you_very_much.wav"
+  },
+  "thank-you-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E8%B0%A2%E8%B0%A2.wav"
+  },
+  "thanks-a-lot-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-thanks_a_lot.wav"
+  },
+  "the-more-the-merrier-en": {
+    "speaker": "VGPaleontologist",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-VGPaleontologist-the_more_the_merrier.wav"
+  },
+  "the-way-8-en": {
+    "speaker": "Flame, not lame",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-you_are_welcome.wav"
+  },
+  "the-way-8-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E4%B8%8D%E5%AE%A2%E6%B0%94.wav"
+  },
+  "there-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-there.wav"
+  },
+  "there-zh": {
+    "speaker": "Wang Cheng",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Wang_Cheng_(Yug)-%E9%82%A3%E9%87%8C.wav"
+  },
+  "thick-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-thick.wav"
+  },
+  "thick-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%8E%9A.wav"
+  },
+  "thin-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-thin.wav"
+  },
+  "thin-zh": {
+    "speaker": "雲角",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-%E9%9B%B2%E8%A7%92-%E8%96%84.wav"
+  },
+  "thirsty-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-thirsty.wav"
+  },
+  "thirty-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-thirty.wav"
+  },
+  "this-year-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E4%BB%8A%E5%B9%B4.wav"
+  },
+  "three-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-three.wav"
+  },
+  "three-zh": {
+    "speaker": "雲角",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-%E9%9B%B2%E8%A7%92-%E4%B8%89.wav"
+  },
+  "thunderstorm-en": {
+    "speaker": "Back ache",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-thunderstorm.wav"
+  },
+  "thursday-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-Thursday.wav"
+  },
+  "thursday-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%98%9F%E6%9C%9F%E5%9B%9B.wav"
+  },
+  "ticket-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-ticket.wav"
+  },
+  "tiger-en": {
+    "speaker": "ForTheGrammar",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-ForTheGrammar-Tiger.wav"
+  },
+  "tiger-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E8%80%81%E8%99%8E.wav"
+  },
+  "time-is-money-en": {
+    "speaker": "Flame, not lame",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-time_is_money.wav"
+  },
+  "tired-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-tired.wav"
+  },
+  "tired-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E7%B4%AF.wav"
+  },
+  "to-answer-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%9B%9E%E7%AD%94.wav"
+  },
+  "to-be-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E6%98%AF.wav"
+  },
+  "to-borrow-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%80%9F.wav"
+  },
+  "to-bring-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%B8%A6.wav"
+  },
+  "to-buy-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E4%B9%B0.wav"
+  },
+  "to-change-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E6%94%B9%E5%8F%98.wav"
+  },
+  "to-choose-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E9%80%89%E6%8B%A9.wav"
+  },
+  "to-close-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%85%B3.wav"
+  },
+  "to-come-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-to_come.wav"
+  },
+  "to-come-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E6%9D%A5.wav"
+  },
+  "to-cry-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%93%AD.wav"
+  },
+  "to-decide-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%86%B3%E5%AE%9A.wav"
+  },
+  "to-drink-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-to_drink.wav"
+  },
+  "to-drink-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E5%96%9D.wav"
+  },
+  "to-eat-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-to_eat.wav"
+  },
+  "to-eat-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E5%90%83.wav"
+  },
+  "to-find-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E6%89%BE.wav"
+  },
+  "to-finish-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%AE%8C%E6%88%90.wav"
+  },
+  "to-forget-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%BF%98%E8%AE%B0.wav"
+  },
+  "to-give-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-to_give.wav"
+  },
+  "to-give-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E7%BB%99.wav"
+  },
+  "to-go-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E5%8E%BB.wav"
+  },
+  "to-have-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E6%9C%89.wav"
+  },
+  "to-know-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-to_know.wav"
+  },
+  "to-know-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E7%9F%A5%E9%81%93.wav"
+  },
+  "to-laugh-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-to_laugh.wav"
+  },
+  "to-laugh-zh": {
+    "speaker": "雲角",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-%E9%9B%B2%E8%A7%92-%E7%AC%91.wav"
+  },
+  "to-learn-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E5%AD%A6.wav"
+  },
+  "to-leave-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E7%A6%BB%E5%BC%80.wav"
+  },
+  "to-like-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%96%9C%E6%AC%A2.wav"
+  },
+  "to-listen-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E5%90%AC.wav"
+  },
+  "to-meet-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E8%A7%81%E9%9D%A2.wav"
+  },
+  "to-need-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E9%9C%80%E8%A6%81.wav"
+  },
+  "to-play-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-to_play.wav"
+  },
+  "to-play-zh": {
+    "speaker": "雲角",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-%E9%9B%B2%E8%A7%92-%E7%8E%A9.wav"
+  },
+  "to-protect-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E4%BF%9D%E6%8A%A4.wav"
+  },
+  "to-remember-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E8%AE%B0%E5%BE%97.wav"
+  },
+  "to-say-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-to_say.wav"
+  },
+  "to-say-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E8%AF%B4.wav"
+  },
+  "to-see-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-to_see.wav"
+  },
+  "to-see-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E7%9C%8B.wav"
+  },
+  "to-sell-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E5%8D%96.wav"
+  },
+  "to-sit-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-to_sit.wav"
+  },
+  "to-sit-zh": {
+    "speaker": "雲角",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-%E9%9B%B2%E8%A7%92-%E5%9D%90.wav"
+  },
+  "to-sleep-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-to_sleep.wav"
+  },
+  "to-sleep-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E7%9D%A1%E8%A7%89.wav"
+  },
+  "to-stand-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-to_stand.wav"
+  },
+  "to-stand-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E7%AB%99.wav"
+  },
+  "to-take-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E6%8B%BF.wav"
+  },
+  "to-teach-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E6%95%99.wav"
+  },
+  "to-think-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-to_think.wav"
+  },
+  "to-think-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E6%83%B3.wav"
+  },
+  "to-try-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E8%AF%95.wav"
+  },
+  "to-use-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E7%94%A8.wav"
+  },
+  "to-wait-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E7%AD%89.wav"
+  },
+  "to-wake-up-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E9%86%92.wav"
+  },
+  "to-walk-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-to_walk.wav"
+  },
+  "to-walk-zh": {
+    "speaker": "雲角",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-%E9%9B%B2%E8%A7%92-%E8%B5%B0.wav"
+  },
+  "to-wash-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-to_wash.wav"
+  },
+  "to-wash-zh": {
+    "speaker": "雲角",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-%E9%9B%B2%E8%A7%92-%E6%B4%97.wav"
+  },
+  "to-write-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%86%99.wav"
+  },
+  "today-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-today.wav"
+  },
+  "today-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E4%BB%8A%E5%A4%A9.wav"
+  },
+  "toe-en": {
+    "speaker": "Naomi Persephone Amethyst",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Naomi_Persephone_Amethyst_(NaomiAmethyst)-toe.wav"
+  },
+  "tofu-en": {
+    "speaker": "Simplificationalizer",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Simplificationalizer-tofu.wav"
+  },
+  "together-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-together.wav"
+  },
+  "together-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E4%B8%80%E8%B5%B7.wav"
+  },
+  "tomato-en": {
+    "speaker": "Samuel Muldoon",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Samuel_Muldoon_(Muldoonsamuel55)-tomato.wav"
+  },
+  "tomato-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E8%A5%BF%E7%BA%A2%E6%9F%BF.wav"
+  },
+  "tomorrow-en": {
+    "speaker": "Acadienenexil",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Acadienenexil-tomorrow.wav"
+  },
+  "tomorrow-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%98%8E%E5%A4%A9.wav"
+  },
+  "too-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-too.wav"
+  },
+  "too-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%A4%AA.wav"
+  },
+  "tooth-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-tooth.wav"
+  },
+  "tour-guide-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-tour_guide.wav"
+  },
+  "tour-guide-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%AF%BC%E6%B8%B8.wav"
+  },
+  "tourist-en": {
+    "speaker": "Arlo Barnes",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Arlo_Barnes-tourist.wav"
+  },
+  "towel-en": {
+    "speaker": "Status 401",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Status_401-Towel.wav"
+  },
+  "towel-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E6%AF%9B%E5%B7%BE.wav"
+  },
+  "traffic-light-en": {
+    "speaker": "Che Xu king",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Che_Xu_king-traffic_light.wav"
+  },
+  "train-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-train.wav"
+  },
+  "train-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E7%81%AB%E8%BD%A6.wav"
+  },
+  "tree-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-tree.wav"
+  },
+  "tree-zh": {
+    "speaker": "雲角",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-%E9%9B%B2%E8%A7%92-%E6%A0%91.wav"
+  },
+  "trousers-en": {
+    "speaker": "Naomi Persephone Amethyst",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Naomi_Persephone_Amethyst_(NaomiAmethyst)-trousers.wav"
+  },
+  "tuesday-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-Tuesday.wav"
+  },
+  "tuesday-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E6%98%9F%E6%9C%9F%E4%BA%8C.wav"
+  },
+  "twelve-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-twelve.wav"
+  },
+  "twelve-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%8D%81%E4%BA%8C.wav"
+  },
+  "twenty-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-twenty.wav"
+  },
+  "twenty-five-en": {
+    "speaker": "Back ache",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-twenty-five.wav"
+  },
+  "twenty-zh": {
+    "speaker": "Shangkuanlc",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q727694_(cmn)-Shangkuanlc-%E4%BA%8C%E5%8D%81.wav"
+  },
+  "two-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-two.wav"
+  },
+  "two-hundred-en": {
+    "speaker": "Persent101",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Persent101-two_hundred.wav"
+  },
+  "two-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E4%BA%8C.wav"
+  },
+  "typhoon-en": {
+    "speaker": "Wodencafe",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-typhoon.wav"
+  },
+  "ugly-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-ugly.wav"
+  },
+  "unity-is-strength-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-unity_is_strength.wav"
+  },
+  "university-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-university.wav"
+  },
+  "university-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%A4%A7%E5%AD%A6.wav"
+  },
+  "very-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-very.wav"
+  },
+  "video-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-video.wav"
+  },
+  "video-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E8%A7%86%E9%A2%91.wav"
+  },
+  "village-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-village.wav"
+  },
+  "visa-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-visa.wav"
+  },
+  "visa-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E7%AD%BE%E8%AF%81.wav"
+  },
+  "waiter-en": {
+    "speaker": "Liyah26",
+    "licence": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Liyah26-waiter.wav"
+  },
+  "wall-en": {
+    "speaker": "Che Xu king",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Che_Xu_king-wall.wav"
+  },
+  "washing-machine-en": {
+    "speaker": "Flame, not lame",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-washing_machine.wav"
+  },
+  "water-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-water.wav"
+  },
+  "water-zh": {
+    "speaker": "雲角",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-%E9%9B%B2%E8%A7%92-%E6%B0%B4.wav"
+  },
+  "watermelon-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E8%A5%BF%E7%93%9C.wav"
+  },
+  "weak-en": {
+    "speaker": "Arlo Barnes",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Arlo_Barnes-weak.wav"
+  },
+  "weather-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-weather.wav"
+  },
+  "website-en": {
+    "speaker": "Persent101",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Persent101-website.wav"
+  },
+  "website-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E7%BD%91%E7%AB%99.wav"
+  },
+  "wednesday-en": {
+    "speaker": "Aluka247",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Aluka247-wednesday.wav"
+  },
+  "wednesday-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E6%98%9F%E6%9C%9F%E4%B8%89.wav"
+  },
+  "week-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-week.wav"
+  },
+  "week-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%98%9F%E6%9C%9F.wav"
+  },
+  "weekend-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-weekend.wav"
+  },
+  "welcome-en": {
+    "speaker": "Baswameenakshi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Baswameenakshi-welcome.wav"
+  },
+  "welcome-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E6%AC%A2%E8%BF%8E.wav"
+  },
+  "west-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-west.wav"
+  },
+  "west-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E8%A5%BF.wav"
+  },
+  "what-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-what.wav"
+  },
+  "what-is-your-name-en": {
+    "speaker": "Scelultrix",
+    "licence": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Scelultrix-what_is_your_name.wav"
+  },
+  "what-time-is-it-en": {
+    "speaker": "Sapaa",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Sapaa-what_time_is_it.wav"
+  },
+  "what-zh": {
+    "speaker": "Wang Cheng",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Wang_Cheng_(Yug)-%E4%BB%80%E4%B9%88.wav"
+  },
+  "when-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-when.wav"
+  },
+  "where-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-where.wav"
+  },
+  "where-is-the-toilet-en": {
+    "speaker": "Flame, not lame",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-where_is_the_toilet.wav"
+  },
+  "where-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%93%AA%E9%87%8C.wav"
+  },
+  "white-en": {
+    "speaker": "Baswameenakshi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Baswameenakshi-white.wav"
+  },
+  "who-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-who.wav"
+  },
+  "who-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E8%B0%81.wav"
+  },
+  "why-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-why.wav"
+  },
+  "wi-fi-en": {
+    "speaker": "Simplificationalizer",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Simplificationalizer-wi-fi.wav"
+  },
+  "wide-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-wide.wav"
+  },
+  "wide-zh": {
+    "speaker": "雲角",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-%E9%9B%B2%E8%A7%92-%E5%AE%BD.wav"
+  },
+  "wife-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-wife.wav"
+  },
+  "wind-en": {
+    "speaker": "Samuel Muldoon",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Samuel_Muldoon_(Muldoonsamuel55)-wind.wav"
+  },
+  "wind-zh": {
+    "speaker": "Shangkuanlc",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q727694_(cmn)-Shangkuanlc-%E9%A3%8E.wav"
+  },
+  "window-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-window.wav"
+  },
+  "window-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E7%AA%97%E6%88%B7.wav"
+  },
+  "wine-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-wine.wav"
+  },
+  "winter-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-winter.wav"
+  },
+  "woman-en": {
+    "speaker": "Andre Vitor Kerr Lima",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Andre_Vitor_Kerr_Lima_(Andrevitorkerr)-woman.wav"
+  },
+  "woman-zh": {
+    "speaker": "Shangkuanlc",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q727694_(cmn)-Shangkuanlc-%E5%A5%B3%E4%BA%BA.wav"
+  },
+  "work-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-work.wav"
+  },
+  "worried-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-worried.wav"
+  },
+  "worried-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E6%8B%85%E5%BF%83.wav"
+  },
+  "yellow-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-yellow.wav"
+  },
+  "yes-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-yes.wav"
+  },
+  "yesterday-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-yesterday.wav"
+  },
+  "yesterday-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%98%A8%E5%A4%A9.wav"
+  },
+  "young-en": {
+    "speaker": "CaulkyAlphabet",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-CaulkyAlphabet-young.wav"
+  },
+  "young-zh": {
+    "speaker": "Jouketou",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%B9%B4%E8%BD%BB.wav"
+  },
+  "younger-brother-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%BC%9F%E5%BC%9F.wav"
+  },
+  "younger-sister-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%A6%B9%E5%A6%B9.wav"
+  },
+  "youre-welcome-en": {
+    "speaker": "Flame, not lame",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-you_are_welcome.wav"
+  },
+  "youre-welcome-zh": {
+    "speaker": "CanonNi",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E4%B8%8D%E5%AE%A2%E6%B0%94.wav"
+  },
+  "yuan-en": {
+    "speaker": "Vealhurl",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-yuan.wav"
+  },
+  "yuan-zh": {
+    "speaker": "Luilui6666",
+    "licence": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%85%83.wav"
+  },
+  "zero-en": {
+    "speaker": "Grendelkhan",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-zero.wav"
+  },
+  "zero-zh": {
+    "speaker": "Levi Highway",
+    "licence": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Levi_Highway_(%E5%88%97%E7%BB%B4%E5%8A%B3%E5%BE%B7)-%E9%9B%B6.wav"
+  }
+}

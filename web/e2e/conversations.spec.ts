@@ -47,7 +47,7 @@ test.describe(() => {
   test('the conversation type lists dialogs in Filters; picking one queues its lines in order with the speaker shown', async ({ page }) => {
     await openConversations(page);
     // No category buttons or picker on the practice screen: it is all in Filters.
-    await expect(page.locator('.practice select, .practice .chip')).toHaveCount(0);
+    await expect(page.locator('.practice select, .practice .chip:not(.recordings .chip)')).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Filters, 1 active' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Meeting a neighbour' })).toBeVisible();
     await expect(speaker(page)).toHaveText('Speaker A');

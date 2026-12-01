@@ -1,11 +1,14 @@
 ﻿import {test, expect, type Page} from '@playwright/test'; import {readFileSync} from 'node:fs';
 import {applyFilters} from './filters';
 const config=JSON.parse(readFileSync(new URL('../src/audio/config.json',import.meta.url),'utf8')) as {sets:{communitySet:string}[]};
-// No test reaches the real platform: by default the manifests are empty, so the bundled recordings play.
+// Human recordings (sayback#23) play before the bundled file; the card names the one a clip falls back to.
+const human=JSON.parse(readFileSync(new URL('../src/audio/human.json',import.meta.url),'utf8')) as Record<string,{speaker:string}>;
+const fallbackLabel=(key:string)=>human[key]?`human recording by ${human[key].speaker}`:'bundled recording';
+// No test reaches the real platform: by default the manifests are empty, so the human or bundled recordings play.
 test.beforeEach(({page})=>page.route('**/v1/apps/sayback/generation/sets/*/manifest',route=>route.fulfill({json:{artifacts:[]},headers:{'access-control-allow-origin':'*'}})));
 test('recorded audio plays, filters and pauses at mobile size', async ({page})=>{
  await page.goto('/'); await applyFilters(page,{topic:'Food and drink'}); await expect(page.locator('.card')).toContainText('Water'); await expect(page.locator('.card')).toContainText('水');
- const response=page.waitForResponse(r=>r.url().includes('/audio/en-zh-v1/water-en.m4a') && r.ok()); await page.getByRole('button',{name:'Play',exact:true}).click(); await response; await expect(page.locator('.status')).toHaveText('Speaking source'); await page.getByRole('button',{name:'Pause',exact:true}).click(); await expect(page.getByRole('button',{name:'Resume'})).toBeVisible(); expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+ const response=page.waitForResponse(r=>/\/audio\/(en-zh-v1|human)\/water-en\.m4a/.test(r.url()) && r.ok()); await page.getByRole('button',{name:'Play',exact:true}).click(); await response; await expect(page.locator('.status')).toHaveText('Speaking source'); await page.getByRole('button',{name:'Pause',exact:true}).click(); await expect(page.getByRole('button',{name:'Resume'})).toBeVisible(); expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
 });
 test('app shell, phrase pack and recordings reload offline', async ({page,context})=>{ await page.goto('/'); await page.evaluate(()=>navigator.serviceWorker.ready); await page.reload(); await context.setOffline(true); await page.reload(); await expect(page.locator('.card')).toContainText('你好'); const status=await page.evaluate(async()=> (await fetch('/audio/en-zh-v1/hello-zh.m4a')).status); expect(status).toBe(200); });
 test('real audio advances through source, thinking, target and practice', async ({page})=>{
@@ -39,16 +42,16 @@ test.describe('platform recordings', () => {
     await expect(page.locator('.status')).toHaveText('Speaking source');
     await expect(page.locator('.source')).toHaveText('Audio: Kokoro v1.0 · af_heart (platform)');
     await expect(page.locator('.status')).toHaveText('Speaking target', { timeout: 15000 });
-    await expect(page.locator('.source')).toHaveText('Audio: bundled recording');
+    await expect(page.locator('.source')).toHaveText(`Audio: ${fallbackLabel('hello-zh')}`);
   });
 
-  test('falls back to the bundled recording when the platform file is unreachable', async ({ page }) => {
+  test('falls back to the human or bundled recording when the platform file is unreachable', async ({ page }) => {
     await mockPlatform(page, [{ key: 'hello-en', url: artifact }]);
     await page.route(artifact, (route) => route.abort());
     await page.goto('/');
     await page.getByRole('button', { name: 'Play', exact: true }).click();
     await expect(page.locator('.status')).toHaveText('Think', { timeout: 15000 });
-    await expect(page.locator('.source')).toHaveText('Audio: bundled recording');
+    await expect(page.locator('.source')).toHaveText(`Audio: ${fallbackLabel('hello-en')}`);
   });
 
   // sayback#25: with no platform recording and no bundled file, the browser's own voice speaks the text.
@@ -56,6 +59,7 @@ test.describe('platform recordings', () => {
   test.describe(() => { test.use({ serviceWorkers: 'block' }); test('falls back to the browser voice when no recording can be played', async ({ page }) => {
     await mockPlatform(page, []);
     await page.route('**/audio/en-zh-v1/hello-*.m4a', (route) => route.fulfill({ status: 404 }));
+    await page.route('**/audio/human/hello-*.m4a', (route) => route.fulfill({ status: 404 }));
     await page.addInitScript(() => {
       const spoken: string[] = [];
       (window as unknown as { __spoken: string[] }).__spoken = spoken;

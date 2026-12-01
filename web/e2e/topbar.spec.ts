@@ -24,7 +24,7 @@ test('the top bar holds the controls, every button has a name, a tooltip and a 4
     expect(box.height).toBeGreaterThanOrEqual(44);
   }
   // No text buttons are left on the practice screen except the queue rows.
-  await expect(page.locator('.practice button:not(ol button):not(.chips button)')).toHaveCount(0);
+  await expect(page.locator('.practice button:not(ol button):not(.chips button):not(.recordings button)')).toHaveCount(0);
   await page.screenshot({ path: 'test-results/topbar-desktop.png' });
 });
 

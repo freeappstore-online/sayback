@@ -1,4 +1,5 @@
 import config from './config.json';
+import humanManifest from './human.json';
 import { clipKey } from './phraseJobs.mjs';
 import { loadPack } from '../data/packLoader';
 import bundledIds from './bundled.json';
@@ -6,8 +7,12 @@ import bundledIds from './bundled.json';
 export type Lang = 'en' | 'zh';
 /** One platform job set (docs/audio-generation.md). Within a language, `config.sets` lists them best first. */
 export type AudioSet = { id: string; language: string; label: string; communitySet: string };
-/** A recording to try: a platform artifact or the bundled file. */
-export type Clip = { url: string; kind: 'platform' | 'bundled'; label: string };
+/** Provenance of one human recording, from `human.json` (written by scripts/human-audio.mjs, sayback#23). */
+export type Human = { speaker: string; licence: string; sourceUrl: string };
+/** What the card shows to credit a human recording: the manifest entry plus the source's name and the licence's page. */
+export type Credit = Human & { source: string; licenceUrl: string };
+/** A recording to try: a platform artifact, a human recording or the bundled file. `chip` is its short name on the card. */
+export type Clip = { url: string; kind: 'platform' | 'human' | 'bundled'; label: string; chip: string; human?: Credit };
 /** What is playing, shown on the card (sayback#25). */
 export type ClipSource = { kind: Clip['kind'] | 'browser'; label: string };
 /** Verified platform recordings of one set, by job key (`hello-zh`), to their absolute URL. */
@@ -20,25 +25,50 @@ const APP = 'sayback';
 const SETS: AudioSet[] = config.sets;
 /** Ids of the entries with a bundled recording in both languages. Frozen: audio is never rendered locally any more (#24, #30). */
 const bundled = new Set<string>(bundledIds);
+const HUMAN: Record<string, Human> = humanManifest;
 
 /** The bundled recording. The one place that names the bundled folder and file format. */
 export function bundledUrl(id: string, lang: Lang): string {
   return `/audio/en-zh-v1/${id}-${lang}.m4a`;
 }
 
+/** The human recording of a clip. The one place that names its folder (files are written by scripts/human-audio.mjs). */
+export function humanUrl(key: string): string {
+  return `/audio/human/${key}.m4a`;
+}
+
+/** The licence's own page (`CC BY-SA 4.0`, `CC0`), for the credit link. */
+export function licenceUrl(licence: string): string {
+  const m = /^(CC0|CC BY-SA|CC BY)(?: (\d+(?:\.\d+)?))?/.exec(licence);
+  if (!m) return '';
+  if (m[1] === 'CC0') return 'https://creativecommons.org/publicdomain/zero/1.0/';
+  return `https://creativecommons.org/licenses/${m[1] === 'CC BY' ? 'by' : 'by-sa'}/${m[2] ?? '4.0'}/`;
+}
+
+/** Where a human recording comes from, by its page's host. */
+export function sourceName(sourceUrl: string): string {
+  const host = new URL(sourceUrl).hostname;
+  return host.endsWith('tatoeba.org') ? 'Tatoeba' : 'Lingua Libre on Wikimedia Commons';
+}
+
 /**
- * The recordings to try for one clip, in order (sayback#25): the platform sets of that language best first, where
- * the set has the recording, then the bundled file where there is one. The player speaks the text with the browser's
- * voice when none of them plays: own phrases and conversation lines have no bundled file, and until the platform has
- * generated them, nothing else either.
+ * The recordings to try for one clip, in order (sayback#25, #23): the platform sets of that language best first, where
+ * the set has the recording, then a human recording, then the bundled file where there is one. The player speaks the
+ * text with the browser's voice when none of them plays: own phrases and conversation lines have no bundled file, and
+ * until the platform has generated them, nothing else either.
  */
-export function clipsFor(id: string, lang: Lang, takes: SetTakes, sets: AudioSet[] = SETS): Clip[] {
+export function clipsFor(id: string, lang: Lang, takes: SetTakes, sets: AudioSet[] = SETS, humans: Record<string, Human> = HUMAN): Clip[] {
   const key = clipKey(id, lang);
   const platform = sets.flatMap((set): Clip[] => {
     const url = set.language === lang ? takes.get(set.id)?.get(key) : undefined;
-    return url ? [{ url, kind: 'platform', label: `${set.label} (platform)` }] : [];
+    return url ? [{ url, kind: 'platform', label: `${set.label} (platform)`, chip: set.label }] : [];
   });
-  return bundled.has(id) ? [...platform, { url: bundledUrl(id, lang), kind: 'bundled', label: 'bundled recording' }] : platform;
+  const human = humans[key];
+  const person: Clip[] = human
+    ? [{ url: humanUrl(key), kind: 'human', label: `human recording by ${human.speaker}`, chip: `Human · ${human.speaker}`, human: { ...human, source: sourceName(human.sourceUrl), licenceUrl: licenceUrl(human.licence) } }]
+    : [];
+  const bundledClip: Clip[] = bundled.has(id) ? [{ url: bundledUrl(id, lang), kind: 'bundled', label: 'bundled recording', chip: 'Bundled' }] : [];
+  return [...platform, ...person, ...bundledClip];
 }
 
 /** Where an entry's audio comes from, by its weaker language (sayback#30): both from the platform, both recorded (platform or bundled), or at least one browser voice. */

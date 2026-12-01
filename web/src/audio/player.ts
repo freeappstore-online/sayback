@@ -1,4 +1,4 @@
-import type { Playable } from '../data/packLoader'; import { planSteps, presets, type Side, type Step } from './pattern'; import { clipsFor, type ClipSource, type Lang, type SetTakes } from './clips';
+import type { Playable } from '../data/packLoader'; import { planSteps, presets, type Side, type Step } from './pattern'; import { clipsFor, type Clip, type ClipSource, type Lang, type SetTakes } from './clips';
 export type Options = { reverse: boolean; /** The pattern to play (sayback#13); the listen-and-repeat preset when not given. */ steps?: Step[]; /** Called after a practice pause; `last` when no clip or pause follows. */ onPracticeEnd?: (last: boolean) => void; /** Playback speed of the source and target recordings, 1 is normal. */ rates?: Record<Side, number>; thinkingPauseMs: number; practicePauseMs: number; /** Silence after the practice pause, read when it starts so the app can skip it before the last phrase. */ delayMs?: () => number; onState?: (state: string) => void; onSource?: (source: ClipSource) => void; /** Read after the practice pause: true to emit `practiced` and wait for the app (a spoken command) instead of the delay and `ended`. */ awaitCommand?: () => boolean };
 export class Player extends EventTarget {
  takes: SetTakes = new Map();
@@ -86,6 +86,15 @@ export class Player extends EventTarget {
   audio.onended = audio.onerror = null;
   this.clip = false;
   this.wake = undefined;
+ }
+ /** Plays one chosen recording once, outside any session (sayback#23); `clip` null is the browser voice. Rejects when it cannot play; resolves when it ends or is stopped. */
+ async playOne(entry: Playable, lang: Lang, clip: Clip | null, rate: number, onSource?: (source: ClipSource) => void) {
+  this.stop();
+  const token = this.generation;
+  this.rate = rate;
+  if (!clip) return this.speak(lang === 'zh' ? entry.zh : entry.en, lang, token, onSource);
+  onSource?.({ kind: clip.kind, label: clip.label });
+  try { await this.playUrl(clip.url, entry, lang, token); } catch (e) { this.clip = false; throw e; }
  }
  async playSequence(entry: Playable, o: Options) {
   const token = ++this.generation;
