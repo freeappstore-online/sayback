@@ -26,14 +26,14 @@ export const chipKey = (id: string, lang: Lang, clip: Clip | null) => `${id}:${l
  * reports what the screen shows. Everything the player's event handlers read lives in refs, so they never see
  * a stale render.
  */
-export function usePracticeSession({ player, settings, queue, index, setIndex, inOrder }: {
+export function usePracticeSession({ player, settings, queue, groups, index, setIndex }: {
   player: Player;
   settings: Settings;
   queue: Playable[];
+  /** Each item's conversation, null for an entry: a conversation's lines always play in order, as one block (sayback#34). */
+  groups: (string | null)[];
   index: number;
   setIndex: (i: number) => void;
-  /** Conversation lines always play in order, whatever the shuffle setting. */
-  inOrder: boolean;
 }) {
   const [status, setStatus] = useState('Ready');
   const [running, setRunning] = useState(false);
@@ -51,7 +51,7 @@ export function usePracticeSession({ player, settings, queue, index, setIndex, i
 
   const live = useRef(settings); live.current = settings;
   const items = useRef(queue); items.current = queue;
-  const ordered = useRef(inOrder); ordered.current = inOrder;
+  const blocks = useRef(groups); blocks.current = groups;
   const active = useRef(false), pausedRef = useRef(false);
   // The running session: play order (queue indices), position in it, phrases finished, time left.
   const session = useRef({ order: [] as number[], cursor: 0, completed: 0, plays: 0, leftMs: null as number | null, expired: false });
@@ -66,15 +66,14 @@ export function usePracticeSession({ player, settings, queue, index, setIndex, i
     grace: undefined as ReturnType<typeof setTimeout> | undefined, token: 0, replayed: false, records: new Map<string, Level>(),
   });
 
-  const shuffled = () => live.current.shuffle && !ordered.current;
-  // A session starting at `start`: shuffled, `start` first and the rest in random order; otherwise the whole queue in
-  // order, positioned at `start`, so Previous can go back before it (sayback#32).
+  // A session starting at `start`: shuffled, the block holding `start` first and the rest in random order; otherwise
+  // the whole queue in order. Either way positioned at `start`, so Previous can go back before it (sayback#32).
   const orderFrom = (start: number) => {
-    const n = items.current.length;
-    return shuffled() ? { order: buildOrder(n, start, true), cursor: 0 } : { order: buildOrder(n, n, false), cursor: start };
+    const order = buildOrder(blocks.current, live.current.shuffle, start);
+    return { order, cursor: order.indexOf(start) };
   };
   // A new pass of a looping session: the whole queue, reshuffled when shuffling (no entry pinned first).
-  const nextPass = () => buildOrder(items.current.length, items.current.length, shuffled());
+  const nextPass = () => buildOrder(blocks.current, live.current.shuffle);
   const lastPhrase = () => live.current.maxPhrases > 0 && session.current.completed + 1 >= live.current.maxPhrases;
   // No wait after the phrase that ends the session.
   const delayMs = () => (session.current.expired || lastPhrase() ? 0 : live.current.delaySec * 1000);
@@ -91,9 +90,13 @@ export function usePracticeSession({ player, settings, queue, index, setIndex, i
       if (!s.expired && !lastRepeat()) { s.plays++; run(s.order[s.cursor]); return; }
       s.completed++; s.plays = 0;
       const atEnd = s.cursor + 1 >= s.order.length;
-      const reason = stopReason({ completed: s.completed, maxPhrases: live.current.maxPhrases, expired: s.expired, atEnd, loop: live.current.loop });
+      // A conversation plays through once and stops, or replays when looping, unless the learner goes on (sayback#34).
+      const g = blocks.current, talk = g[s.order[s.cursor]];
+      const talkDone = talk !== null && g[s.order[s.cursor + 1]] !== talk && !live.current.continueConversations;
+      const reason = stopReason({ completed: s.completed, maxPhrases: live.current.maxPhrases, expired: s.expired, atEnd, loop: live.current.loop, talkDone });
       if (reason) { finish(stopMessages[reason]); return; }
-      if (atEnd) { s.order = nextPass(); s.cursor = 0; } else s.cursor++;
+      if (talkDone) s.cursor = s.order.findIndex((i) => g[i] === talk);
+      else if (atEnd) { s.order = nextPass(); s.cursor = 0; } else s.cursor++;
       setProgress((p) => ({ ...p, completed: s.completed }));
       go(s.order[s.cursor]);
     };

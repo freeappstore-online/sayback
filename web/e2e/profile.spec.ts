@@ -55,7 +55,7 @@ test('practice settings are saved on the device and still applied after a reload
   await page.getByLabel('Hide the target text').check();
   await page.getByLabel('Default topic').selectOption('food');
   await page.getByLabel('Default difficulty').selectOption('beginner');
-  await page.getByLabel('Default type').selectOption('word');
+  await page.getByRole('checkbox', { name: 'word', exact: true }).check();
 
   await page.reload();
   await expect(page.getByLabel('Language direction')).toHaveValue('zh-en');
@@ -73,7 +73,7 @@ test('practice settings are saved on the device and still applied after a reload
   await expect(page.getByLabel('Hide the target text')).toBeChecked();
   await expect(page.getByLabel('Default topic')).toHaveValue('food');
   await expect(page.getByLabel('Default difficulty')).toHaveValue('beginner');
-  await expect(page.getByLabel('Default type')).toHaveValue('word');
+  await expect(page.getByRole('checkbox', { name: 'word', exact: true })).toBeChecked();
 
   // The main screen starts from the saved defaults and direction.
   await page.goto('/');
@@ -160,8 +160,8 @@ test('the practice screen has no settings and Profile has them all', async ({ pa
   await page.locator('header').getByRole('link', { name: 'Profile', exact: true }).click();
   await expect(page.locator('.practice-settings input[type=range]')).toHaveCount(8);
   await expect(page.locator('.practice-settings input[type=number]')).toHaveCount(3);
-  await expect(page.locator('.practice-settings input[type=checkbox]')).toHaveCount(15); // four, one per Default audio source (nine), plus the hands-free and pronunciation check toggles (shown where the browser has speech recognition)
-  await expect(page.locator('.practice-settings select')).toHaveCount(7); // four plus a font for each card line
+  await expect(page.locator('.practice-settings input[type=checkbox]')).toHaveCount(19); // five (with Continue to the next conversation), one per Default type (three) and Default audio source (nine), plus the hands-free and pronunciation check toggles (shown where the browser has speech recognition)
+  await expect(page.locator('.practice-settings select')).toHaveCount(6); // three plus a font for each card line
 });
 
 test('card text size and font apply to the original, translation and pinyin separately', async ({ page }) => {

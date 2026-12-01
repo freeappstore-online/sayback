@@ -52,9 +52,10 @@ test.describe(() => {
     await expect(page.getByRole('heading', { name: 'Meeting a neighbour' })).toBeVisible();
     await expect(speaker(page)).toHaveText('Speaker A');
     await expect(page.locator('.card .english')).toHaveText('Hello, I am your new neighbour');
+    // All, then every conversation; All queues every one, each under its title.
     const titles = await offered(page);
-    expect(titles).toHaveLength(30);
-    expect(titles[0]).toBe('Meeting a neighbour');
+    expect(titles).toHaveLength(31);
+    expect(titles.slice(0, 2)).toEqual(['All', 'Meeting a neighbour']);
     await applyFilters(page, { conversation: 'At the doctor' });
     await expect(page.getByRole('heading', { name: 'At the doctor' })).toBeVisible();
     await expect(page.locator('.card .english')).toHaveText('Where do you feel unwell?');
@@ -73,8 +74,8 @@ test.describe(() => {
 
   test('the topic and difficulty filters narrow the conversations offered', async ({ page }) => {
     await openConversations(page);
-    expect(await offered(page, { difficulty: 'beginner' })).toHaveLength(10);
-    expect(await offered(page, { topic: 'Weather' })).toEqual(['Weather and hometowns']);
+    expect(await offered(page, { difficulty: 'beginner' })).toHaveLength(11);
+    expect(await offered(page, { topic: 'Weather' })).toEqual(['All', 'Weather and hometowns']);
     await page.getByRole('button', { name: /^Filters/ }).click();
     const sheet = page.getByRole('dialog', { name: 'Filters' });
     await sheet.getByRole('group', { name: 'Topic' }).getByRole('button', { name: 'Health', exact: true }).click();
@@ -108,11 +109,45 @@ test.describe(() => {
     await seed(page, { ...fast, shuffle: true });
     await openConversations(page, 'Ordering noodles');
     await play(page);
-    await expect(page.locator('.status')).toHaveText('Queue complete', { timeout: 30000 });
+    await expect(page.locator('.status')).toHaveText('Conversation complete', { timeout: 30000 });
     const spoken = await page.evaluate(() => window.__spoken);
     expect(spoken).toHaveLength(14);
     expect(spoken[0]).toBe('en-US:Hello, how many people?');
     expect(spoken[12]).toBe('en-US:All right, please wait a moment');
+  });
+
+  // sayback#34: with every conversation queued, one plays through and the session stops, unless it continues to the next.
+  test('one conversation plays and stops; Continue to the next conversation goes on', async ({ page }) => {
+    await fakeBrowserVoice(page);
+    await seed(page, { ...fast });
+    await openConversations(page);
+    await play(page);
+    await expect(page.locator('.status')).toHaveText('Conversation complete', { timeout: 30000 });
+    expect(await page.evaluate(() => window.__spoken)).toHaveLength(16);
+  });
+
+  test('Continue to the next conversation plays the next one in order', async ({ page }) => {
+    await fakeBrowserVoice(page);
+    await seed(page, { ...fast, continueConversations: true, maxPhrases: 9 });
+    await openConversations(page);
+    await play(page);
+    await expect(page.locator('.status')).toHaveText('Session complete: maximum phrases reached', { timeout: 30000 });
+    const spoken = await page.evaluate(() => window.__spoken);
+    expect(spoken[16]).toBe('en-US:Hello, how many people?');
+  });
+
+  test('phrases and conversations can be selected together', async ({ page }) => {
+    await page.goto('/');
+    await applyFilters(page, { topic: 'Restaurant', type: ['phrase', 'conversation'] });
+    await expect(page.getByRole('button', { name: 'Filters, 2 active' })).toBeVisible();
+    // 33 restaurant phrases, then the lines of its two conversations under their titles.
+    await expect(page.getByTestId('topbar-progress')).toHaveText('1/52');
+    await expect(page.getByRole('heading', { name: 'Ordering noodles' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Four or ten?' })).toBeVisible();
+    await expect(speaker(page)).toHaveCount(0);
+    // Choosing a line from the queue goes to that conversation.
+    await page.getByRole('button', { name: /^A: Hello, how many people\?/ }).click();
+    await expect(speaker(page)).toHaveText('Speaker A');
   });
 
   test('the pronunciation check works per line', async ({ page }) => {
@@ -132,7 +167,7 @@ test.describe(() => {
 
 test('Profile can start the practice screen on conversations through the default type', async ({ page }) => {
   await page.goto('/profile');
-  await page.getByLabel('Default type').selectOption('conversation');
+  await page.getByRole('checkbox', { name: 'conversation', exact: true }).check();
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Meeting a neighbour' })).toBeVisible();
   await expect(speaker(page)).toHaveText('Speaker A');

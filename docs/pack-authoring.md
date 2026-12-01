@@ -92,10 +92,13 @@ Watch the polyphonic characters in particular: 行 (xíng/háng), 长 (cháng/zh
 
 ## Conversations
 
-`conversations` in the same pack file is a list of short everyday dialogs, practised by choosing **conversation** in the
-Type filter (Filters, next to word and phrase; Profile > Default type can open on it). The Filters sheet then lists the
-conversations matching the topic and difficulty. Picking one queues its lines in order (never shuffled; Loop replays it); each line is played with the current pattern, speeds, hands-free and pronunciation check, and
-the card shows who speaks.
+`conversations` in the same pack file is a list of everyday dialogs. **conversation** is a value of the Type filter,
+which takes any number of types (sayback#34): All (none selected) or phrase + conversation queue the entries first,
+then the lines of every conversation matching the topic, difficulty and audio filters, each under its title in the
+queue list. With conversation selected, the Filters sheet can also narrow to one conversation. A conversation's lines
+always play in order as one block (Shuffle moves whole conversations). After its last line the session stops
+(`Conversation complete`), or replays it with Loop, unless Profile > **Continue to the next conversation** is on. Each
+line is played with the current pattern, speeds, hands-free and pronunciation check, and the card shows who speaks.
 
 ```json
 { "id": "doctor", "title": "At the doctor", "topic": "health", "difficulty": "intermediate",

@@ -8,12 +8,13 @@ import { findPlayable, type Entry } from './data/packLoader';
 import { PatternSettings } from './PatternSettings';
 import { IconButton } from './ui/IconButton';
 import { PhrasesIcon, TrashIcon } from './ui/icons';
-import { difficulties, topicLabel, topics, types } from './ui/filters';
-import { audioSources, toggleSource } from './audio/clips';
+import { difficulties, toggleIn, topicLabel, topics, types } from './ui/filters';
+import { audioSources } from './audio/clips';
 import { MAX_RATE, MIN_RATE, RATE_STEP } from './audio/pattern';
 import { OfflineDownload } from './OfflineDownload';
 
 const label = (value: string) => (value === 'all' ? 'All' : value);
+const sourceIds = audioSources().map((o) => o.id);
 
 /** The Practice section of Profile. Every change is saved on this device as it is made. */
 export function PracticeSettings({ settings, phrases, onChange, onOpenPhrases }: { settings: Settings; phrases: Entry[]; onChange: (patch: Partial<Settings>) => boolean; onOpenPhrases: () => void }) {
@@ -56,6 +57,7 @@ export function PracticeSettings({ settings, phrases, onChange, onOpenPhrases }:
         <label className="field">Maximum phrases (0 = no limit)<input type="number" min="0" max="999" step="1" value={s.maxPhrases} onChange={(e) => update({ maxPhrases: Math.max(0, Math.floor(Number(e.target.value)) || 0) })} /></label>
         <label className="check"><input type="checkbox" checked={s.loop} onChange={(e) => update({ loop: e.target.checked })} /> Loop the queue</label>
         <label className="check"><input type="checkbox" checked={s.shuffle} onChange={(e) => update({ shuffle: e.target.checked })} /> Shuffle</label>
+        <label className="check"><input type="checkbox" checked={s.continueConversations} onChange={(e) => update({ continueConversations: e.target.checked })} /> Continue to the next conversation (otherwise a conversation plays once and stops)</label>
         <label className="check"><input type="checkbox" checked={s.showPinyin} onChange={(e) => update({ showPinyin: e.target.checked })} /> Show pinyin</label>
         <label className="check"><input type="checkbox" checked={s.hideTarget} onChange={(e) => update({ hideTarget: e.target.checked })} /> Hide the target text until it has been spoken</label>
         <fieldset className="pattern">
@@ -69,11 +71,15 @@ export function PracticeSettings({ settings, phrases, onChange, onOpenPhrases }:
         </fieldset>
         <label className="field">Default topic<select value={s.defaultTopic} onChange={(e) => update({ defaultTopic: e.target.value })}>{topics.map((t) => <option key={t} value={t}>{topicLabel(t)}</option>)}</select></label>
         <label className="field">Default difficulty<select value={s.defaultDifficulty} onChange={(e) => update({ defaultDifficulty: e.target.value })}>{difficulties.map((d) => <option key={d} value={d}>{label(d)}</option>)}</select></label>
-        <label className="field">Default type<select value={s.defaultType} onChange={(e) => update({ defaultType: e.target.value })}>{types.map((t) => <option key={t} value={t}>{label(t)}</option>)}</select></label>
+        <fieldset className="pattern">
+          <legend>Default type</legend>
+          <p className="hint">None ticked starts with every type.</p>
+          {types.map((t) => <label key={t} className="check"><input type="checkbox" checked={s.defaultType.includes(t)} onChange={() => update({ defaultType: toggleIn(types, s.defaultType, t) })} /> <span className="capitalize">{t}</span></label>)}
+        </fieldset>
         <fieldset className="pattern">
           <legend>Default audio</legend>
           <p className="hint">Practice plays only the ticked sources. None ticked plays every source.</p>
-          {audioSources().map((o) => <label key={o.id} className="check"><input type="checkbox" checked={s.defaultAudio.includes(o.id)} onChange={() => update({ defaultAudio: toggleSource(s.defaultAudio, o.id) })} /> {o.label}</label>)}
+          {audioSources().map((o) => <label key={o.id} className="check"><input type="checkbox" checked={s.defaultAudio.includes(o.id)} onChange={() => update({ defaultAudio: toggleIn(sourceIds, s.defaultAudio, o.id) })} /> {o.label}</label>)}
         </fieldset>
       </form>
       <OfflineDownload />

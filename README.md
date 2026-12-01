@@ -5,7 +5,7 @@ Listen, think, and say it back: English and Mandarin phrase practice. Live at ht
 ## Phrase pack
 
 `web/src/data/packs/en-zh-v1.json` holds the topics and the entries (words and phrases, three difficulty levels).
-`conversations` there holds 12 short dialogs (lines with speakers A and B), practised from the Conversations choice on the practice screen; their audio is requested from the platform like the entries' and plays the browser voice until it exists.
+`conversations` there holds 30 dialogs at every level (lines with speakers A and B), practised through the conversation type in Filters, alone or mixed with phrases and words; their audio is requested from the platform like the entries' and plays the browser voice until it exists.
 How to write entries and conversations, the validation test and how to add a batch: `docs/pack-authoring.md`.
 
 Offline: the first 32 ("core") entries' recordings are precached with the app; every other recording is cached

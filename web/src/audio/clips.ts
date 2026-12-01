@@ -83,11 +83,6 @@ export function audioSources(sets: AudioSet[] = SETS): { id: string; label: stri
     { id: 'browser', label: 'Browser voice' },
   ];
 }
-/** `selected` with `id` switched on or off, in the order of `audioSources`, so equal selections compare equal. */
-export function toggleSource(selected: string[], id: string, sets: AudioSet[] = SETS): string[] {
-  const on = selected.includes(id) ? selected.filter((s) => s !== id) : [...selected, id];
-  return audioSources(sets).map((s) => s.id).filter((s) => on.includes(s));
-}
 /** The clips from the selected sources, in fallback order. */
 export function allowedClips(clips: Clip[], sources: string[]): Clip[] {
   return sources.length ? clips.filter((c) => sources.includes(c.source)) : clips;

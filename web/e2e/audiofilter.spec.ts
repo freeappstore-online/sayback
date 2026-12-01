@@ -17,7 +17,7 @@ test('the Audio filter keeps entries with a recording from the selected sources 
   ])));
   await page.goto('/');
   const progress = page.getByTestId('topbar-progress');
-  await expect(progress).toHaveText('1/1281');
+  await expect(progress).toHaveText('1/1642');
 
   // One model per language: only "Hello" has both.
   await applyFilters(page, { audio: [heart, yunxi] });
@@ -29,9 +29,9 @@ test('the Audio filter keeps entries with a recording from the selected sources 
   await applyFilters(page, { audio: [heart, yunxi, 'Human'] });
   await expect(progress).toHaveText('1/312');
 
-  // Adding the browser voice keeps everything, the own phrase too.
+  // Adding the browser voice keeps everything: the own phrase and the 361 conversation lines too.
   await applyFilters(page, { audio: ['Browser voice'] });
-  await expect(progress).toHaveText('1/1281');
+  await expect(progress).toHaveText('1/1642');
 
   // All clears the selection.
   await page.getByRole('button', { name: /^Filters/ }).click();

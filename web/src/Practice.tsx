@@ -10,7 +10,7 @@ import { Queue } from './practice/Queue';
 import { usePracticeSession } from './practice/usePracticeSession';
 import type { Settings } from './session';
 import { FilterSheet, activeFilters, type Filters } from './ui/FilterSheet';
-import { CONVERSATION, filterConversations, filterEntries } from './ui/filters';
+import { CONVERSATION, filterConversations, filterEntries, withTalks } from './ui/filters';
 import { IconButton } from './ui/IconButton';
 import { FilterIcon } from './ui/icons';
 import { usePhone } from './ui/phone';
@@ -37,19 +37,22 @@ export default function Practice({ settings, mine, position, setPosition, contro
   const [sheet, setSheet] = useState(false);
   const phone = usePhone();
 
-  // What the filters select: the entries, or the lines of one conversation (the conversation type, sayback#28).
-  const talking = type === CONVERSATION;
+  // What the filters select: the entries of the selected types, then the lines of each matching conversation (sayback#28, #34).
+  const onlyTalks = type.length === 1 && type[0] === CONVERSATION;
   const entries = [...pack.entries, ...mine];
   const heard = (id: string, filter: string[] = audio) => matchesAudio(id, filter, takes);
   const allHeard = (c: Conversation, filter: string[] = audio) => c.lines.every((l) => heard(l.id, filter));
-  const talks = filterConversations(pack.conversations, topic, difficulty).filter((c) => allHeard(c));
-  const talk = talking ? talks.find((c) => c.id === conversation) ?? talks[0] : undefined;
-  const queue: Playable[] = talking ? talk?.lines ?? [] : filterEntries(entries, topic, difficulty, type).filter((e) => heard(e.id));
+  const talks = withTalks(type) ? filterConversations(pack.conversations, topic, difficulty).filter((c) => (!conversation || c.id === conversation) && allHeard(c)) : [];
+  const picked = onlyTalks ? [] : filterEntries(entries, topic, difficulty, type.filter((t) => t !== CONVERSATION)).filter((e) => heard(e.id));
+  const queue: Playable[] = [...picked, ...talks.flatMap((c) => c.lines)];
+  const groups = [...picked.map(() => null), ...talks.flatMap((c) => c.lines.map(() => c.id))];
+  // The queue list names each conversation above its first line.
+  const headings = new Map(talks.map((c) => [queue.indexOf(c.lines[0]), c.title]));
   const current = queue[index];
   const lookup = (id: string): Playable | undefined => entries.find((e) => e.id === id) ?? findPlayable(id);
   const setIndex = (i: number) => setPosition((p) => ({ ...p, index: i }));
 
-  const session = usePracticeSession({ player, settings, queue, index, setIndex, inOrder: talking });
+  const session = usePracticeSession({ player, settings, queue, groups, index, setIndex });
 
   useEffect(() => {
     let on = true;
@@ -62,7 +65,7 @@ export default function Practice({ settings, mine, position, setPosition, contro
   // The position outlives this screen: a queue that got shorter meanwhile, such as deleted own phrases, starts again at the top (sayback#27).
   useEffect(() => { if (settled && index > 0 && index >= queue.length) setIndex(0); }, [settled, index, queue.length]);
 
-  const filters: Filters = { conversation: talk?.id ?? conversation, topic, difficulty, type, audio };
+  const filters: Filters = { conversation, topic, difficulty, type, audio };
   const filtersOn = activeFilters(filters);
   // Applying changed filters stops the session and starts the new queue at the top.
   const apply = (f: Filters) => {
@@ -81,13 +84,13 @@ export default function Practice({ settings, mine, position, setPosition, contro
       {controls && createPortal(phone ? filterButton : <div className="topbar-controls">{playback}{filterButton}</div>, controls)}
       {phone && <div className="bottom-bar">{playback}<StatusBar /></div>}
       {sheet && <FilterSheet initial={filters} keep={(id, filter) => allHeard(pack.conversations.find((c) => c.id === id)!, filter)} onClose={() => setSheet(false)} onApply={apply} />}
-      <Card current={current} settings={settings} talking={talking}
+      <Card current={current} settings={settings} talking={onlyTalks}
         veiled={settings.hideTarget && session.running && !session.targetSpoken}
         running={session.running} shown={session.progress.completed + 1} leftMs={session.progress.leftMs}
         listening={session.listening} result={session.result} checkNote={session.checkNote} status={session.status} source={session.source} lookup={lookup}
         takes={takes} playingChip={session.playingChip} onPlayChip={session.playChip} />
       {session.summary && <CheckSummary summary={session.summary} lookup={lookup} />}
-      <Queue title={talk?.title ?? 'Queue'} queue={queue} index={index} reverse={settings.reverse} hideTarget={settings.hideTarget} onChoose={session.choose} />
+      <Queue title={conversation && talks[0] ? talks[0].title : 'Queue'} headings={conversation ? undefined : headings} queue={queue} index={index} reverse={settings.reverse} hideTarget={settings.hideTarget} onChoose={session.choose} />
       <footer>Phrase pack v{pack.version} - <a href="https://freeappstore.online">FreeAppStore</a></footer>
     </div>
   );

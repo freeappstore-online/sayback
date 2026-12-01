@@ -4,16 +4,29 @@ import { buildOrder, defaultSettings, formatClock, loadSettings, normalizeSettin
 
 beforeEach(() => localStorage.clear());
 
-test('buildOrder starts at the chosen entry and keeps queue order', () => {
-  expect(buildOrder(4, 0, false)).toEqual([0, 1, 2, 3]);
-  expect(buildOrder(4, 2, false)).toEqual([2, 3]);
+const entries = (n: number) => Array<string | null>(n).fill(null);
+
+test('buildOrder keeps queue order', () => {
+  expect(buildOrder(entries(4), false, 2)).toEqual([0, 1, 2, 3]);
 });
 
 test('buildOrder shuffles the rest but keeps the chosen entry first', () => {
-  const order = buildOrder(5, 2, true, () => 0);
+  const order = buildOrder(entries(5), true, 2, () => 0);
   expect(order[0]).toBe(2);
   expect([...order].sort()).toEqual([0, 1, 2, 3, 4]);
   expect(order).not.toEqual([2, 0, 1, 3, 4]);
+});
+
+// sayback#34: a conversation's lines stay together and in order when shuffling; its block leads when one of its lines is chosen.
+test('buildOrder shuffles conversations as whole blocks', () => {
+  const groups = [null, null, 'a', 'a', 'a', 'b', 'b'];
+  for (let k = 0; k < 20; k++) {
+    const order = buildOrder(groups, true);
+    const pos = (i: number) => order.indexOf(i);
+    expect([...order].sort()).toEqual([0, 1, 2, 3, 4, 5, 6]);
+    expect([pos(3) - pos(2), pos(4) - pos(3), pos(6) - pos(5)]).toEqual([1, 1, 1]);
+  }
+  expect(buildOrder(groups, true, 3, () => 0).slice(0, 3)).toEqual([2, 3, 4]);
 });
 
 test('stopReason: max phrases, then time, then the end of a queue that does not loop', () => {
@@ -23,6 +36,10 @@ test('stopReason: max phrases, then time, then the end of a queue that does not 
   expect(stopReason({ ...base, expired: true })).toBe('time');
   expect(stopReason({ ...base, atEnd: true })).toBe('end');
   expect(stopReason({ ...base, atEnd: true, loop: true })).toBeNull();
+  // A finished conversation stops the session unless it loops (sayback#34).
+  expect(stopReason({ ...base, talkDone: true })).toBe('conversation');
+  expect(stopReason({ ...base, talkDone: true, loop: true })).toBeNull();
+  expect(stopReason({ ...base, talkDone: true, maxPhrases: 1 })).toBe('max');
 });
 
 test('formatClock rounds up to whole seconds', () => {
@@ -37,7 +54,7 @@ test('with nothing saved, the defaults apply', () => {
 });
 
 test('saved settings are read back after a reload', () => {
-  const saved = { ...defaultSettings, reverse: true, thinkingSec: 3, sessionMinutes: 10, maxPhrases: 20, loop: true, shuffle: true, repeatCount: 3, sourceRate: 1.25, targetRate: 0.75, showPinyin: false, hideTarget: true, defaultTopic: 'food', defaultDifficulty: 'beginner', defaultType: 'conversation' };
+  const saved = { ...defaultSettings, reverse: true, thinkingSec: 3, sessionMinutes: 10, maxPhrases: 20, loop: true, shuffle: true, repeatCount: 3, sourceRate: 1.25, targetRate: 0.75, showPinyin: false, hideTarget: true, defaultTopic: 'food', defaultDifficulty: 'beginner', defaultType: ['phrase', 'conversation'], continueConversations: true };
   expect(saveSettings(saved)).toBe(true);
   expect(loadSettings()).toEqual(saved);
 });
@@ -71,9 +88,3 @@ test('the pronunciation check settings are off by default and validated', () => 
 });
 
 // sayback#32: a new pass of a looping session pins nothing first; unshuffled it is the whole queue in order.
-test('buildOrder with start = length orders the whole queue', () => {
-  expect(buildOrder(4, 4, false)).toEqual([0, 1, 2, 3]);
-  const seq = [0.9, 0.1, 0.5];
-  expect(buildOrder(4, 4, true, () => seq.shift() ?? 0).sort()).toEqual([0, 1, 2, 3]);
-  expect(buildOrder(3, 3, true, () => 0)[0]).not.toBe(0);
-});

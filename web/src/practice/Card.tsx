@@ -33,7 +33,7 @@ export function Card({ current, settings, talking, veiled, running, shown, leftM
         {veiled && <p>Target hidden until it has been spoken.</p>}
       </> : <p>No {talking ? 'conversations' : 'entries'} match these filters.</p>}
       {current && <Recordings entry={current} langs={(['en', 'zh'] as const).filter((l) => !(veiled && l === (reverse ? 'en' : 'zh')))} takes={takes} playing={playingChip} onPlay={onPlayChip} />}
-      {running && <p className="progress">{talking ? 'Line' : 'Phrase'} {shown}{maxPhrases > 0 ? ` of ${maxPhrases}` : ''}{leftMs !== null ? ` - ${formatClock(leftMs)} left` : ''}</p>}
+      {running && <p className="progress">{current?.speaker ? 'Line' : 'Phrase'} {shown}{maxPhrases > 0 ? ` of ${maxPhrases}` : ''}{leftMs !== null ? ` - ${formatClock(leftMs)} left` : ''}</p>}
       {listening && <p className="listening" data-testid="listening"><span className="dot" aria-hidden="true" />{listening === 'phrase' ? 'Listening. Say the phrase aloud' : `Listening. Say: ${commandWords(settings.commandLangs).join(', ')}`}</p>}
       {result && (
         <div className="check-result" data-testid="check-result" data-level={result.level}>

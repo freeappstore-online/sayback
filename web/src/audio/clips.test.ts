@@ -1,7 +1,7 @@
 import { expect, test, vi } from 'vitest';
 import { loadPack } from '../data/packLoader';
 import humanManifest from './human.json';
-import { audioSources, bundledUrl, clipsFor, humanUrl, licenceUrl, matchesAudio, loadTakes, toggleSource, manifestUrls, takesFromManifest, warmTakes, type AudioSet, type Human } from './clips';
+import { audioSources, bundledUrl, clipsFor, humanUrl, licenceUrl, matchesAudio, loadTakes, manifestUrls, takesFromManifest, warmTakes, type AudioSet, type Human } from './clips';
 
 const manifest = {
   artifacts: [
@@ -70,10 +70,8 @@ test('the Audio filter keeps entries with a selected source in both languages', 
   expect(pass([])).toHaveLength(4);
 });
 
-test('the sources list each set, then human, bundled and the browser voice; toggling keeps that order', () => {
+test('the sources list each set, then human, bundled and the browser voice', () => {
   expect(audioSources(sets).map((s) => s.label)).toEqual(['ZH · Best', 'ZH · Lower', 'EN · English', 'Human', 'Bundled', 'Browser voice']);
-  expect(toggleSource(['human'], 'zh-best', sets)).toEqual(['zh-best', 'human']);
-  expect(toggleSource(['zh-best', 'human'], 'zh-best', sets)).toEqual(['human']);
 });
 
 test('only sets with a platform set id have a manifest URL', () => {

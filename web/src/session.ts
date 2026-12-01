@@ -30,6 +30,8 @@ export type Settings = {
   /** Start again from the first entry when the queue ends. */
   loop: boolean;
   shuffle: boolean;
+  /** After a conversation's last line, go on to the next item instead of stopping (sayback#34). */
+  continueConversations: boolean;
   /** Play each phrase this many times before moving on. */
   repeatCount: number;
   /** Speed of the source and target recordings, 1 is normal (sayback#18). */
@@ -48,7 +50,8 @@ export type Settings = {
   /** Filters the main screen starts with. */
   defaultTopic: string;
   defaultDifficulty: string;
-  defaultType: string;
+  /** The types the main screen starts with (sayback#34); empty is every type. */
+  defaultType: string[];
   /** The Audio filter sources the main screen starts with (sayback#33); empty is every source. */
   defaultAudio: string[];
   /** Hands-free mode: after the practice pause, wait for a spoken command word (sayback#7). */
@@ -78,6 +81,7 @@ export const defaultSettings: Settings = {
   maxPhrases: 0,
   loop: false,
   shuffle: false,
+  continueConversations: false,
   repeatCount: 1,
   sourceRate: 1,
   targetRate: 1,
@@ -91,7 +95,7 @@ export const defaultSettings: Settings = {
   pinyinFont: 'sans',
   defaultTopic: 'all',
   defaultDifficulty: 'all',
-  defaultType: 'all',
+  defaultType: [],
   defaultAudio: [],
   handsFree: false,
   commandLangs: 'both',
@@ -124,6 +128,7 @@ export function normalizeSettings(raw: unknown): Settings {
     maxPhrases: number(r.maxPhrases, 0, 999, d.maxPhrases, true),
     loop: flag(r.loop, d.loop),
     shuffle: flag(r.shuffle, d.shuffle),
+    continueConversations: flag(r.continueConversations, d.continueConversations),
     repeatCount: number(r.repeatCount, 1, 5, d.repeatCount, true),
     // A saved single speed from before sayback#18 seeds both sides.
     sourceRate: number(r.sourceRate, MIN_RATE, MAX_RATE, number(r.playbackRate, MIN_RATE, MAX_RATE, d.sourceRate)),
@@ -138,7 +143,7 @@ export function normalizeSettings(raw: unknown): Settings {
     pinyinFont: option(r.pinyinFont, fontIds, d.pinyinFont) as CardFont,
     defaultTopic: option(r.defaultTopic, topics, d.defaultTopic),
     defaultDifficulty: option(r.defaultDifficulty, difficulties, d.defaultDifficulty),
-    defaultType: option(r.defaultType, types, d.defaultType),
+    defaultType: Array.isArray(r.defaultType) ? types.filter((t) => (r.defaultType as unknown[]).includes(t)) : d.defaultType,
     defaultAudio: Array.isArray(r.defaultAudio) ? sourceIds.filter((id) => (r.defaultAudio as unknown[]).includes(id)) : d.defaultAudio,
     handsFree: flag(r.handsFree, d.handsFree),
     commandLangs: option(r.commandLangs, commandLangOptions, d.commandLangs) as CommandLangs,
@@ -160,29 +165,38 @@ export function saveSettings(settings: Settings): boolean {
   return setPreference('sayback', 'settings', settings).ok;
 }
 
-export type StopReason = 'time' | 'max' | 'end';
+export type StopReason = 'time' | 'max' | 'end' | 'conversation';
 
 export const stopMessages: Record<StopReason, string> = {
   time: 'Session complete: time is up',
   max: 'Session complete: maximum phrases reached',
   end: 'Queue complete',
+  conversation: 'Conversation complete',
 };
 
-/** Queue indices in play order: `start` first, then the rest in queue order or shuffled. */
-export function buildOrder(length: number, start: number, shuffle: boolean, random: () => number = Math.random): number[] {
-  const rest = Array.from({ length }, (_, i) => i).filter((i) => i !== start);
-  if (!shuffle) return start < length ? [start, ...rest.filter((i) => i > start)] : rest;
+/**
+ * Queue indices in play order (sayback#34). `groups` names each item's conversation, null for an entry: a
+ * conversation's lines are one block that keeps its order, every entry is a block of its own. In queue order, or
+ * with the blocks shuffled and the block holding `first` leading.
+ */
+export function buildOrder(groups: (string | null)[], shuffle: boolean, first?: number, random: () => number = Math.random): number[] {
+  const blocks: number[][] = [];
+  groups.forEach((g, i) => { if (g !== null && i > 0 && groups[i - 1] === g) blocks[blocks.length - 1].push(i); else blocks.push([i]); });
+  if (!shuffle) return blocks.flat();
+  const lead = first === undefined ? -1 : blocks.findIndex((b) => b.includes(first));
+  const rest = blocks.filter((_, i) => i !== lead);
   for (let i = rest.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));
     [rest[i], rest[j]] = [rest[j], rest[i]];
   }
-  return start < length ? [start, ...rest] : rest;
+  return [...(lead < 0 ? [] : blocks[lead]), ...rest.flat()];
 }
 
-/** Why the session ends after a finished phrase, or null to carry on. */
-export function stopReason(s: { completed: number; maxPhrases: number; expired: boolean; atEnd: boolean; loop: boolean }): StopReason | null {
+/** Why the session ends after a finished phrase, or null to carry on. A looping session replays a finished conversation. */
+export function stopReason(s: { completed: number; maxPhrases: number; expired: boolean; atEnd: boolean; loop: boolean; /** A conversation's last line, without Continue to the next conversation. */ talkDone?: boolean }): StopReason | null {
   if (s.maxPhrases > 0 && s.completed >= s.maxPhrases) return 'max';
   if (s.expired) return 'time';
+  if (s.talkDone && !s.loop) return 'conversation';
   if (s.atEnd && !s.loop) return 'end';
   return null;
 }
