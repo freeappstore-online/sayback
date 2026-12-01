@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { existsSync, statSync } from 'node:fs';
-import { loadPack, type Conversation, type Entry, type Line, type PackManifest } from './packLoader';
+import { DIFFICULTIES, loadPack, type Conversation, type Entry, type Line, type PackManifest } from './packLoader';
 import { syllableCount, validatePack, type Allowlist } from './packValidation';
 import allowlist from './packs/en-zh-v1.allowlist.json';
 import bundledIds from '../audio/bundled.json';
@@ -63,14 +63,14 @@ describe('the validator reports', () => {
 
 describe('the conversations', () => {
   const lines = pack.conversations.flatMap((c) => c.lines);
-  test('are about a dozen dialogs of 6 to 8 lines, both speakers, mostly beginner and intermediate', () => {
-    expect(pack.conversations.length).toBeGreaterThanOrEqual(12);
+  test('are about thirty dialogs of 6 to 20 lines, both speakers, at every difficulty', () => {
+    expect(pack.conversations.length).toBeGreaterThanOrEqual(30);
     for (const c of pack.conversations) {
       expect(c.lines.length, c.id).toBeGreaterThanOrEqual(6);
-      expect(c.lines.length, c.id).toBeLessThanOrEqual(8);
+      expect(c.lines.length, c.id).toBeLessThanOrEqual(20);
       expect(new Set(c.lines.map((l) => l.speaker)), c.id).toEqual(new Set(['A', 'B']));
     }
-    expect(pack.conversations.filter((c) => c.difficulty !== 'advanced').length).toBeGreaterThanOrEqual(10);
+    for (const d of DIFFICULTIES) expect(pack.conversations.filter((c) => c.difficulty === d).length, d).toBeGreaterThanOrEqual(5);
   });
   test('line ids never collide with entry ids and name no bundled recording', () => {
     const ids = new Set(pack.entries.map((e) => e.id));

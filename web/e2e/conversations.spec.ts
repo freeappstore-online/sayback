@@ -53,7 +53,7 @@ test.describe(() => {
     await expect(speaker(page)).toHaveText('Speaker A');
     await expect(page.locator('.card .english')).toHaveText('Hello, I am your new neighbour');
     const titles = await offered(page);
-    expect(titles).toHaveLength(12);
+    expect(titles).toHaveLength(30);
     expect(titles[0]).toBe('Meeting a neighbour');
     await applyFilters(page, { conversation: 'At the doctor' });
     await expect(page.getByRole('heading', { name: 'At the doctor' })).toBeVisible();
@@ -73,7 +73,7 @@ test.describe(() => {
 
   test('the topic and difficulty filters narrow the conversations offered', async ({ page }) => {
     await openConversations(page);
-    expect(await offered(page, { difficulty: 'beginner' })).toHaveLength(5);
+    expect(await offered(page, { difficulty: 'beginner' })).toHaveLength(10);
     expect(await offered(page, { topic: 'Weather' })).toEqual(['Weather and hometowns']);
     await page.getByRole('button', { name: /^Filters/ }).click();
     const sheet = page.getByRole('dialog', { name: 'Filters' });

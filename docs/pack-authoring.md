@@ -104,8 +104,11 @@ the card shows who speaks.
 ```
 
 - **Dialog**: `id` kebab-case; `title` in English (shown in the picker); `topic` and `difficulty` as for entries (they
-  drive the Topic and Difficulty filters; the Type filter does not apply). Write 6 to 8 lines, mostly beginner or
-  intermediate, one situation, original wording (no textbook dialogues), both speakers `A` and `B` in turn.
+  drive the Topic and Difficulty filters; the Type filter does not apply). Write 6 to 20 lines (the test's bounds), one
+  situation, original wording (no textbook dialogues), both speakers `A` and `B` in turn. Longer dialogs (12 to 20
+  lines) should tell a small story, with some humour or a twist. The pack has 30: short 7-8 line dialogs from the first
+  batch and longer ones at every level (beginner 10 to 12 lines of simple sentences; advanced with idioms and chengyu
+  where natural), at least 5 per difficulty.
 - **Line**: `id` is `<dialog id>-<n>` and follows the entry id rules: kebab-case, **never changed or reused**, and
   unique across all entries and lines, because it is the platform job key (`doctor-1-en`, `doctor-1-zh`). `speaker` is
   `A` or `B`; `en`, `zh` and `pinyin` follow the entry rules above (full-width Chinese punctuation, Chinese characters
