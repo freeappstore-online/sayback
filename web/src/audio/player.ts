@@ -1,7 +1,9 @@
-import type { Playable } from '../data/packLoader'; import { planSteps, presets, type Side, type Step } from './pattern'; import { clipsFor, type Clip, type ClipSource, type Lang, type SetTakes } from './clips';
+import type { Playable } from '../data/packLoader'; import { planSteps, presets, type Side, type Step } from './pattern'; import { allowedClips, browserAllowed, clipsFor, type Clip, type ClipSource, type Lang, type SetTakes } from './clips';
 export type Options = { reverse: boolean; /** The pattern to play (sayback#13); the listen-and-repeat preset when not given. */ steps?: Step[]; /** Called after a practice pause; `last` when no clip or pause follows. */ onPracticeEnd?: (last: boolean) => void; /** Playback speed of the source and target recordings, 1 is normal. */ rates?: Record<Side, number>; thinkingPauseMs: number; practicePauseMs: number; /** Silence after the practice pause, read when it starts so the app can skip it before the last phrase. */ delayMs?: () => number; onState?: (state: string) => void; onSource?: (source: ClipSource) => void; /** Read after the practice pause: true to emit `practiced` and wait for the app (a spoken command) instead of the delay and `ended`. */ awaitCommand?: () => boolean };
 export class Player extends EventTarget {
  takes: SetTakes = new Map();
+ /** The Audio filter's selected sources: only these play in a session (sayback#33). Empty is every source. */
+ sources: string[] = [];
  private generation = 0;
  private timer: ReturnType<typeof setTimeout> | undefined;
  private remaining = 0;
@@ -35,13 +37,13 @@ export class Player extends EventTarget {
  private async play(entry: Playable, lang: 'en' | 'zh', token: number, onSource?: (source: ClipSource) => void) {
   await this.ready();
   if (token !== this.generation) return;
-  // Best platform model first, then lower ones, then the bundled file; a recording that is missing or unreachable falls through (sayback#25).
-  for (const clip of clipsFor(entry.id, lang, this.takes)) {
+  // Of the selected sources: best platform model first, then lower ones, then human, then the bundled file; a recording that is missing or unreachable falls through (sayback#25).
+  for (const clip of allowedClips(clipsFor(entry.id, lang, this.takes), this.sources)) {
    onSource?.({ kind: clip.kind, label: clip.label });
    try { await this.playUrl(clip.url, entry, lang, token); return; }
    catch { this.clip = false; if (token !== this.generation) return; }
   }
-  if (typeof speechSynthesis === 'undefined') throw new Error(`Recording unavailable: ${entry.id} (${lang})`);
+  if (typeof speechSynthesis === 'undefined' || !browserAllowed(this.sources)) throw new Error(`Recording unavailable: ${entry.id} (${lang})`);
   await this.speak(lang === 'zh' ? entry.zh : entry.en, lang, token, onSource);
  }
  /** The last fallback: the browser's own voice for the language, at the step's speed. */

@@ -32,7 +32,7 @@ test('previews list the languages, with the speed only when it is not 1', () => 
 });
 
 test('saved steps are validated and settings fall back to the default pattern', () => {
-  expect(normalizeSteps([{ side: 'target', rate: 9, pauseAfter: 'none' }])).toEqual([{ side: 'target', rate: 1.5, pauseAfter: 'none' }]);
+  expect(normalizeSteps([{ side: 'target', rate: 9, pauseAfter: 'none' }])).toEqual([{ side: 'target', rate: 2, pauseAfter: 'none' }]);
   expect(normalizeSteps([])).toBeNull();
   expect(normalizeSteps([{ side: 'x', rate: 1, pauseAfter: 'none' }])).toBeNull();
   const s = normalizeSettings({ patternId: 'nonsense', customSteps: 'bad' });

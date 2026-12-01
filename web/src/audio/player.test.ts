@@ -197,14 +197,32 @@ test('falls through unreachable recordings to the browser voice, reporting each 
   vi.unstubAllGlobals();
 });
 
+// sayback#33: a session plays only the selected sources, and no browser voice unless it is selected.
+test('plays only the selected sources and fails instead of speaking when the browser voice is not selected', async () => {
+  const speak = vi.fn();
+  vi.stubGlobal('speechSynthesis', { getVoices: () => [], cancel: vi.fn(), pause: vi.fn(), resume: vi.fn(), speak });
+  const p = new Player(), errors: string[] = [];
+  p.addEventListener('error', (e) => errors.push((e as CustomEvent).detail));
+  p.takes = new Map([['zh-kokoro-yunxi', new Map([['hello-zh', 'https://api.test/zh']])]]);
+  p.sources = ['bundled'];
+  const done = p.playSequence(entry(), { reverse: true, steps: [{ side: 'source', rate: 1, pauseAfter: 'none' }], thinkingPauseMs: 0, practicePauseMs: 0 });
+  await vi.waitFor(() => expect(played).toHaveLength(1));
+  expect(played).toEqual(['/audio/en-zh-v1/hello-zh.m4a']);
+  el().onerror?.();
+  await done;
+  expect(speak).not.toHaveBeenCalled();
+  expect(errors).toEqual(['Recording unavailable: hello (zh)']);
+  vi.unstubAllGlobals();
+});
+
 // sayback#23: a tapped chip plays that one recording once, at the given speed, without a session.
 test('playOne plays only the chosen recording, once, and a second one replaces it', async () => {
   const p = new Player(), ended = vi.fn(), sources: string[] = [];
   p.addEventListener('ended', ended);
-  const first = p.playOne(entry(), 'zh', { url: '/a/one.m4a', kind: 'human', label: 'human recording by X', chip: 'Human · X' }, 0.75, (s) => sources.push(`${s.kind}:${s.label}`));
+  const first = p.playOne(entry(), 'zh', { url: '/a/one.m4a', kind: 'human', source: 'human', label: 'human recording by X', chip: 'Human · X' }, 0.75, (s) => sources.push(`${s.kind}:${s.label}`));
   await vi.waitFor(() => expect(played).toEqual(['/a/one.m4a']));
   expect(el().playbackRate).toBe(0.75);
-  const second = p.playOne(entry(), 'zh', { url: '/a/two.m4a', kind: 'platform', label: 'Two (platform)', chip: 'Two' }, 1, (s) => sources.push(`${s.kind}:${s.label}`));
+  const second = p.playOne(entry(), 'zh', { url: '/a/two.m4a', kind: 'platform', source: 'two', label: 'Two (platform)', chip: 'Two' }, 1, (s) => sources.push(`${s.kind}:${s.label}`));
   await vi.waitFor(() => expect(played).toEqual(['/a/one.m4a', '/a/two.m4a']));
   await first;
   el().onended?.();
@@ -215,7 +233,7 @@ test('playOne plays only the chosen recording, once, and a second one replaces i
 
 test('playOne rejects when its recording cannot be played', async () => {
   const p = new Player();
-  const done = p.playOne(entry(), 'en', { url: '/a/missing.m4a', kind: 'bundled', label: 'bundled recording', chip: 'Bundled' }, 1);
+  const done = p.playOne(entry(), 'en', { url: '/a/missing.m4a', kind: 'bundled', source: 'bundled', label: 'bundled recording', chip: 'Bundled' }, 1);
   await vi.waitFor(() => expect(played).toHaveLength(1));
   el().onerror?.();
   await expect(done).rejects.toThrow('Recording unavailable');

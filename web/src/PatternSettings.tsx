@@ -1,9 +1,8 @@
-import { CUSTOM, MAX_RATE, MAX_STEPS, MIN_RATE, presets, previewSteps, stepsFor, type PauseAfter, type Side, type Step } from './audio/pattern';
+import { CUSTOM, MAX_STEPS, RATES, RATE_STEP, presets, previewSteps, stepsFor, type PauseAfter, type Side, type Step } from './audio/pattern';
 import type { Settings } from './session';
 import { IconButton } from './ui/IconButton';
 import { ArrowDownIcon, ArrowUpIcon, PlusIcon, TrashIcon } from './ui/icons';
 
-const RATES = [0.5, 0.75, 1, 1.25, 1.5].filter((r) => r >= MIN_RATE && r <= MAX_RATE);
 const PAUSE_NAMES: Record<PauseAfter, string> = { none: 'No pause', think: 'Thinking pause', practice: 'Practice pause' };
 
 /** The playback pattern picker and the custom step editor (sayback#13). */

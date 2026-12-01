@@ -43,8 +43,8 @@ test('saved settings are read back after a reload', () => {
 });
 
 test('invalid or missing saved values fall back field by field', () => {
-  const settings = normalizeSettings({ thinkingSec: 99, practiceSec: 'x', maxPhrases: 4.7, repeatCount: 0, sourceRate: 3, defaultTopic: 'nope', defaultMode: 'songs', loop: 'yes', shuffle: true, extra: 1 });
-  expect(settings).toEqual({ ...defaultSettings, thinkingSec: 5, maxPhrases: 4, repeatCount: 1, sourceRate: 1.5, shuffle: true });
+  const settings = normalizeSettings({ thinkingSec: 99, practiceSec: 'x', maxPhrases: 4.7, repeatCount: 0, sourceRate: 3, targetRate: 1.85, defaultTopic: 'nope', defaultMode: 'songs', loop: 'yes', shuffle: true, extra: 1 });
+  expect(settings).toEqual({ ...defaultSettings, thinkingSec: 5, maxPhrases: 4, repeatCount: 1, sourceRate: 2, targetRate: 1.85, shuffle: true });
   expect(normalizeSettings(null)).toEqual(defaultSettings);
   expect(normalizeSettings('text')).toEqual(defaultSettings);
   // A single speed saved before sayback#18 seeds both sides.

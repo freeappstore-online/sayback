@@ -1,12 +1,13 @@
 import { test, expect } from '@playwright/test';
 import { applyFilters } from './filters';
 
-// sayback#30: the Audio filter. The service worker is blocked so the manifest routes apply.
+// sayback#33: the Audio filter selects any number of sources. The service worker is blocked so the manifest routes apply.
 test.use({ serviceWorkers: 'block' });
 const cors = { 'access-control-allow-origin': '*' };
+const heart = 'EN · Kokoro v1.0 · af_heart', yunxi = 'ZH · Kokoro v1.0 · zm_yunxi';
 
-test('the Audio filter keeps platform, recorded or browser-voice entries', async ({ page }) => {
-  // Only "Hello" has platform recordings in both languages; "Good morning" only in English.
+test('the Audio filter keeps entries with a recording from the selected sources in both languages', async ({ page }) => {
+  // Every set's manifest has "Hello" in both languages and "Good morning" in English only.
   await page.route('**/v1/apps/sayback/generation/sets/*/manifest', (route) => route.fulfill({ headers: cors, json: { artifacts: [
     { key: 'hello-en', url: 'https://api.freeappstore.online/a/1?v=1' }, { key: 'hello-zh', url: 'https://api.freeappstore.online/a/2?v=1' },
     { key: 'good-morning-en', url: 'https://api.freeappstore.online/a/3?v=1' },
@@ -18,30 +19,39 @@ test('the Audio filter keeps platform, recorded or browser-voice entries', async
   const progress = page.getByTestId('topbar-progress');
   await expect(progress).toHaveText('1/1281');
 
-  await applyFilters(page, { audio: 'Platform' });
+  // One model per language: only "Hello" has both.
+  await applyFilters(page, { audio: [heart, yunxi] });
   await expect(progress).toHaveText('1/1');
   await expect(page.locator('.card')).toContainText('Hello');
   await expect(page.getByRole('button', { name: 'Filters, 1 active' })).toBeVisible();
 
-  // Recorded: platform or bundled in both languages, so every pack entry but not the own phrase.
-  await applyFilters(page, { audio: 'Recorded' });
-  await expect(progress).toHaveText('1/1280');
+  // Human only: the 312 pack entries with a human recording in both languages.
+  await applyFilters(page, { audio: [heart, yunxi, 'Human'] });
+  await expect(progress).toHaveText('1/312');
 
-  // Browser voice only: the own phrase.
-  await applyFilters(page, { audio: 'Browser voice' });
-  await expect(progress).toHaveText('1/1');
-  await expect(page.locator('.card')).toContainText('Good luck');
+  // Adding the browser voice keeps everything, the own phrase too.
+  await applyFilters(page, { audio: ['Browser voice'] });
+  await expect(progress).toHaveText('1/1281');
 
-  // No conversation line is recorded yet, so none passes Recorded.
-  await applyFilters(page, { type: 'conversation', audio: 'Recorded' });
+  // All clears the selection.
+  await page.getByRole('button', { name: /^Filters/ }).click();
+  const audio = page.getByRole('dialog', { name: 'Filters' }).getByRole('group', { name: 'Audio' });
+  await audio.getByRole('button', { name: 'All', exact: true }).click();
+  await expect(audio.getByRole('button', { name: 'All', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(audio.getByRole('button', { name: 'Human', exact: true })).toHaveAttribute('aria-pressed', 'false');
+  await page.getByRole('button', { name: 'Apply filters' }).click();
+  await expect(page.getByRole('button', { name: 'Filters', exact: true })).toBeVisible();
+
+  // No conversation line has a bundled recording.
+  await applyFilters(page, { type: 'conversation', audio: ['Bundled'] });
   await expect(page.getByText('No conversations match these filters.')).toBeVisible();
 });
 
-test('Profile sets the Audio filter the practice screen starts with', async ({ page }) => {
+test('Profile sets the audio sources the practice screen starts with', async ({ page }) => {
   await page.route('**/v1/apps/sayback/generation/sets/*/manifest', (route) => route.fulfill({ headers: cors, json: { artifacts: [] } }));
   await page.goto('/profile');
-  await page.getByLabel('Default audio').selectOption('recorded');
+  await page.getByRole('checkbox', { name: 'Human' }).check();
   await page.goto('/');
-  await expect(page.getByTestId('topbar-progress')).toHaveText('1/1280');
+  await expect(page.getByTestId('topbar-progress')).toHaveText('1/312');
   await expect(page.getByRole('button', { name: 'Filters, 1 active' })).toBeVisible();
 });

@@ -11,8 +11,8 @@ export type AudioSet = { id: string; language: string; label: string; communityS
 export type Human = { speaker: string; licence: string; sourceUrl: string };
 /** What the card shows to credit a human recording: the manifest entry plus the source's name and the licence's page. */
 export type Credit = Human & { source: string; licenceUrl: string };
-/** A recording to try: a platform artifact, a human recording or the bundled file. `chip` is its short name on the card. */
-export type Clip = { url: string; kind: 'platform' | 'human' | 'bundled'; label: string; chip: string; human?: Credit };
+/** A recording to try: a platform artifact, a human recording or the bundled file. `chip` is its short name on the card; `source` is its Audio filter source (a set id, `human` or `bundled`). */
+export type Clip = { url: string; kind: 'platform' | 'human' | 'bundled'; source: string; label: string; chip: string; human?: Credit };
 /** What is playing, shown on the card (sayback#25). */
 export type ClipSource = { kind: Clip['kind'] | 'browser'; label: string };
 /** Verified platform recordings of one set, by job key (`hello-zh`), to their absolute URL. */
@@ -61,29 +61,42 @@ export function clipsFor(id: string, lang: Lang, takes: SetTakes, sets: AudioSet
   const key = clipKey(id, lang);
   const platform = sets.flatMap((set): Clip[] => {
     const url = set.language === lang ? takes.get(set.id)?.get(key) : undefined;
-    return url ? [{ url, kind: 'platform', label: `${set.label} (platform)`, chip: set.label }] : [];
+    return url ? [{ url, kind: 'platform', source: set.id, label: `${set.label} (platform)`, chip: set.label }] : [];
   });
   const human = humans[key];
   const person: Clip[] = human
-    ? [{ url: humanUrl(key), kind: 'human', label: `human recording by ${human.speaker}`, chip: `Human · ${human.speaker}`, human: { ...human, source: sourceName(human.sourceUrl), licenceUrl: licenceUrl(human.licence) } }]
+    ? [{ url: humanUrl(key), kind: 'human', source: 'human', label: `human recording by ${human.speaker}`, chip: `Human · ${human.speaker}`, human: { ...human, source: sourceName(human.sourceUrl), licenceUrl: licenceUrl(human.licence) } }]
     : [];
-  const bundledClip: Clip[] = bundled.has(id) ? [{ url: bundledUrl(id, lang), kind: 'bundled', label: 'bundled recording', chip: 'Bundled' }] : [];
+  const bundledClip: Clip[] = bundled.has(id) ? [{ url: bundledUrl(id, lang), kind: 'bundled', source: 'bundled', label: 'bundled recording', chip: 'Bundled' }] : [];
   return [...platform, ...person, ...bundledClip];
 }
 
-/** Where an entry's audio comes from, by its weaker language (sayback#30): both from the platform, both recorded (platform or bundled), or at least one browser voice. */
-export type AudioLevel = 'platform' | 'recorded' | 'browser';
-export const audioFilters = ['all', 'platform', 'recorded', 'browser'] as const;
-export const audioLabel: Record<string, string> = { all: 'All', platform: 'Platform', recorded: 'Recorded', browser: 'Browser voice' };
-export function audioLevel(id: string, takes: SetTakes, sets: AudioSet[] = SETS): AudioLevel {
-  const first = (['en', 'zh'] as const).map((lang) => clipsFor(id, lang, takes, sets)[0]?.kind);
-  return first.every((k) => k === 'platform') ? 'platform' : first.every(Boolean) ? 'recorded' : 'browser';
+/**
+ * The Audio filter's sources (sayback#33): each platform set, human recordings, the bundled files and the browser voice.
+ * Any number can be selected; none selected is every source.
+ */
+export function audioSources(sets: AudioSet[] = SETS): { id: string; label: string }[] {
+  return [
+    ...sets.map((set) => ({ id: set.id, label: `${set.language.toUpperCase()} · ${set.label}` })),
+    { id: 'human', label: 'Human' },
+    { id: 'bundled', label: 'Bundled' },
+    { id: 'browser', label: 'Browser voice' },
+  ];
 }
-/** Whether an entry passes the Audio filter: Recorded includes Platform. */
-export function matchesAudio(id: string, filter: string, takes: SetTakes, sets: AudioSet[] = SETS): boolean {
-  if (filter === 'all') return true;
-  const level = audioLevel(id, takes, sets);
-  return filter === 'recorded' ? level !== 'browser' : level === filter;
+/** `selected` with `id` switched on or off, in the order of `audioSources`, so equal selections compare equal. */
+export function toggleSource(selected: string[], id: string, sets: AudioSet[] = SETS): string[] {
+  const on = selected.includes(id) ? selected.filter((s) => s !== id) : [...selected, id];
+  return audioSources(sets).map((s) => s.id).filter((s) => on.includes(s));
+}
+/** The clips from the selected sources, in fallback order. */
+export function allowedClips(clips: Clip[], sources: string[]): Clip[] {
+  return sources.length ? clips.filter((c) => sources.includes(c.source)) : clips;
+}
+/** Whether the browser voice may play. */
+export const browserAllowed = (sources: string[]) => !sources.length || sources.includes('browser');
+/** Whether an entry passes the Audio filter: both languages have a recording from a selected source, or the browser voice is selected. */
+export function matchesAudio(id: string, sources: string[], takes: SetTakes, sets: AudioSet[] = SETS): boolean {
+  return browserAllowed(sources) || (['en', 'zh'] as const).every((lang) => allowedClips(clipsFor(id, lang, takes, sets), sources).length > 0);
 }
 
 /** Manifest URL of each set that has a platform set id. */

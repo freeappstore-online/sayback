@@ -1,8 +1,8 @@
 import { getPreference, setPreference } from '@freeappstore/sdk/persist';
 import { commandLangOptions, type CommandLangs } from './speech/commands';
-import { defaultPatternId, normalizeSteps, patternIds, presets, type Step } from './audio/pattern';
+import { MAX_RATE, MIN_RATE, defaultPatternId, normalizeSteps, patternIds, presets, type Step } from './audio/pattern';
 import { difficulties, topics, types } from './ui/filters';
-import { audioFilters } from './audio/clips';
+import { audioSources } from './audio/clips';
 
 /** Card typefaces: brand fonts and generic families only (FAS brand rule, sayback#17). Stacks live in index.css as `.card-font-<id>`. */
 export const cardFonts = { sans: 'Sans', serif: 'Serif', display: 'Display', mono: 'Monospace' } as const;
@@ -49,8 +49,8 @@ export type Settings = {
   defaultTopic: string;
   defaultDifficulty: string;
   defaultType: string;
-  /** The Audio filter the main screen starts with (sayback#30). */
-  defaultAudio: string;
+  /** The Audio filter sources the main screen starts with (sayback#33); empty is every source. */
+  defaultAudio: string[];
   /** Hands-free mode: after the practice pause, wait for a spoken command word (sayback#7). */
   handsFree: boolean;
   /** Which languages the command words are listened for in. */
@@ -92,7 +92,7 @@ export const defaultSettings: Settings = {
   defaultTopic: 'all',
   defaultDifficulty: 'all',
   defaultType: 'all',
-  defaultAudio: 'all',
+  defaultAudio: [],
   handsFree: false,
   commandLangs: 'both',
   commandTimeoutSec: 15,
@@ -107,6 +107,7 @@ const number = (v: unknown, min: number, max: number, fallback: number, whole = 
 const fontIds = Object.keys(cardFonts);
 const flag = (v: unknown, fallback: boolean) => (typeof v === 'boolean' ? v : fallback);
 const option = (v: unknown, options: string[], fallback: string) => (typeof v === 'string' && options.includes(v) ? v : fallback);
+const sourceIds = audioSources().map((s) => s.id);
 
 /** Valid saved values are kept, anything missing or invalid falls back to its default. */
 export function normalizeSettings(raw: unknown): Settings {
@@ -125,8 +126,8 @@ export function normalizeSettings(raw: unknown): Settings {
     shuffle: flag(r.shuffle, d.shuffle),
     repeatCount: number(r.repeatCount, 1, 5, d.repeatCount, true),
     // A saved single speed from before sayback#18 seeds both sides.
-    sourceRate: number(r.sourceRate, 0.5, 1.5, number(r.playbackRate, 0.5, 1.5, d.sourceRate)),
-    targetRate: number(r.targetRate, 0.5, 1.5, number(r.playbackRate, 0.5, 1.5, d.targetRate)),
+    sourceRate: number(r.sourceRate, MIN_RATE, MAX_RATE, number(r.playbackRate, MIN_RATE, MAX_RATE, d.sourceRate)),
+    targetRate: number(r.targetRate, MIN_RATE, MAX_RATE, number(r.playbackRate, MIN_RATE, MAX_RATE, d.targetRate)),
     showPinyin: flag(r.showPinyin, d.showPinyin),
     hideTarget: flag(r.hideTarget, d.hideTarget),
     originalSize: number(r.originalSize, CARD_SIZE.min, CARD_SIZE.max, d.originalSize, true),
@@ -138,7 +139,7 @@ export function normalizeSettings(raw: unknown): Settings {
     defaultTopic: option(r.defaultTopic, topics, d.defaultTopic),
     defaultDifficulty: option(r.defaultDifficulty, difficulties, d.defaultDifficulty),
     defaultType: option(r.defaultType, types, d.defaultType),
-    defaultAudio: option(r.defaultAudio, [...audioFilters], d.defaultAudio),
+    defaultAudio: Array.isArray(r.defaultAudio) ? sourceIds.filter((id) => (r.defaultAudio as unknown[]).includes(id)) : d.defaultAudio,
     handsFree: flag(r.handsFree, d.handsFree),
     commandLangs: option(r.commandLangs, commandLangOptions, d.commandLangs) as CommandLangs,
     commandTimeoutSec: number(r.commandTimeoutSec, 0, 120, d.commandTimeoutSec, true),

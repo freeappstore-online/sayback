@@ -9,7 +9,8 @@ import { PatternSettings } from './PatternSettings';
 import { IconButton } from './ui/IconButton';
 import { PhrasesIcon, TrashIcon } from './ui/icons';
 import { difficulties, topicLabel, topics, types } from './ui/filters';
-import { audioFilters, audioLabel } from './audio/clips';
+import { audioSources, toggleSource } from './audio/clips';
+import { MAX_RATE, MIN_RATE, RATE_STEP } from './audio/pattern';
 import { OfflineDownload } from './OfflineDownload';
 
 const label = (value: string) => (value === 'all' ? 'All' : value);
@@ -49,7 +50,7 @@ export function PracticeSettings({ settings, phrases, onChange, onOpenPhrases }:
         <label className="field">Thinking pause: {s.thinkingSec}s<input type="range" min="0" max="5" value={s.thinkingSec} onChange={(e) => update({ thinkingSec: Number(e.target.value) })} /></label>
         <label className="field">Practice pause: {s.practiceSec}s<input type="range" min="0" max="10" value={s.practiceSec} onChange={(e) => update({ practiceSec: Number(e.target.value) })} /></label>
         <label className="field">Delay between phrases: {s.delaySec}s<input type="range" min="0" max="10" value={s.delaySec} onChange={(e) => update({ delaySec: Number(e.target.value) })} /></label>
-        {(['source', 'target'] as const).map((side) => <label key={side} className="field">{side === 'source' ? 'Source' : 'Target'} speed: {s[`${side}Rate`].toFixed(2)}x<input type="range" min="0.5" max="1.5" step="0.25" value={s[`${side}Rate`]} onChange={(e) => update({ [`${side}Rate`]: Number(e.target.value) })} /></label>)}
+        {(['source', 'target'] as const).map((side) => <label key={side} className="field">{side === 'source' ? 'Source' : 'Target'} speed: {s[`${side}Rate`].toFixed(2)}x<input type="range" min={MIN_RATE} max={MAX_RATE} step={RATE_STEP} value={s[`${side}Rate`]} onChange={(e) => update({ [`${side}Rate`]: Number(e.target.value) })} /></label>)}
         <label className="field">Repeat each phrase (times)<input type="number" min="1" max="5" step="1" value={s.repeatCount} onChange={(e) => update({ repeatCount: Math.min(5, Math.max(1, Math.floor(Number(e.target.value)) || 1)) })} /></label>
         <label className="field">Session timer (minutes, 0 = off)<input type="number" min="0" max="120" step="0.5" value={s.sessionMinutes} onChange={(e) => update({ sessionMinutes: Math.max(0, Number(e.target.value)) })} /></label>
         <label className="field">Maximum phrases (0 = no limit)<input type="number" min="0" max="999" step="1" value={s.maxPhrases} onChange={(e) => update({ maxPhrases: Math.max(0, Math.floor(Number(e.target.value)) || 0) })} /></label>
@@ -69,7 +70,11 @@ export function PracticeSettings({ settings, phrases, onChange, onOpenPhrases }:
         <label className="field">Default topic<select value={s.defaultTopic} onChange={(e) => update({ defaultTopic: e.target.value })}>{topics.map((t) => <option key={t} value={t}>{topicLabel(t)}</option>)}</select></label>
         <label className="field">Default difficulty<select value={s.defaultDifficulty} onChange={(e) => update({ defaultDifficulty: e.target.value })}>{difficulties.map((d) => <option key={d} value={d}>{label(d)}</option>)}</select></label>
         <label className="field">Default type<select value={s.defaultType} onChange={(e) => update({ defaultType: e.target.value })}>{types.map((t) => <option key={t} value={t}>{label(t)}</option>)}</select></label>
-        <label className="field">Default audio<select value={s.defaultAudio} onChange={(e) => update({ defaultAudio: e.target.value })}>{audioFilters.map((a) => <option key={a} value={a}>{audioLabel[a]}</option>)}</select></label>
+        <fieldset className="pattern">
+          <legend>Default audio</legend>
+          <p className="hint">Practice plays only the ticked sources. None ticked plays every source.</p>
+          {audioSources().map((o) => <label key={o.id} className="check"><input type="checkbox" checked={s.defaultAudio.includes(o.id)} onChange={() => update({ defaultAudio: toggleSource(s.defaultAudio, o.id) })} /> {o.label}</label>)}
+        </fieldset>
       </form>
       <OfflineDownload />
       <h3>My phrases</h3>

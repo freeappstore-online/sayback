@@ -62,7 +62,7 @@ test('with an Audio filter, the place is kept across a visit to Profile even whi
     await route.fulfill({ json: { artifacts }, headers: cors });
   });
   await page.goto('/');
-  await applyFilters(page, { audio: 'Platform' });
+  await applyFilters(page, { audio: ['EN · Kokoro v1.0 · af_heart', 'ZH · Kokoro v1.0 · zm_yunxi'] });
   await expect(progress(page)).toHaveText('1/5');
   for (let i = 0; i < 3; i++) await bar(page).getByRole('button', { name: 'Next', exact: true }).click();
   await expect(progress(page)).toHaveText('4/5');

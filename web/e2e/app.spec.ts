@@ -82,6 +82,8 @@ test.describe('platform recordings', () => {
 // Download all for offline (sayback#10): a recording that is not precached is saved by the Profile action and then plays offline.
 test('Download all for offline saves the non-core recordings', async ({ page, context }) => {
   test.setTimeout(300000);
+  // No platform recordings, so the bundled file is the one saved, however far the platform's generation has got.
+  await context.route('**/v1/apps/sayback/generation/sets/*/manifest', (route) => route.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { artifacts: [] } }));
   await page.goto('/profile');
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload();

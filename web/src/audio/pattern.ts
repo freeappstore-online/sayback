@@ -2,11 +2,14 @@
 export type Side = 'source' | 'target';
 /** What follows a step: nothing, the thinking pause or the practice pause from the settings. */
 export type PauseAfter = 'none' | 'think' | 'practice';
-export type Step = { side: Side; /** Speed of this step, 0.5 to 1.5; the speed set for its side multiplies it. */ rate: number; pauseAfter: PauseAfter };
+export type Step = { side: Side; /** Speed of this step, 0.5 to 2; the speed set for its side multiplies it. */ rate: number; pauseAfter: PauseAfter };
 
 export const MAX_STEPS = 12;
 export const MIN_RATE = 0.5;
-export const MAX_RATE = 1.5;
+export const MAX_RATE = 2;
+/** Every speed a slider or step offers: 0.05 apart (sayback#36). */
+export const RATE_STEP = 0.05;
+export const RATES = Array.from({ length: Math.round((MAX_RATE - MIN_RATE) / RATE_STEP) + 1 }, (_, i) => Math.round((MIN_RATE + i * RATE_STEP) * 100) / 100);
 
 const s = (side: Side, pauseAfter: PauseAfter = 'none', rate = 1): Step => ({ side, rate, pauseAfter });
 

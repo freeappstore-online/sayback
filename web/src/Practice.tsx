@@ -33,15 +33,15 @@ export default function Practice({ settings, mine, position, setPosition, contro
   const [loaded, setLoaded] = useState(loadedTakes);
   const takes = loaded ?? noTakes;
   // With an Audio filter, the queue is only known once the manifests are in.
-  const settled = loaded !== null || audio === 'all';
+  const settled = loaded !== null || audio.length === 0;
   const [sheet, setSheet] = useState(false);
   const phone = usePhone();
 
   // What the filters select: the entries, or the lines of one conversation (the conversation type, sayback#28).
   const talking = type === CONVERSATION;
   const entries = [...pack.entries, ...mine];
-  const heard = (id: string, filter = audio) => matchesAudio(id, filter, takes);
-  const allHeard = (c: Conversation, filter = audio) => c.lines.every((l) => heard(l.id, filter));
+  const heard = (id: string, filter: string[] = audio) => matchesAudio(id, filter, takes);
+  const allHeard = (c: Conversation, filter: string[] = audio) => c.lines.every((l) => heard(l.id, filter));
   const talks = filterConversations(pack.conversations, topic, difficulty).filter((c) => allHeard(c));
   const talk = talking ? talks.find((c) => c.id === conversation) ?? talks[0] : undefined;
   const queue: Playable[] = talking ? talk?.lines ?? [] : filterEntries(entries, topic, difficulty, type).filter((e) => heard(e.id));
@@ -57,6 +57,8 @@ export default function Practice({ settings, mine, position, setPosition, contro
     void loadTakes().then((t) => { loadedTakes = t; if (!on) return; player.takes = t; setLoaded(t); void warmTakes(t, coreKeys); });
     return () => { on = false; };
   }, [player]);
+  // Sessions play only the selected sources (sayback#33).
+  useEffect(() => { player.sources = audio; }, [player, audio]);
   // The position outlives this screen: a queue that got shorter meanwhile, such as deleted own phrases, starts again at the top (sayback#27).
   useEffect(() => { if (settled && index > 0 && index >= queue.length) setIndex(0); }, [settled, index, queue.length]);
 
@@ -65,7 +67,7 @@ export default function Practice({ settings, mine, position, setPosition, contro
   // Applying changed filters stops the session and starts the new queue at the top.
   const apply = (f: Filters) => {
     setSheet(false);
-    if ((Object.keys(f) as (keyof Filters)[]).some((k) => f[k] !== filters[k])) { session.stop(); setPosition({ ...f, index: 0 }); }
+    if ((Object.keys(f) as (keyof Filters)[]).some((k) => String(f[k]) !== String(filters[k]))) { session.stop(); setPosition({ ...f, index: 0 }); }
   };
 
   const playback = (

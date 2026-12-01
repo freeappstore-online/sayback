@@ -142,9 +142,13 @@ when the script ran; the manifest links the page so it can be checked again.
 The local tools that made those files (`generate-audio.py`, `kokoro_zh.py`, `compare-voices.py`) were removed in #24;
 they remain in git history for the record of `docs/audio-voices.md`.
 
-## Filtering by audio (#30)
+## Filtering by audio (#30, #33)
 
-Filters > Audio keeps entries by where their audio comes from, judged by the weaker language: **Platform** (both
-languages have a platform recording), **Recorded** (platform or bundled in both), **Browser voice** (at least one
-language falls back to the browser's voice). A conversation passes when all its lines do. Profile > Default audio sets
-the one the practice screen opens with.
+Filters > Audio selects any number of sources: each platform set (`EN · Kokoro v1.0 · af_heart`), **Human**,
+**Bundled** and **Browser voice**; **All** (nothing selected) is every source. An entry passes when both its languages
+have a recording from a selected source, so Human + one model with no Browser voice keeps only entries that never fall
+back to the browser. Selecting Browser voice keeps everything. A conversation passes when all its lines do.
+
+A session plays only the selected sources, in the fallback order above, and the browser voice only when it is selected
+(`allowedClips` and `browserAllowed` in `clips.ts`, `Player.sources`). The card's chips still list every recording, for
+comparison. Profile > Default audio ticks the sources the practice screen opens with.
