@@ -1,7 +1,7 @@
 import { getPreference, setPreference } from '@freeappstore/sdk/persist';
 import { commandLangOptions, type CommandLangs } from './speech/commands';
 import { defaultPatternId, normalizeSteps, patternIds, presets, type Step } from './audio/pattern';
-import { difficulties, topics, types } from './ui/filters';
+import { difficulties, modes, topics, types, type Mode } from './ui/filters';
 
 /** Card typefaces: brand fonts and generic families only (FAS brand rule, sayback#17). Stacks live in index.css as `.card-font-<id>`. */
 export const cardFonts = { sans: 'Sans', serif: 'Serif', display: 'Display', mono: 'Monospace' } as const;
@@ -44,6 +44,8 @@ export type Settings = {
   originalFont: CardFont;
   translationFont: CardFont;
   pinyinFont: CardFont;
+  /** What the main screen starts with: the phrase queue or a conversation (sayback#22). */
+  defaultMode: Mode;
   /** Filters the main screen starts with. */
   defaultTopic: string;
   defaultDifficulty: string;
@@ -86,6 +88,7 @@ export const defaultSettings: Settings = {
   originalFont: 'sans',
   translationFont: 'sans',
   pinyinFont: 'sans',
+  defaultMode: 'phrases',
   defaultTopic: 'all',
   defaultDifficulty: 'all',
   defaultType: 'all',
@@ -131,6 +134,7 @@ export function normalizeSettings(raw: unknown): Settings {
     originalFont: option(r.originalFont, fontIds, d.originalFont) as CardFont,
     translationFont: option(r.translationFont, fontIds, d.translationFont) as CardFont,
     pinyinFont: option(r.pinyinFont, fontIds, d.pinyinFont) as CardFont,
+    defaultMode: option(r.defaultMode, [...modes], d.defaultMode) as Mode,
     defaultTopic: option(r.defaultTopic, topics, d.defaultTopic),
     defaultDifficulty: option(r.defaultDifficulty, difficulties, d.defaultDifficulty),
     defaultType: option(r.defaultType, types, d.defaultType),

@@ -3,9 +3,9 @@
  * Returns one message per problem; an empty list means the pack is valid.
  */
 import { pinyin } from 'pinyin-pro';
-import { DIFFICULTIES, TYPES, type PackManifest } from './packLoader';
+import { DIFFICULTIES, SPEAKERS, TYPES, type Conversation, type PackManifest } from './packLoader';
 
-/** Entry id to the pinyin-pro reading whose disagreement with the pack was reviewed and found to be pack-right. */
+/** Entry or line id to the pinyin-pro reading whose disagreement with the pack was reviewed and found to be pack-right. */
 export type Allowlist = Record<string, string>;
 
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -62,6 +62,45 @@ function pinyinProblem(zh: string, packPinyin: string): string | null {
   return pos === mine.length ? null : 'pinyin has more letters than the characters need';
 }
 
+/** The zh and pinyin of an entry or a line: Chinese only, a syllable per character, agreeing with pinyin-pro. */
+function checkChinese(at: string, e: { id: string; zh: string; pinyin: string }, allowlist: Allowlist, problems: string[]): void {
+  const hanCount = Array.from(e.zh).filter((c) => HAN.test(c)).length;
+  const stray = Array.from(e.zh).filter((c) => !HAN.test(c) && !/[\p{P}\s]/u.test(c));
+  if (hanCount === 0) { problems.push(`${at}: zh has no Chinese characters`); return; }
+  if (stray.length) { problems.push(`${at}: zh has characters other than Chinese and punctuation: ${stray.join('')}`); return; }
+  if (syllableCount(e.pinyin) !== hanCount) { problems.push(`${at}: pinyin has ${syllableCount(e.pinyin)} syllables for ${hanCount} characters`); return; }
+  const problem = pinyinProblem(e.zh, e.pinyin);
+  if (problem && allowlist[e.id] !== referenceSyllables(e.zh).join(' ')) {
+    problems.push(`${at}: ${e.zh} "${e.pinyin}" disagrees with pinyin-pro "${referenceSyllables(e.zh).join(' ')}" (${problem})`);
+  }
+  if (!problem && allowlist[e.id] !== undefined) problems.push(`${at}: allowlisted but pinyin-pro now agrees; remove it from the allowlist`);
+}
+
+/** A conversation: its own fields, then each line like an entry (line ids share the entries' namespace) with a speaker A or B. */
+function checkConversation(c: Conversation, topicIds: Set<string>, used: Set<string>, seen: Set<string>, allowlist: Allowlist, problems: string[]): void {
+  const at = `conversation "${c?.id}"`;
+  const missing = (['id', 'title', 'topic', 'difficulty'] as const).filter((f) => typeof c?.[f] !== 'string' || !c[f].trim());
+  if (missing.length) { problems.push(`${at}: missing or empty ${missing.join(', ')}`); return; }
+  if (!KEBAB.test(c.id)) problems.push(`${at}: id is not kebab-case`);
+  if (seen.has(`conversation:${c.id}`)) problems.push(`${at}: duplicate id`);
+  seen.add(`conversation:${c.id}`);
+  if (!topicIds.has(c.topic)) problems.push(`${at}: unknown topic "${c.topic}"`);
+  if (!(DIFFICULTIES as readonly string[]).includes(c.difficulty)) problems.push(`${at}: unknown difficulty "${c.difficulty}"`);
+  used.add(c.topic);
+  if (!Array.isArray(c.lines) || c.lines.length < 2) { problems.push(`${at}: needs at least two lines`); return; }
+  for (const [i, l] of c.lines.entries()) {
+    const line = `${at} line ${i + 1} "${l?.id}"`;
+    const empty = (['id', 'speaker', 'en', 'zh', 'pinyin'] as const).filter((f) => typeof l?.[f] !== 'string' || !l[f].trim());
+    if (empty.length) { problems.push(`${line}: missing or empty ${empty.join(', ')}`); continue; }
+    if (!KEBAB.test(l.id)) problems.push(`${line}: id is not kebab-case`);
+    if (seen.has(l.id)) problems.push(`${line}: duplicate id`);
+    seen.add(l.id);
+    if (!SPEAKERS.includes(l.speaker)) problems.push(`${line}: speaker must be A or B`);
+    checkChinese(line, l, allowlist, problems);
+  }
+  if (new Set(c.lines.map((l) => l.speaker)).size < 2) problems.push(`${at}: needs both speakers A and B`);
+}
+
 export function validatePack(pack: PackManifest, allowlist: Allowlist = {}): string[] {
   const problems: string[] = [];
   const topicIds = new Set<string>();
@@ -86,17 +125,9 @@ export function validatePack(pack: PackManifest, allowlist: Allowlist = {}): str
     if (!(TYPES as readonly string[]).includes(e.type)) problems.push(`${at}: unknown type "${e.type}"`);
     if (e.core !== undefined && typeof e.core !== 'boolean') problems.push(`${at}: core must be true or absent`);
     used.add(e.topic);
-    const hanCount = Array.from(e.zh).filter((c) => HAN.test(c)).length;
-    const stray = Array.from(e.zh).filter((c) => !HAN.test(c) && !/[\p{P}\s]/u.test(c));
-    if (hanCount === 0) { problems.push(`${at}: zh has no Chinese characters`); continue; }
-    if (stray.length) { problems.push(`${at}: zh has characters other than Chinese and punctuation: ${stray.join('')}`); continue; }
-    if (syllableCount(e.pinyin) !== hanCount) { problems.push(`${at}: pinyin has ${syllableCount(e.pinyin)} syllables for ${hanCount} characters`); continue; }
-    const problem = pinyinProblem(e.zh, e.pinyin);
-    if (problem && allowlist[e.id] !== referenceSyllables(e.zh).join(' ')) {
-      problems.push(`${at}: ${e.zh} "${e.pinyin}" disagrees with pinyin-pro "${referenceSyllables(e.zh).join(' ')}" (${problem})`);
-    }
-    if (!problem && allowlist[e.id] !== undefined) problems.push(`${at}: allowlisted but pinyin-pro now agrees; remove it from the allowlist`);
+    checkChinese(at, e, allowlist, problems);
   }
+  for (const c of pack.conversations ?? []) checkConversation(c, topicIds, used, seen, allowlist, problems);
   for (const id of Object.keys(allowlist)) if (!seen.has(id)) problems.push(`allowlist names unknown entry "${id}"`);
   for (const id of topicIds) if (!used.has(id)) problems.push(`topic "${id}" has no entries`);
   return problems;

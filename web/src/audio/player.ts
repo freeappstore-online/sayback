@@ -1,4 +1,4 @@
-import type { Entry } from '../data/packLoader'; import { planSteps, presets, type Side, type Step } from './pattern'; import { clipsFor, type ClipSource, type Lang, type SetTakes } from './clips';
+import type { Playable } from '../data/packLoader'; import { planSteps, presets, type Side, type Step } from './pattern'; import { clipsFor, type ClipSource, type Lang, type SetTakes } from './clips';
 export type Options = { reverse: boolean; /** The pattern to play (sayback#13); the listen-and-repeat preset when not given. */ steps?: Step[]; /** Called after a practice pause; `last` when no clip or pause follows. */ onPracticeEnd?: (last: boolean) => void; /** Playback speed of the source and target recordings, 1 is normal. */ rates?: Record<Side, number>; thinkingPauseMs: number; practicePauseMs: number; /** Silence after the practice pause, read when it starts so the app can skip it before the last phrase. */ delayMs?: () => number; onState?: (state: string) => void; onSource?: (source: ClipSource) => void; /** Read after the practice pause: true to emit `practiced` and wait for the app (a spoken command) instead of the delay and `ended`. */ awaitCommand?: () => boolean };
 export class Player extends EventTarget {
  takes: SetTakes = new Map();
@@ -32,7 +32,7 @@ export class Player extends EventTarget {
   if (token !== this.generation) return;
   await new Promise<void>((resolve) => { this.wake = resolve; this.waiting = true; this.startTimer(); });
  }
- private async play(entry: Entry, lang: 'en' | 'zh', token: number, onSource?: (source: ClipSource) => void) {
+ private async play(entry: Playable, lang: 'en' | 'zh', token: number, onSource?: (source: ClipSource) => void) {
   await this.ready();
   if (token !== this.generation) return;
   // Best platform model first, then lower ones, then the bundled file; a recording that is missing or unreachable falls through (sayback#25).
@@ -65,7 +65,7 @@ export class Player extends EventTarget {
   this.speaking = false;
   this.wake = undefined;
  }
- private async playUrl(url: string, entry: Entry, lang: 'en' | 'zh', token: number) {
+ private async playUrl(url: string, entry: Playable, lang: 'en' | 'zh', token: number) {
   const audio = (this.audio ??= new Audio());
   await new Promise<void>((resolve, reject) => {
    audio.onended = () => resolve();
@@ -85,7 +85,7 @@ export class Player extends EventTarget {
   this.clip = false;
   this.wake = undefined;
  }
- async playSequence(entry: Entry, o: Options) {
+ async playSequence(entry: Playable, o: Options) {
   const token = ++this.generation;
   this.paused = false;
   this.emit('playing');

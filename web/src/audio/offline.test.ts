@@ -1,4 +1,5 @@
 import { expect, test, vi } from 'vitest';
+import { loadPack } from '../data/packLoader';
 import { countSaved, downloadAll, wantedClips, BUNDLED_CACHE, COMMUNITY_CACHE } from './offline';
 
 const entries = [
@@ -23,6 +24,14 @@ test('wants the platform recording where there is one, else the bundled one', ()
     { url: '/audio/en-zh-v1/b-en.m4a', cache: BUNDLED_CACHE },
     { url: '/audio/en-zh-v1/b-zh.m4a', cache: BUNDLED_CACHE },
   ]);
+});
+
+test('wants a conversation line only once the platform has recorded it', () => {
+  const [line] = loadPack().conversations[0].lines;
+  const lines = [{ id: line.id, en: line.en, zh: line.zh, pinyin: line.pinyin }];
+  expect(wantedClips(new Map(), lines)).toEqual([]);
+  expect(wantedClips(new Map([['zh-kokoro-yunxi', new Map([[`${line.id}-zh`, 'https://api.test/line?v=1']])]]), lines))
+    .toEqual([{ url: 'https://api.test/line?v=1', cache: COMMUNITY_CACHE }]);
 });
 
 test('downloads only what is not saved, counts failures, and reports progress', async () => {

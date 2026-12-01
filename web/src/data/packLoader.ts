@@ -5,8 +5,18 @@ export const TYPES = ['phrase', 'word'] as const;
 export const MY_ID_PREFIX = 'own_';
 export const MY_TOPIC = 'my-phrases';
 export const isOwnId = (id: string) => id.startsWith(MY_ID_PREFIX);
+export const SPEAKERS: string[] = ['A', 'B'];
 export type Topic = { id: string; label: string };
 /** `core` entries ship precached with the app; the rest are fetched on demand or by "Download all for offline". */
 export type Entry = { id: string; en: string; zh: string; pinyin: string; topic: string; difficulty: string; type: string; core?: boolean };
-export type PackManifest = { id: string; version: number; languages: string[]; topics: Topic[]; entries: Entry[] };
+/** One line of a conversation (sayback#22): its id names the platform recordings like an entry's does; there is no bundled file. */
+export type Line = { id: string; speaker: string; en: string; zh: string; pinyin: string };
+export type Conversation = { id: string; title: string; topic: string; difficulty: string; lines: Line[] };
+/** What the player and the card need: an entry, a line, or anything shaped like them. */
+export type Playable = Pick<Entry, 'id' | 'en' | 'zh' | 'pinyin'> & { speaker?: string };
+export type PackManifest = { id: string; version: number; languages: string[]; topics: Topic[]; entries: Entry[]; conversations: Conversation[] };
 export function loadPack(): PackManifest { return data as PackManifest; }
+/** Every line of every conversation, in pack order. */
+export const conversationLines = (pack: PackManifest = loadPack()): Line[] => pack.conversations.flatMap((c) => c.lines);
+/** The entry or line with this id. */
+export const findPlayable = (id: string, pack: PackManifest = loadPack()): Playable | undefined => pack.entries.find((e) => e.id === id) ?? conversationLines(pack).find((l) => l.id === id);

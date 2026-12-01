@@ -1,6 +1,6 @@
 import config from './config.json';
 import { clipKey } from './phraseJobs.mjs';
-import { isOwnId, loadPack } from '../data/packLoader';
+import { conversationLines, isOwnId, loadPack } from '../data/packLoader';
 
 export type Lang = 'en' | 'zh';
 /** One platform job set (docs/audio-generation.md). Within a language, `config.sets` lists them best first. */
@@ -17,6 +17,8 @@ export type SetTakes = Map<string, Takes>;
 export const API = 'https://api.freeappstore.online';
 const APP = 'sayback';
 const SETS: AudioSet[] = config.sets;
+/** Ids of the conversation lines: only the platform records them. */
+const lineIds = new Set(conversationLines().map((l) => l.id));
 
 /** The bundled recording. The one place that names the bundled folder and file format. */
 export function bundledUrl(id: string, lang: Lang): string {
@@ -36,7 +38,8 @@ export function clipsFor(id: string, lang: Lang, takes: SetTakes, sets: AudioSet
     const url = set.language === lang ? takes.get(set.id)?.get(key) : undefined;
     return url ? [{ url, kind: 'platform', label: `${set.label} (platform)` }] : [];
   });
-  return [...platform, { url: bundledUrl(id, lang), kind: 'bundled', label: 'bundled recording' }];
+  // Conversation lines (sayback#22) have no bundled file: asking for one would be a 404.
+  return lineIds.has(id) ? platform : [...platform, { url: bundledUrl(id, lang), kind: 'bundled', label: 'bundled recording' }];
 }
 
 /** Manifest URL of each set that has a platform set id. */

@@ -15,7 +15,7 @@ Sayback uses it.
    language, formats: ['audio/mp4'], maxBytes, replicas }`. The model, version, voice and language must be in the
    platform's approved catalogue (`GET https://api.freeappstore.online/v1/generation/models`); anything else is `400`.
 2. **Jobs.** One job per recording: `{ key, input: { text } }`, at most 500 per request. Sayback's key is
-   `<entry id>-<lang>` (`hello-zh`), built by `web/src/audio/phraseJobs.mjs`. Re-sending a key with the same text is a
+   `<entry or conversation line id>-<lang>` (`hello-zh`, `doctor-1-zh`), built by `web/src/audio/phraseJobs.mjs`. Re-sending a key with the same text is a
    no-op, so queueing is idempotent. The same key with *different* text is `409`: changed wording needs a new key, or
    the owner withdraws the old artifact.
 3. **Generation.** Signed-in contributors' devices claim open jobs and render them with the set's exact model: the
@@ -54,7 +54,7 @@ Run the **Community generation jobs** workflow (GitHub → Actions → `Communit
 `https://api.freeappstore.online`, accepted only from `main` of the repository the app is pinned to). It:
 
 - creates the sets in `config.json` that have no `communitySet` yet, commits their ids and starts a deploy;
-- queues one job per pack entry and language (existing jobs are left as they are).
+- queues one job per pack entry or conversation line and language (existing jobs are left as they are).
 
 Tick `dry_run` to list the jobs without calling the platform; locally, `node scripts/community.mjs --dry-run` does the
 same. Nothing else is needed to request audio. Run it after every pack change that adds or rewords text.

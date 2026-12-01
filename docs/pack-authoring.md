@@ -90,6 +90,33 @@ Watch the polyphonic characters in particular: 行 (xíng/háng), 长 (cháng/zh
 地 (de/dì), 还 (hái/huán), 都 (dōu/dū), 便 (biàn/pián), 重 (zhòng/chóng), 觉 (jué/jiào), 乐 (lè/yuè), 好 (hǎo/hào),
 会 (huì/kuài), 差 (chà/chā/chāi), 假 (jiǎ/jià), 着 (zhe/zháo), 处 (chù/chǔ), 空 (kōng/kòng), 待 (dài/dāi), 教 (jiāo/jiào).
 
+## Conversations
+
+`conversations` in the same pack file is a list of short everyday dialogs, practised from the **Conversations** choice
+at the top of the practice screen (Profile > Start with sets which of the two opens). Picking a dialog queues its lines
+in order (never shuffled); each line is played with the current pattern, speeds, hands-free and pronunciation check, and
+the card shows who speaks.
+
+```json
+{ "id": "doctor", "title": "At the doctor", "topic": "health", "difficulty": "intermediate",
+  "lines": [ { "id": "doctor-1", "speaker": "A", "en": "Where do you feel unwell?", "zh": "你哪里不舒服？",
+               "pinyin": "nǐ nǎli bù shūfu?" }, ... ] }
+```
+
+- **Dialog**: `id` kebab-case; `title` in English (shown in the picker); `topic` and `difficulty` as for entries (they
+  drive the Topic and Difficulty filters; the Type filter does not apply). Write 6 to 8 lines, mostly beginner or
+  intermediate, one situation, original wording (no textbook dialogues), both speakers `A` and `B` in turn.
+- **Line**: `id` is `<dialog id>-<n>` and follows the entry id rules: kebab-case, **never changed or reused**, and
+  unique across all entries and lines, because it is the platform job key (`doctor-1-en`, `doctor-1-zh`). `speaker` is
+  `A` or `B`; `en`, `zh` and `pinyin` follow the entry rules above (full-width Chinese punctuation, Chinese characters
+  only, tone-marked pinyin by the same conventions) and are checked against pinyin-pro by the same test, including the
+  allowlist, which is keyed by line id.
+- Lines have **no bundled recording** (`clipsFor` does not ask for one). Until the platform has generated them they play
+  the browser's voice. Job building (`packJobs` in `web/src/audio/phraseJobs.mjs`, used by `scripts/community.mjs`)
+  queues every line like an entry, in every set of `web/src/audio/config.json`. Run the **Community generation jobs**
+  workflow after adding or rewording lines (changed text needs a new line id, as for entries).
+- Both speakers use the language's single voice per set for now; a second voice for B needs its own set of jobs.
+
 ## Adding a batch
 
 1. Append entries to `entries` in the pack (new topics go in `topics`, in the order you want them shown). Keep the

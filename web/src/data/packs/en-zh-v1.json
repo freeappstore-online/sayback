@@ -11684,5 +11684,761 @@
       "difficulty": "advanced",
       "type": "phrase"
     }
+  ],
+  "conversations": [
+    {
+      "id": "neighbour",
+      "title": "Meeting a neighbour",
+      "topic": "greetings",
+      "difficulty": "beginner",
+      "lines": [
+        {
+          "id": "neighbour-1",
+          "speaker": "A",
+          "en": "Hello, I am your new neighbour",
+          "zh": "你好，我是新搬来的邻居。",
+          "pinyin": "nǐ hǎo, wǒ shì xīn bānlái de línjū."
+        },
+        {
+          "id": "neighbour-2",
+          "speaker": "B",
+          "en": "Welcome! My surname is Wang",
+          "zh": "欢迎欢迎！我姓王。",
+          "pinyin": "huānyíng huānyíng! wǒ xìng Wáng."
+        },
+        {
+          "id": "neighbour-3",
+          "speaker": "A",
+          "en": "Hello, Mr Wang. My surname is Li",
+          "zh": "王先生，你好。我姓李。",
+          "pinyin": "Wáng xiānsheng, nǐ hǎo. wǒ xìng Lǐ."
+        },
+        {
+          "id": "neighbour-4",
+          "speaker": "B",
+          "en": "Do you live alone?",
+          "zh": "你一个人住吗？",
+          "pinyin": "nǐ yí ge rén zhù ma?"
+        },
+        {
+          "id": "neighbour-5",
+          "speaker": "A",
+          "en": "No, I live with my wife",
+          "zh": "不，我和妻子一起住。",
+          "pinyin": "bù, wǒ hé qīzi yìqǐ zhù."
+        },
+        {
+          "id": "neighbour-6",
+          "speaker": "B",
+          "en": "Great, let us chat more from now on",
+          "zh": "太好了，以后我们多聊聊。",
+          "pinyin": "tài hǎo le, yǐhòu wǒmen duō liáoliao."
+        },
+        {
+          "id": "neighbour-7",
+          "speaker": "A",
+          "en": "Sure, tell me if you need anything",
+          "zh": "好的，有事请告诉我。",
+          "pinyin": "hǎo de, yǒu shì qǐng gàosu wǒ."
+        },
+        {
+          "id": "neighbour-8",
+          "speaker": "B",
+          "en": "Thank you, goodbye!",
+          "zh": "谢谢，再见！",
+          "pinyin": "xièxie, zàijiàn!"
+        }
+      ]
+    },
+    {
+      "id": "noodles",
+      "title": "Ordering noodles",
+      "topic": "restaurant",
+      "difficulty": "beginner",
+      "lines": [
+        {
+          "id": "noodles-1",
+          "speaker": "A",
+          "en": "Hello, how many people?",
+          "zh": "你好，几位？",
+          "pinyin": "nǐ hǎo, jǐ wèi?"
+        },
+        {
+          "id": "noodles-2",
+          "speaker": "B",
+          "en": "Two. Do you have a menu?",
+          "zh": "两位。有菜单吗？",
+          "pinyin": "liǎng wèi. yǒu càidān ma?"
+        },
+        {
+          "id": "noodles-3",
+          "speaker": "A",
+          "en": "Yes, here you are. What would you like to eat?",
+          "zh": "有，请看。想吃什么？",
+          "pinyin": "yǒu, qǐng kàn. xiǎng chī shénme?"
+        },
+        {
+          "id": "noodles-4",
+          "speaker": "B",
+          "en": "I would like a bowl of beef noodles and a cup of tea",
+          "zh": "我要一碗牛肉面，还要一杯茶。",
+          "pinyin": "wǒ yào yì wǎn niúròu miàn, hái yào yì bēi chá."
+        },
+        {
+          "id": "noodles-5",
+          "speaker": "A",
+          "en": "Do you want it spicy?",
+          "zh": "要辣的吗？",
+          "pinyin": "yào là de ma?"
+        },
+        {
+          "id": "noodles-6",
+          "speaker": "B",
+          "en": "Not too spicy, thank you",
+          "zh": "不要太辣，谢谢。",
+          "pinyin": "bú yào tài là, xièxie."
+        },
+        {
+          "id": "noodles-7",
+          "speaker": "A",
+          "en": "All right, please wait a moment",
+          "zh": "好的，请稍等。",
+          "pinyin": "hǎo de, qǐng shāo děng."
+        }
+      ]
+    },
+    {
+      "id": "the-way",
+      "title": "Asking the way",
+      "topic": "directions",
+      "difficulty": "beginner",
+      "lines": [
+        {
+          "id": "the-way-1",
+          "speaker": "A",
+          "en": "Excuse me, where is the subway station?",
+          "zh": "请问，地铁站在哪里？",
+          "pinyin": "qǐngwèn, dìtiězhàn zài nǎli?"
+        },
+        {
+          "id": "the-way-2",
+          "speaker": "B",
+          "en": "Go straight ahead and turn left at the traffic light",
+          "zh": "一直往前走，到红绿灯向左拐。",
+          "pinyin": "yìzhí wǎng qián zǒu, dào hónglǜdēng xiàng zuǒ guǎi."
+        },
+        {
+          "id": "the-way-3",
+          "speaker": "A",
+          "en": "Is it far?",
+          "zh": "远不远？",
+          "pinyin": "yuǎn bu yuǎn?"
+        },
+        {
+          "id": "the-way-4",
+          "speaker": "B",
+          "en": "Not far, about five minutes on foot",
+          "zh": "不远，走路大概五分钟。",
+          "pinyin": "bù yuǎn, zǒulù dàgài wǔ fēnzhōng."
+        },
+        {
+          "id": "the-way-5",
+          "speaker": "A",
+          "en": "Is there a bank next to the station?",
+          "zh": "地铁站旁边有银行吗？",
+          "pinyin": "dìtiězhàn pángbiān yǒu yínháng ma?"
+        },
+        {
+          "id": "the-way-6",
+          "speaker": "B",
+          "en": "Yes, it is just on the right side of the road",
+          "zh": "有，就在路的右边。",
+          "pinyin": "yǒu, jiù zài lù de yòubian."
+        },
+        {
+          "id": "the-way-7",
+          "speaker": "A",
+          "en": "Thank you so much!",
+          "zh": "太谢谢你了！",
+          "pinyin": "tài xièxie nǐ le!"
+        },
+        {
+          "id": "the-way-8",
+          "speaker": "B",
+          "en": "You are welcome",
+          "zh": "不客气。",
+          "pinyin": "bú kèqi."
+        }
+      ]
+    },
+    {
+      "id": "doctor",
+      "title": "At the doctor",
+      "topic": "health",
+      "difficulty": "intermediate",
+      "lines": [
+        {
+          "id": "doctor-1",
+          "speaker": "A",
+          "en": "Where do you feel unwell?",
+          "zh": "你哪里不舒服？",
+          "pinyin": "nǐ nǎli bù shūfu?"
+        },
+        {
+          "id": "doctor-2",
+          "speaker": "B",
+          "en": "I have a headache and a slight fever",
+          "zh": "我头疼，还有点发烧。",
+          "pinyin": "wǒ tóu téng, hái yǒudiǎn fāshāo."
+        },
+        {
+          "id": "doctor-3",
+          "speaker": "A",
+          "en": "When did it start?",
+          "zh": "从什么时候开始的？",
+          "pinyin": "cóng shénme shíhou kāishǐ de?"
+        },
+        {
+          "id": "doctor-4",
+          "speaker": "B",
+          "en": "It started last night",
+          "zh": "从昨天晚上开始的。",
+          "pinyin": "cóng zuótiān wǎnshang kāishǐ de."
+        },
+        {
+          "id": "doctor-5",
+          "speaker": "A",
+          "en": "Do you have a cough?",
+          "zh": "你咳嗽吗？",
+          "pinyin": "nǐ késou ma?"
+        },
+        {
+          "id": "doctor-6",
+          "speaker": "B",
+          "en": "No cough, but my throat hurts a lot",
+          "zh": "不咳嗽，但是喉咙很痛。",
+          "pinyin": "bù késou, dànshì hóulóng hěn tòng."
+        },
+        {
+          "id": "doctor-7",
+          "speaker": "A",
+          "en": "I will prescribe some medicine. Drink plenty of water and rest more",
+          "zh": "我给你开一些药，多喝水，多休息。",
+          "pinyin": "wǒ gěi nǐ kāi yìxiē yào, duō hē shuǐ, duō xiūxi."
+        },
+        {
+          "id": "doctor-8",
+          "speaker": "B",
+          "en": "Thank you, doctor",
+          "zh": "谢谢医生。",
+          "pinyin": "xièxie yīshēng."
+        }
+      ]
+    },
+    {
+      "id": "shopping",
+      "title": "Shopping for clothes",
+      "topic": "shopping",
+      "difficulty": "beginner",
+      "lines": [
+        {
+          "id": "shopping-1",
+          "speaker": "A",
+          "en": "How much is this piece of clothing?",
+          "zh": "这件衣服多少钱？",
+          "pinyin": "zhè jiàn yīfu duōshao qián?"
+        },
+        {
+          "id": "shopping-2",
+          "speaker": "B",
+          "en": "Two hundred yuan",
+          "zh": "两百块。",
+          "pinyin": "liǎng bǎi kuài."
+        },
+        {
+          "id": "shopping-3",
+          "speaker": "A",
+          "en": "That is too expensive. Can you make it a bit cheaper?",
+          "zh": "太贵了，便宜一点可以吗？",
+          "pinyin": "tài guì le, piányi yìdiǎn kěyǐ ma?"
+        },
+        {
+          "id": "shopping-4",
+          "speaker": "B",
+          "en": "One hundred and fifty yuan, how about that?",
+          "zh": "一百五十块，怎么样？",
+          "pinyin": "yì bǎi wǔshí kuài, zěnmeyàng?"
+        },
+        {
+          "id": "shopping-5",
+          "speaker": "A",
+          "en": "All right, do you have a bigger one?",
+          "zh": "好，有大一点的吗？",
+          "pinyin": "hǎo, yǒu dà yìdiǎn de ma?"
+        },
+        {
+          "id": "shopping-6",
+          "speaker": "B",
+          "en": "Yes, you can try it on",
+          "zh": "有，你可以试一下。",
+          "pinyin": "yǒu, nǐ kěyǐ shì yíxià."
+        },
+        {
+          "id": "shopping-7",
+          "speaker": "A",
+          "en": "Where is the fitting room?",
+          "zh": "试衣间在哪里？",
+          "pinyin": "shìyījiān zài nǎli?"
+        },
+        {
+          "id": "shopping-8",
+          "speaker": "B",
+          "en": "Over there",
+          "zh": "在那边。",
+          "pinyin": "zài nàbiān."
+        }
+      ]
+    },
+    {
+      "id": "taxi",
+      "title": "In a taxi",
+      "topic": "transport",
+      "difficulty": "intermediate",
+      "lines": [
+        {
+          "id": "taxi-1",
+          "speaker": "A",
+          "en": "Driver, how much is it to the airport?",
+          "zh": "师傅，去机场多少钱？",
+          "pinyin": "shīfu, qù jīchǎng duōshao qián?"
+        },
+        {
+          "id": "taxi-2",
+          "speaker": "B",
+          "en": "About one hundred yuan, if there is no traffic jam on the way",
+          "zh": "大概一百块，路上不堵车的话。",
+          "pinyin": "dàgài yì bǎi kuài, lùshang bù dǔchē dehuà."
+        },
+        {
+          "id": "taxi-3",
+          "speaker": "A",
+          "en": "Please be a little quicker, my flight takes off at nine",
+          "zh": "请快一点，我的飞机九点起飞。",
+          "pinyin": "qǐng kuài yìdiǎn, wǒ de fēijī jiǔ diǎn qǐfēi."
+        },
+        {
+          "id": "taxi-4",
+          "speaker": "B",
+          "en": "Do not worry, we will arrive on time",
+          "zh": "别担心，我们会准时到的。",
+          "pinyin": "bié dānxīn, wǒmen huì zhǔnshí dào de."
+        },
+        {
+          "id": "taxi-5",
+          "speaker": "A",
+          "en": "Could you stop here?",
+          "zh": "可以在这里停吗？",
+          "pinyin": "kěyǐ zài zhèlǐ tíng ma?"
+        },
+        {
+          "id": "taxi-6",
+          "speaker": "B",
+          "en": "All right, one hundred and five yuan in total",
+          "zh": "好的，一共一百零五块。",
+          "pinyin": "hǎo de, yígòng yì bǎi líng wǔ kuài."
+        },
+        {
+          "id": "taxi-7",
+          "speaker": "A",
+          "en": "Here is the money, keep the change",
+          "zh": "给你钱，不用找了。",
+          "pinyin": "gěi nǐ qián, bú yòng zhǎo le."
+        }
+      ]
+    },
+    {
+      "id": "check-in",
+      "title": "Hotel check-in",
+      "topic": "hotel",
+      "difficulty": "intermediate",
+      "lines": [
+        {
+          "id": "check-in-1",
+          "speaker": "A",
+          "en": "Hello, I would like to check in",
+          "zh": "你好，我想办理入住。",
+          "pinyin": "nǐ hǎo, wǒ xiǎng bànlǐ rùzhù."
+        },
+        {
+          "id": "check-in-2",
+          "speaker": "B",
+          "en": "Do you have a reservation?",
+          "zh": "请问您有预订吗？",
+          "pinyin": "qǐngwèn nín yǒu yùdìng ma?"
+        },
+        {
+          "id": "check-in-3",
+          "speaker": "A",
+          "en": "Yes, I booked a double room for three nights",
+          "zh": "有，我订了一个双人房，住三晚。",
+          "pinyin": "yǒu, wǒ dìng le yí ge shuāngrénfáng, zhù sān wǎn."
+        },
+        {
+          "id": "check-in-4",
+          "speaker": "B",
+          "en": "Please show me your passport",
+          "zh": "请给我看一下您的护照。",
+          "pinyin": "qǐng gěi wǒ kàn yíxià nín de hùzhào."
+        },
+        {
+          "id": "check-in-5",
+          "speaker": "A",
+          "en": "Here you are. What time does breakfast start?",
+          "zh": "给你。早餐几点开始？",
+          "pinyin": "gěi nǐ. zǎocān jǐ diǎn kāishǐ?"
+        },
+        {
+          "id": "check-in-6",
+          "speaker": "B",
+          "en": "Breakfast is from seven to ten, on the second floor",
+          "zh": "早餐从七点到十点，在二楼。",
+          "pinyin": "zǎocān cóng qī diǎn dào shí diǎn, zài èr lóu."
+        },
+        {
+          "id": "check-in-7",
+          "speaker": "A",
+          "en": "Is there Wi-Fi in the room?",
+          "zh": "房间里有无线网络吗？",
+          "pinyin": "fángjiān lǐ yǒu wúxiàn wǎngluò ma?"
+        },
+        {
+          "id": "check-in-8",
+          "speaker": "B",
+          "en": "Yes, the password is on the room card",
+          "zh": "有，密码在房卡上。",
+          "pinyin": "yǒu, mìmǎ zài fángkǎ shàng."
+        }
+      ]
+    },
+    {
+      "id": "weekend",
+      "title": "Weekend plans",
+      "topic": "hobbies",
+      "difficulty": "intermediate",
+      "lines": [
+        {
+          "id": "weekend-1",
+          "speaker": "A",
+          "en": "Are you free this weekend?",
+          "zh": "周末你有空吗？",
+          "pinyin": "zhōumò nǐ yǒu kòng ma?"
+        },
+        {
+          "id": "weekend-2",
+          "speaker": "B",
+          "en": "Yes, what do you have in mind?",
+          "zh": "有啊，你有什么打算？",
+          "pinyin": "yǒu a, nǐ yǒu shénme dǎsuàn?"
+        },
+        {
+          "id": "weekend-3",
+          "speaker": "A",
+          "en": "I want to go hiking. Would you like to come along?",
+          "zh": "我想去爬山，你想一起去吗？",
+          "pinyin": "wǒ xiǎng qù pá shān, nǐ xiǎng yìqǐ qù ma?"
+        },
+        {
+          "id": "weekend-4",
+          "speaker": "B",
+          "en": "Good idea! How is the weather?",
+          "zh": "好主意！天气怎么样？",
+          "pinyin": "hǎo zhǔyi! tiānqì zěnmeyàng?"
+        },
+        {
+          "id": "weekend-5",
+          "speaker": "A",
+          "en": "It should be sunny on Saturday",
+          "zh": "周六应该是晴天。",
+          "pinyin": "zhōuliù yīnggāi shì qíngtiān."
+        },
+        {
+          "id": "weekend-6",
+          "speaker": "B",
+          "en": "Then what time shall we meet?",
+          "zh": "那我们几点见面？",
+          "pinyin": "nà wǒmen jǐ diǎn jiànmiàn?"
+        },
+        {
+          "id": "weekend-7",
+          "speaker": "A",
+          "en": "At eight in the morning, at the entrance of the subway station",
+          "zh": "早上八点，在地铁站门口。",
+          "pinyin": "zǎoshang bā diǎn, zài dìtiězhàn ménkǒu."
+        },
+        {
+          "id": "weekend-8",
+          "speaker": "B",
+          "en": "OK, I will bring water and snacks",
+          "zh": "好，我带水和零食。",
+          "pinyin": "hǎo, wǒ dài shuǐ hé língshí."
+        }
+      ]
+    },
+    {
+      "id": "phone-call",
+      "title": "On the phone",
+      "topic": "technology",
+      "difficulty": "intermediate",
+      "lines": [
+        {
+          "id": "phone-call-1",
+          "speaker": "A",
+          "en": "Hello, is Manager Li there, please?",
+          "zh": "喂，你好，请问李经理在吗？",
+          "pinyin": "wèi, nǐ hǎo, qǐngwèn Lǐ jīnglǐ zài ma?"
+        },
+        {
+          "id": "phone-call-2",
+          "speaker": "B",
+          "en": "He is not here right now. Would you like to leave a message?",
+          "zh": "他现在不在，你要留言吗？",
+          "pinyin": "tā xiànzài bú zài, nǐ yào liúyán ma?"
+        },
+        {
+          "id": "phone-call-3",
+          "speaker": "A",
+          "en": "Please tell him I will call again this afternoon",
+          "zh": "请告诉他，我下午再打电话。",
+          "pinyin": "qǐng gàosu tā, wǒ xiàwǔ zài dǎ diànhuà."
+        },
+        {
+          "id": "phone-call-4",
+          "speaker": "B",
+          "en": "Sure, may I ask who is calling?",
+          "zh": "可以，请问你是哪位？",
+          "pinyin": "kěyǐ, qǐngwèn nǐ shì nǎ wèi?"
+        },
+        {
+          "id": "phone-call-5",
+          "speaker": "A",
+          "en": "My surname is Chen, I am his colleague",
+          "zh": "我姓陈，是他的同事。",
+          "pinyin": "wǒ xìng Chén, shì tā de tóngshì."
+        },
+        {
+          "id": "phone-call-6",
+          "speaker": "B",
+          "en": "Ms Chen, I have noted it down",
+          "zh": "陈小姐，我记下了。",
+          "pinyin": "Chén xiǎojiě, wǒ jì xià le."
+        },
+        {
+          "id": "phone-call-7",
+          "speaker": "A",
+          "en": "Thank you, sorry to trouble you",
+          "zh": "谢谢，麻烦你了。",
+          "pinyin": "xièxie, máfan nǐ le."
+        },
+        {
+          "id": "phone-call-8",
+          "speaker": "B",
+          "en": "You are welcome, goodbye",
+          "zh": "不客气，再见。",
+          "pinyin": "bú kèqi, zàijiàn."
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "title": "At the office",
+      "topic": "work",
+      "difficulty": "intermediate",
+      "lines": [
+        {
+          "id": "office-1",
+          "speaker": "A",
+          "en": "Good morning, what time does the meeting start today?",
+          "zh": "早上好，今天的会议几点开始？",
+          "pinyin": "zǎoshang hǎo, jīntiān de huìyì jǐ diǎn kāishǐ?"
+        },
+        {
+          "id": "office-2",
+          "speaker": "B",
+          "en": "It starts at ten, in the meeting room on the third floor",
+          "zh": "十点开始，在三楼会议室。",
+          "pinyin": "shí diǎn kāishǐ, zài sān lóu huìyìshì."
+        },
+        {
+          "id": "office-3",
+          "speaker": "A",
+          "en": "I have not finished the report yet",
+          "zh": "我还没有做完报告。",
+          "pinyin": "wǒ hái méiyǒu zuò wán bàogào."
+        },
+        {
+          "id": "office-4",
+          "speaker": "B",
+          "en": "No problem, you still have half an hour",
+          "zh": "没关系，你还有半个小时。",
+          "pinyin": "méi guānxi, nǐ hái yǒu bàn ge xiǎoshí."
+        },
+        {
+          "id": "office-5",
+          "speaker": "A",
+          "en": "Could you print a copy for me?",
+          "zh": "可以请你帮我打印一份吗？",
+          "pinyin": "kěyǐ qǐng nǐ bāng wǒ dǎyìn yí fèn ma?"
+        },
+        {
+          "id": "office-6",
+          "speaker": "B",
+          "en": "Of course, I will go right now",
+          "zh": "当然可以，我现在就去。",
+          "pinyin": "dāngrán kěyǐ, wǒ xiànzài jiù qù."
+        },
+        {
+          "id": "office-7",
+          "speaker": "A",
+          "en": "Thank you, you have been a great help",
+          "zh": "谢谢，你帮了我大忙。",
+          "pinyin": "xièxie, nǐ bāng le wǒ dà máng."
+        },
+        {
+          "id": "office-8",
+          "speaker": "B",
+          "en": "It was nothing, see you in the meeting room",
+          "zh": "小事，会议室见。",
+          "pinyin": "xiǎoshì, huìyìshì jiàn."
+        }
+      ]
+    },
+    {
+      "id": "weather-chat",
+      "title": "Weather and hometowns",
+      "topic": "weather",
+      "difficulty": "beginner",
+      "lines": [
+        {
+          "id": "weather-chat-1",
+          "speaker": "A",
+          "en": "The weather is really nice today!",
+          "zh": "今天天气真好！",
+          "pinyin": "jīntiān tiānqì zhēn hǎo!"
+        },
+        {
+          "id": "weather-chat-2",
+          "speaker": "B",
+          "en": "Yes, it rained all day yesterday",
+          "zh": "是啊，昨天一直下雨。",
+          "pinyin": "shì a, zuótiān yìzhí xià yǔ."
+        },
+        {
+          "id": "weather-chat-3",
+          "speaker": "A",
+          "en": "Do you like rainy days?",
+          "zh": "你喜欢下雨天吗？",
+          "pinyin": "nǐ xǐhuan xià yǔ tiān ma?"
+        },
+        {
+          "id": "weather-chat-4",
+          "speaker": "B",
+          "en": "Not really, I prefer sunny days",
+          "zh": "不太喜欢，我更喜欢晴天。",
+          "pinyin": "bú tài xǐhuan, wǒ gèng xǐhuan qíngtiān."
+        },
+        {
+          "id": "weather-chat-5",
+          "speaker": "A",
+          "en": "Where are you from?",
+          "zh": "你是哪里人？",
+          "pinyin": "nǐ shì nǎli rén?"
+        },
+        {
+          "id": "weather-chat-6",
+          "speaker": "B",
+          "en": "I am from Shanghai. And you?",
+          "zh": "我是上海人。你呢？",
+          "pinyin": "wǒ shì Shànghǎi rén. nǐ ne?"
+        },
+        {
+          "id": "weather-chat-7",
+          "speaker": "A",
+          "en": "I am from Chengdu, the food there is very spicy",
+          "zh": "我是成都人，那里的菜很辣。",
+          "pinyin": "wǒ shì Chéngdū rén, nàlǐ de cài hěn là."
+        },
+        {
+          "id": "weather-chat-8",
+          "speaker": "B",
+          "en": "I like spicy food, next time I want to go and try it",
+          "zh": "我喜欢吃辣，下次想去尝尝。",
+          "pinyin": "wǒ xǐhuan chī là, xiàcì xiǎng qù chángchang."
+        }
+      ]
+    },
+    {
+      "id": "train-ticket",
+      "title": "Buying train tickets",
+      "topic": "travel",
+      "difficulty": "intermediate",
+      "lines": [
+        {
+          "id": "train-ticket-1",
+          "speaker": "A",
+          "en": "Hello, I would like to buy two train tickets to Beijing",
+          "zh": "你好，我想买两张去北京的火车票。",
+          "pinyin": "nǐ hǎo, wǒ xiǎng mǎi liǎng zhāng qù Běijīng de huǒchēpiào."
+        },
+        {
+          "id": "train-ticket-2",
+          "speaker": "B",
+          "en": "Which day would you like to travel?",
+          "zh": "请问您想坐哪一天的？",
+          "pinyin": "qǐngwèn nín xiǎng zuò nǎ yì tiān de?"
+        },
+        {
+          "id": "train-ticket-3",
+          "speaker": "A",
+          "en": "Tomorrow morning. Is there a high-speed train?",
+          "zh": "明天上午，有高铁吗？",
+          "pinyin": "míngtiān shàngwǔ, yǒu gāotiě ma?"
+        },
+        {
+          "id": "train-ticket-4",
+          "speaker": "B",
+          "en": "Yes, there are still tickets for the half past nine one",
+          "zh": "有，九点半的还有票。",
+          "pinyin": "yǒu, jiǔ diǎn bàn de hái yǒu piào."
+        },
+        {
+          "id": "train-ticket-5",
+          "speaker": "A",
+          "en": "OK, second class please. How much is it?",
+          "zh": "好，要二等座。多少钱？",
+          "pinyin": "hǎo, yào èr děng zuò. duōshao qián?"
+        },
+        {
+          "id": "train-ticket-6",
+          "speaker": "B",
+          "en": "Two tickets are six hundred yuan in total, please give me your ID card",
+          "zh": "两张一共六百块，请给我身份证。",
+          "pinyin": "liǎng zhāng yígòng liù bǎi kuài, qǐng gěi wǒ shēnfènzhèng."
+        },
+        {
+          "id": "train-ticket-7",
+          "speaker": "A",
+          "en": "Here you are. Which platform does the train leave from?",
+          "zh": "给你。火车在几号站台上车？",
+          "pinyin": "gěi nǐ. huǒchē zài jǐ hào zhàntái shàng chē?"
+        },
+        {
+          "id": "train-ticket-8",
+          "speaker": "B",
+          "en": "Platform three, please arrive half an hour early",
+          "zh": "在三号站台，请提前半小时到。",
+          "pinyin": "zài sān hào zhàntái, qǐng tíqián bàn xiǎoshí dào."
+        }
+      ]
+    }
   ]
 }

@@ -14,3 +14,10 @@ export function phraseJobs(entries, lang) {
     return { key: clipKey(entry.id, lang), input: { text } };
   });
 }
+
+/** The jobs of a whole pack: its entries and the lines of its conversations (sayback#22), whose ids are unique across both. */
+export function packJobs(pack, lang) {
+  const jobs = phraseJobs([...pack.entries, ...(pack.conversations ?? []).flatMap((c) => c.lines)], lang);
+  if (new Set(jobs.map((job) => job.key)).size !== jobs.length) throw new Error(`duplicate job keys for ${lang}`);
+  return jobs;
+}

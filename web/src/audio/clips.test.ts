@@ -1,4 +1,5 @@
 import { expect, test, vi } from 'vitest';
+import { loadPack } from '../data/packLoader';
 import { bundledUrl, clipsFor, loadTakes, manifestUrls, takesFromManifest, warmTakes, type AudioSet } from './clips';
 
 const manifest = {
@@ -41,6 +42,13 @@ test('tries the platform sets of the language best first, then the bundled recor
   expect(clipsFor('bye', 'zh', takes, sets).map((c) => c.label)).toEqual(['Lower (platform)', 'bundled recording']);
   expect(clipsFor('hello', 'en', takes, sets)).toEqual([{ url: bundledUrl('hello', 'en'), kind: 'bundled', label: 'bundled recording' }]);
   expect(bundledUrl('hello', 'en')).toBe('/audio/en-zh-v1/hello-en.m4a');
+});
+
+test('a conversation line has no bundled recording to ask for', () => {
+  const [line] = loadPack().conversations[0].lines;
+  const takes = new Map([['zh-best', takesFromManifest({ artifacts: [{ key: `${line.id}-zh`, url: '/a/line' }] })]]);
+  expect(clipsFor(line.id, 'zh', takes, sets).map((c) => c.kind)).toEqual(['platform']);
+  expect(clipsFor(line.id, 'en', takes, sets)).toEqual([]);
 });
 
 test('only sets with a platform set id have a manifest URL', () => {

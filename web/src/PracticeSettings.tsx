@@ -4,14 +4,13 @@ import { CARD_SIZE, cardFonts, type CardFont, type Settings } from './session';
 import { isRecognitionSupported, requestMicrophone } from './speech/recognizer';
 import type { CommandLangs } from './speech/commands';
 import { loadHistory, clearHistory } from './history';
-import { loadPack } from './data/packLoader';
+import { findPlayable } from './data/packLoader';
 import { PatternSettings } from './PatternSettings';
 import { IconButton } from './ui/IconButton';
 import { PhrasesIcon, TrashIcon } from './ui/icons';
-import { difficulties, topicLabel, topics, types } from './ui/filters';
+import { difficulties, modeLabel, modes, topicLabel, topics, types, type Mode } from './ui/filters';
 import { OfflineDownload } from './OfflineDownload';
 
-const pack = loadPack();
 const label = (value: string) => (value === 'all' ? 'All' : value);
 
 /** The Practice section of Profile. Every change is saved on this device as it is made. */
@@ -66,6 +65,7 @@ export function PracticeSettings({ settings, onChange, onOpenPhrases }: { settin
             </div>
           ))}
         </fieldset>
+        <label className="field">Start with<select value={s.defaultMode} onChange={(e) => update({ defaultMode: e.target.value as Mode })}>{modes.map((m) => <option key={m} value={m}>{modeLabel[m]}</option>)}</select></label>
         <label className="field">Default topic<select value={s.defaultTopic} onChange={(e) => update({ defaultTopic: e.target.value })}>{topics.map((t) => <option key={t} value={t}>{topicLabel(t)}</option>)}</select></label>
         <label className="field">Default difficulty<select value={s.defaultDifficulty} onChange={(e) => update({ defaultDifficulty: e.target.value })}>{difficulties.map((d) => <option key={d} value={d}>{label(d)}</option>)}</select></label>
         <label className="field">Default type<select value={s.defaultType} onChange={(e) => update({ defaultType: e.target.value })}>{types.map((t) => <option key={t} value={t}>{label(t)}</option>)}</select></label>
@@ -101,7 +101,7 @@ export function PracticeSettings({ settings, onChange, onOpenPhrases }: { settin
       {history.length > 0 && (
         <div data-testid="check-history">
           <h4>Recent checked sessions</h4>
-          <ul>{history.map((h) => <li key={h.at}>{new Date(h.at).toLocaleString()}: {h.matched} matched, {h.close} close, {h.missed} missed{h.practise.length > 0 ? `. Practise again: ${h.practise.map((id) => pack.entries.find((e) => e.id === id)?.en ?? id).join(', ')}` : ''}</li>)}</ul>
+          <ul>{history.map((h) => <li key={h.at}>{new Date(h.at).toLocaleString()}: {h.matched} matched, {h.close} close, {h.missed} missed{h.practise.length > 0 ? `. Practise again: ${h.practise.map((id) => findPlayable(id)?.en ?? id).join(', ')}` : ''}</li>)}</ul>
           <IconButton label="Clear history" icon={<TrashIcon />} onClick={() => { if (clearHistory()) setHistory([]); else toast.show('Could not clear the history', { variant: 'error' }); }} />
         </div>
       )}

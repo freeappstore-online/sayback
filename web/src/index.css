@@ -165,6 +165,9 @@ html { touch-action: manipulation; }
 .status { color: var(--accent); font-weight: 700; }
 .source { margin: 0; font-size: 0.85rem; }
 .progress { margin: 0; font-weight: 700; }
+.speaker { margin: 0 0 0.4rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
+.conversation-pick { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.9rem; font-size: 0.9rem; font-weight: 600; }
+.conversation-pick select { width: 100%; font-weight: 400; }
 .practice ol { list-style: none; padding: 0; }
 .practice li button { width: 100%; display: flex; justify-content: space-between; text-align: left; gap: 0.75rem; margin: 0.4rem 0; }
 .practice li button.selected { border: 2px solid var(--accent); background: var(--accent-soft); }

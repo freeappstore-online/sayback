@@ -18,8 +18,8 @@ function Group({ name, options, value, onPick, labelOf = label }: { name: string
   );
 }
 
-/** Topic, difficulty and type, kept as a draft until Apply so browsing the topics does not stop playback. */
-export function FilterSheet({ initial, onApply, onClose }: { initial: Filters; onApply: (f: Filters) => void; onClose: () => void }) {
+/** Topic, difficulty and type, kept as a draft until Apply so browsing the topics does not stop playback. Conversations have no type, so the group is left out for them. */
+export function FilterSheet({ initial, conversations = false, onApply, onClose }: { initial: Filters; conversations?: boolean; onApply: (f: Filters) => void; onClose: () => void }) {
   const [draft, setDraft] = useState(initial);
   const pick = (key: keyof Filters) => (v: string) => setDraft((d) => ({ ...d, [key]: v }));
   return (
@@ -27,13 +27,13 @@ export function FilterSheet({ initial, onApply, onClose }: { initial: Filters; o
       <div className="filter-sheet">
         <div className="row"><h2>Filters</h2>
           <span className="row">
-            <IconButton label="Reset filters" icon={<TrashIcon />} onClick={() => setDraft({ topic: 'all', difficulty: 'all', type: 'all' })} />
+            <IconButton label="Reset filters" icon={<TrashIcon />} onClick={() => setDraft((d) => ({ topic: 'all', difficulty: 'all', type: conversations ? d.type : 'all' }))} />
             <IconButton label="Close filters" icon={<CloseIcon />} onClick={onClose} />
           </span>
         </div>
         <Group name="Topic" options={topics} value={draft.topic} onPick={pick('topic')} labelOf={topicLabel} />
         <Group name="Difficulty" options={difficulties} value={draft.difficulty} onPick={pick('difficulty')} />
-        <Group name="Type" options={types} value={draft.type} onPick={pick('type')} />
+        {!conversations && <Group name="Type" options={types} value={draft.type} onPick={pick('type')} />}
         <div className="sheet-actions"><IconButton primary label="Apply filters" icon={<CheckIcon />} onClick={() => onApply(draft)} /></div>
       </div>
     </Modal>

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { existsSync, statSync } from 'node:fs';
-import { loadPack, type Entry, type PackManifest } from './packLoader';
+import { loadPack, type Conversation, type Entry, type Line, type PackManifest } from './packLoader';
 import { syllableCount, validatePack, type Allowlist } from './packValidation';
 import allowlist from './packs/en-zh-v1.allowlist.json';
 
@@ -26,7 +26,7 @@ test('the first 32 ids are unchanged and core', () => {
 describe('the validator reports', () => {
   const entry: Entry = { id: 'x-one', en: 'One', zh: '一', pinyin: 'yī', topic: 'numbers', difficulty: 'beginner', type: 'word' };
   const check = (patch: Partial<Entry>, extra: Entry[] = [], allow: Allowlist = {}) =>
-    validatePack({ ...pack, topics: [{ id: 'numbers', label: 'Numbers' }], entries: [{ ...entry, ...patch }, ...extra] } as PackManifest, allow);
+    validatePack({ ...pack, topics: [{ id: 'numbers', label: 'Numbers' }], entries: [{ ...entry, ...patch }, ...extra], conversations: [] } as PackManifest, allow);
 
   test('a valid entry as fine', () => expect(check({})).toEqual([]));
   test('duplicate ids', () => expect(check({}, [{ ...entry }]).join()).toContain('duplicate id'));
@@ -50,6 +50,50 @@ describe('the validator reports', () => {
     expect(check(wrong).join()).toContain('disagrees');
     expect(check(wrong, [], { 'x-one': 'wǒ xiǎng tǔ' })).toEqual([]);
     expect(check({ zh: '你好', pinyin: 'nǐ hǎo' }, [], { 'x-one': 'nǐ hǎo' }).join()).toContain('allowlisted but pinyin-pro now agrees');
+  });
+});
+
+describe('the conversations', () => {
+  const lines = pack.conversations.flatMap((c) => c.lines);
+  test('are about a dozen dialogs of 6 to 8 lines, both speakers, mostly beginner and intermediate', () => {
+    expect(pack.conversations.length).toBeGreaterThanOrEqual(12);
+    for (const c of pack.conversations) {
+      expect(c.lines.length, c.id).toBeGreaterThanOrEqual(6);
+      expect(c.lines.length, c.id).toBeLessThanOrEqual(8);
+      expect(new Set(c.lines.map((l) => l.speaker)), c.id).toEqual(new Set(['A', 'B']));
+    }
+    expect(pack.conversations.filter((c) => c.difficulty !== 'advanced').length).toBeGreaterThanOrEqual(10);
+  });
+  test('line ids never collide with entry ids and name no bundled recording', () => {
+    const ids = new Set(pack.entries.map((e) => e.id));
+    expect(lines.filter((l) => ids.has(l.id))).toEqual([]);
+    expect(lines.filter((l) => existsSync(new URL(`../../public/audio/en-zh-v1/${l.id}-zh.m4a`, import.meta.url)))).toEqual([]);
+  });
+
+  const base = pack.conversations[0];
+  const check = (patch: Partial<Conversation>, lineAt?: Partial<Line>) => {
+    const c = { ...base, ...patch, lines: lineAt ? base.lines.map((l, i) => (i === 1 ? { ...l, ...lineAt } : l)) : (patch.lines ?? base.lines) };
+    return validatePack({ ...pack, entries: [], conversations: [c] } as PackManifest).filter((p) => !p.startsWith('topic '));
+  };
+  test('a valid conversation as fine', () => expect(check({})).toEqual([]));
+  test('an unknown topic or difficulty, or a missing title', () => {
+    expect(check({ topic: 'nope' }).join()).toContain('unknown topic');
+    expect(check({ difficulty: 'expert' }).join()).toContain('unknown difficulty');
+    expect(check({ title: ' ' }).join()).toContain('missing or empty title');
+  });
+  test('a line problem: id, speaker, Chinese text, pinyin', () => {
+    expect(check({}, { id: 'Not Kebab' }).join()).toContain('not kebab-case');
+    expect(check({}, { id: base.lines[0].id }).join()).toContain('duplicate id');
+    expect(check({}, { speaker: 'C' }).join()).toContain('speaker must be A or B');
+    expect(check({}, { zh: '好ok' }).join()).toContain('characters other than Chinese');
+    expect(check({}, { pinyin: 'nǐ' }).join()).toContain('syllables for');
+  });
+  test('a line id that is also an entry id', () => {
+    const entry: Entry = { id: base.lines[0].id, en: 'One', zh: '一', pinyin: 'yī', topic: base.topic, difficulty: 'beginner', type: 'word' };
+    expect(validatePack({ ...pack, entries: [entry], conversations: [base] } as PackManifest, allowlist as Allowlist).join()).toContain('duplicate id');
+  });
+  test('a dialog with one speaker only', () => {
+    expect(check({ lines: base.lines.map((l) => ({ ...l, speaker: 'A' })) }).join()).toContain('needs both speakers');
   });
 });
 
