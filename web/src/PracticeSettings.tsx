@@ -4,7 +4,7 @@ import { CARD_SIZE, cardFonts, type CardFont, type Settings } from './session';
 import { isRecognitionSupported, requestMicrophone } from './speech/recognizer';
 import type { CommandLangs } from './speech/commands';
 import { loadHistory, clearHistory } from './history';
-import { findPlayable } from './data/packLoader';
+import { findPlayable, type Entry } from './data/packLoader';
 import { PatternSettings } from './PatternSettings';
 import { IconButton } from './ui/IconButton';
 import { PhrasesIcon, TrashIcon } from './ui/icons';
@@ -14,7 +14,7 @@ import { OfflineDownload } from './OfflineDownload';
 const label = (value: string) => (value === 'all' ? 'All' : value);
 
 /** The Practice section of Profile. Every change is saved on this device as it is made. */
-export function PracticeSettings({ settings, onChange, onOpenPhrases }: { settings: Settings; onChange: (patch: Partial<Settings>) => boolean; onOpenPhrases: () => void }) {
+export function PracticeSettings({ settings, phrases, onChange, onOpenPhrases }: { settings: Settings; phrases: Entry[]; onChange: (patch: Partial<Settings>) => boolean; onOpenPhrases: () => void }) {
   const toast = useToast();
   const update = (patch: Partial<Settings>) => {
     if (!onChange(patch)) toast.show('Could not save settings on this device', { variant: 'error' });
@@ -101,7 +101,7 @@ export function PracticeSettings({ settings, onChange, onOpenPhrases }: { settin
       {history.length > 0 && (
         <div data-testid="check-history">
           <h4>Recent checked sessions</h4>
-          <ul>{history.map((h) => <li key={h.at}>{new Date(h.at).toLocaleString()}: {h.matched} matched, {h.close} close, {h.missed} missed{h.practise.length > 0 ? `. Practise again: ${h.practise.map((id) => findPlayable(id)?.en ?? id).join(', ')}` : ''}</li>)}</ul>
+          <ul>{history.map((h) => <li key={h.at}>{new Date(h.at).toLocaleString()}: {h.matched} matched, {h.close} close, {h.missed} missed{h.practise.length > 0 ? `. Practise again: ${h.practise.map((id) => (phrases.find((p) => p.id === id) ?? findPlayable(id))?.en ?? id).join(', ')}` : ''}</li>)}</ul>
           <IconButton label="Clear history" icon={<TrashIcon />} onClick={() => { if (clearHistory()) setHistory([]); else toast.show('Could not clear the history', { variant: 'error' }); }} />
         </div>
       )}

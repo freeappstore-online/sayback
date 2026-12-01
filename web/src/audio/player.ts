@@ -59,6 +59,8 @@ export class Player extends EventTarget {
    this.wake = resolve;
    this.speaking = true;
    speechSynthesis.cancel();
+   // Chrome keeps a pause() across cancel(), which would leave this utterance silent (sayback#27).
+   speechSynthesis.resume();
    speechSynthesis.speak(utterance);
   });
   if (token !== this.generation) return;

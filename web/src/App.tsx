@@ -73,7 +73,7 @@ export default function App() {
       <div className={phonePractice ? "pb-28" : undefined}>
       {path === '/profile' ? (
         <ProfilePage app={fas} appName="Sayback" about="Listen to a phrase in English or Mandarin, think, and say it back. Your settings stay on this device.">
-          <PracticeSettings settings={settings} onChange={change} onOpenPhrases={() => navigate('/phrases')} />
+          <PracticeSettings settings={settings} phrases={phrases} onChange={change} onOpenPhrases={() => navigate('/phrases')} />
         </ProfilePage>
       ) : path === '/phrases' ? (
         <MyPhrases phrases={phrases} onChange={changePhrases} />

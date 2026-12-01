@@ -24,7 +24,7 @@ export default function Practice({settings,mine,position,setPosition,controls}:{
  const [listening,setListening]=useState<null|'command'|'phrase'>(null);
  const [result,setResult]=useState<CheckView|null>(null), [summary,setSummary]=useState<Summary|null>(null), [checkNote,setCheckNote]=useState<string|null>(null);
  const [progress,setProgress]=useState({completed:0,leftMs:null as number|null});
- const [showMore,setShowMore]=useState(0); const player=useRef(new Player()).current; const entries=[...pack.entries,...mine]; const talks=filterConversations(pack.conversations,topic,difficulty), talk=mode==='conversations'?talks.find(c=>c.id===conversation)??talks[0]:undefined; const queue:Playable[]=mode==='conversations'?talk?.lines??[]:filterEntries(entries,topic,difficulty,type); const current=queue[index];
+ const [showMore,setShowMore]=useState(0); const [player]=useState(()=>new Player()); const entries=[...pack.entries,...mine]; const talks=filterConversations(pack.conversations,topic,difficulty), talk=mode==='conversations'?talks.find(c=>c.id===conversation)??talks[0]:undefined; const queue:Playable[]=mode==='conversations'?talk?.lines??[]:filterEntries(entries,topic,difficulty,type); const current=queue[index];
  const lookup=(id:string):Playable|undefined=>entries.find(e=>e.id===id)??findPlayable(id);
  const { reverse, maxPhrases, showPinyin, hideTarget } = settings;
  // Size is per-device inline; the typeface is a `.card-font-<id>` class from index.css.
@@ -39,6 +39,9 @@ export default function Practice({settings,mine,position,setPosition,controls}:{
  // The pronunciation check (sayback#8) for the phrase being practised, and the phrases checked so far this session.
  const check=useRef({evaluation:null as Promise<CheckView>|null,state:'idle' as 'idle'|'listening'|'done'|'failed',listener:null as PhraseListener|null,alts:[] as string[],atEnd:false,grace:undefined as ReturnType<typeof setTimeout>|undefined,token:0,replayed:false,records:new Map<string,Level>()});
  const session=useRef({order:[] as number[],cursor:0,completed:0,plays:0,leftMs:null as number|null,expired:false});
+
+ // The position outlives this screen (App owns it): a queue that got shorter meanwhile, such as deleted own phrases, starts again at the top (sayback#27).
+ useEffect(()=>{ if(index>0&&index>=queue.length)setIndex(0); },[index,queue.length]);
 
  useEffect(()=>{ let on=true; void loadTakes().then(t=>{if(on){player.takes=t;void warmTakes(t,coreKeys);}}); return ()=>{on=false;}; },[player]);
 
@@ -200,7 +203,7 @@ export default function Practice({settings,mine,position,setPosition,controls}:{
   {mode==='conversations'&&<label className="conversation-pick">Conversation<select aria-label="Conversation" value={talk?.id??''} onChange={e=>{const id=e.target.value;change(()=>setPosition(p=>({...p,conversation:id})));}}>{talks.map(c=><option key={c.id} value={c.id}>{c.title} ({topicLabel(c.topic)}, {c.difficulty})</option>)}</select></label>}
   {sheet&&<FilterSheet conversations={mode==='conversations'} initial={{topic,difficulty,type}} onClose={()=>setSheet(false)} onApply={f=>{setSheet(false);if(f.topic!==topic||f.difficulty!==difficulty||f.type!==type)change(()=>setPosition(p=>({...p,...f})));}}/>}
   <section className="card" aria-live="polite">{current ? <>{current.speaker&&<p className="speaker" data-testid="speaker">Speaker {current.speaker}</p>}{(!reverse||!veiled)&&<p lang="en" {...text(enRole,'english')}>{current.en}</p>}{(reverse||!veiled)&&<><p lang="zh-Hans" {...text(zhRole,'chinese')}>{current.zh}</p>{showPinyin&&<p lang="zh-Latn-pinyin" {...text('pinyin','pinyin')}>{current.pinyin}</p>}</>}{veiled&&<p>Target hidden until it has been spoken.</p>}</> : <p>No {mode==='conversations'?'conversations':'entries'} match these filters.</p>}
-   {running&&<p className="progress">Phrase {shown}{maxPhrases>0?` of ${maxPhrases}`:''}{progress.leftMs!==null?` - ${formatClock(progress.leftMs)} left`:''}</p>}
+   {running&&<p className="progress">{mode==='conversations'?'Line':'Phrase'} {shown}{maxPhrases>0?` of ${maxPhrases}`:''}{progress.leftMs!==null?` - ${formatClock(progress.leftMs)} left`:''}</p>}
    {listening&&<p className="listening" data-testid="listening"><span className="dot" aria-hidden="true"/>{listening==='phrase'?'Listening. Say the phrase aloud':`Listening. Say: ${commandWords(settings.commandLangs).join(', ')}`}</p>}
    {result&&<div className="check-result" data-testid="check-result" data-level={result.level}><strong>{lookup(result.id)?.[settings.reverse?'en':'zh']}</strong> <span className="badge">{result.heard?levelLabel[result.level]:'Nothing heard'}</span>{result.replayed&&<span> (after a replay)</span>}{result.heard&&<p>Heard: {result.heard}</p>}{result.diffs.length>0&&<p>Differs: {result.diffs.map(d=>`${d.text}${d.kind==='tone'?' (tone)':d.kind==='missing'?' (missing)':''}`).join(', ')}</p>}<p className="hint">A guide only: speech recognition can mishear you.</p></div>}
    {checkNote&&<p role="status" className="hint">{checkNote}</p>}

@@ -186,6 +186,8 @@ test('falls through unreachable recordings to the browser voice, reporting each 
   await vi.waitFor(() => expect(spoken).toHaveLength(1));
   expect(played).toEqual(['https://api.test/zh', '/audio/en-zh-v1/hello-zh.m4a']);
   expect(spoken[0]).toEqual({ text: entry().zh, lang: 'zh-CN', rate: 0.75 });
+  // A pause() left over from an earlier utterance would keep this one silent in Chrome (sayback#27).
+  expect(synth.resume.mock.invocationCallOrder[0]).toBeLessThan(synth.speak.mock.invocationCallOrder[0]);
   expect(sources).toEqual(['platform:Kokoro v1.0 · zm_yunxi (platform)', 'bundled:bundled recording', 'browser:browser voice Tingting']);
   await vi.advanceTimersByTimeAsync(10);
   await done;

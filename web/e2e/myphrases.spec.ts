@@ -124,3 +124,32 @@ test('own phrases play with the browser voice and ask for no recording', async (
   expect(await page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken)).toEqual(['en-US:Good luck', 'zh-CN:祝你好运']);
   expect(recordings).toEqual([]);
 });
+
+// sayback#27: the position outlives Practice, so a queue that got shorter starts again at the top; the history names own phrases.
+test('a shorter queue starts at the top again, and the history names own phrases', async ({ page }) => {
+  await page.addInitScript(() => {
+    if (localStorage.getItem('fas:sayback:myPhrases')) return;
+    localStorage.setItem('fas:sayback:myPhrases', JSON.stringify([
+      { id: 'own_a', en: 'Good luck', zh: '祝你好运', pinyin: 'zhù nǐ hǎo yùn', topic: 'my-phrases', difficulty: '', type: 'phrase' },
+      { id: 'own_b', en: 'Tea', zh: '茶', pinyin: 'chá', topic: 'my-phrases', difficulty: 'beginner', type: 'word' },
+    ]));
+    localStorage.setItem('fas:sayback:settings', JSON.stringify({ defaultTopic: 'my-phrases' }));
+    localStorage.setItem('fas:sayback:history', JSON.stringify([{ at: '2026-01-01T00:00:00.000Z', matched: 0, close: 0, missed: 1, practise: ['own_b'] }]));
+  });
+  await page.goto('/');
+  await page.locator('.bottom-bar').getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(page.getByTestId('topbar-progress')).toHaveText('2/2');
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'My phrases' }).click();
+  await page.getByRole('button', { name: 'Delete Tea' }).click();
+  await page.getByRole('button', { name: 'Delete phrase', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Practice' }).click();
+  await expect(page.locator('.card')).toContainText('Good luck');
+  await expect(page.getByTestId('topbar-progress')).toHaveText('1/1');
+  await expect(page.locator('.bottom-bar').getByRole('button', { name: 'Play', exact: true })).toBeEnabled();
+
+  await page.addInitScript(() => localStorage.setItem('fas:sayback:myPhrases', JSON.stringify([
+    { id: 'own_b', en: 'Tea', zh: '茶', pinyin: 'chá', topic: 'my-phrases', difficulty: 'beginner', type: 'word' },
+  ])));
+  await page.goto('/profile');
+  await expect(page.getByTestId('check-history')).toContainText('Practise again: Tea');
+});
