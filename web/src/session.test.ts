@@ -34,7 +34,7 @@ test('buildOrder shuffles the least recently played first', () => {
   const played = [0, 500, 0, 100, 50, 0, 300];
   const groups = [null, null, null, null, 'a', 'a', null];
   for (let k = 0; k < 20; k++) {
-    const order = buildOrder(groups, { shuffle: true, played: (i) => played[i] });
+    const order = buildOrder(groups, { shuffle: true, recency: (i) => played[i] });
     expect(order.slice(0, 2).sort()).toEqual([0, 2]);
     expect(order.slice(2)).toEqual([4, 5, 3, 6, 1]);
   }

@@ -4,7 +4,7 @@ import { CARD_SIZE, cardFonts, type CardFont, type Settings } from './session';
 import { isRecognitionSupported, requestMicrophone } from './speech/recognizer';
 import type { CommandLangs } from './speech/commands';
 import { loadHistory, clearHistory } from './history';
-import { findPlayable, type Entry } from './data/packLoader';
+import { findOwnOrPack, type Entry } from './data/packLoader';
 import { PatternSettings } from './PatternSettings';
 import { IconButton } from './ui/IconButton';
 import { PhrasesIcon, TrashIcon } from './ui/icons';
@@ -48,7 +48,7 @@ export function PracticeSettings({ settings, phrases, onChange, onOpenPhrases }:
         <label className="field">Delay between phrases: {s.delaySec}s<input type="range" min="0" max="10" value={s.delaySec} onChange={(e) => update({ delaySec: Number(e.target.value) })} /></label>
         {(['source', 'target'] as const).map((side) => <label key={side} className="field">{side === 'source' ? 'Source' : 'Target'} speed: {s[`${side}Rate`].toFixed(2)}x<input type="range" min={MIN_RATE} max={MAX_RATE} step={RATE_STEP} value={s[`${side}Rate`]} onChange={(e) => update({ [`${side}Rate`]: Number(e.target.value) })} /></label>)}
         <label className="field">Repeat each phrase (times)<input type="number" min="1" max="5" step="1" value={s.repeatCount} onChange={(e) => update({ repeatCount: Math.min(5, Math.max(1, Math.floor(Number(e.target.value)) || 1)) })} /></label>
-        <label className="field">Session timer (minutes, 0 = off)<input type="number" min="0" max="120" step="0.5" value={s.sessionMinutes} onChange={(e) => update({ sessionMinutes: Math.max(0, Number(e.target.value)) })} /></label>
+        <label className="field">Session timer (minutes, 0 = off)<input type="number" min="0" max="120" step="0.5" value={s.sessionMinutes} onChange={(e) => update({ sessionMinutes: Math.min(120, Math.max(0, Number(e.target.value) || 0)) })} /></label>
         <label className="field">Maximum phrases (0 = no limit)<input type="number" min="0" max="999" step="1" value={s.maxPhrases} onChange={(e) => update({ maxPhrases: Math.max(0, Math.floor(Number(e.target.value)) || 0) })} /></label>
         <label className="check"><input type="checkbox" checked={s.loop} onChange={(e) => update({ loop: e.target.checked })} /> Loop the queue</label>
         <label className="check"><input type="checkbox" checked={s.shuffle} onChange={(e) => update({ shuffle: e.target.checked })} /> Shuffle</label>
@@ -96,7 +96,7 @@ export function PracticeSettings({ settings, phrases, onChange, onOpenPhrases }:
       {history.length > 0 && (
         <div data-testid="check-history">
           <h4>Recent checked sessions</h4>
-          <ul>{history.map((h) => <li key={h.at}>{new Date(h.at).toLocaleString()}: {h.matched} matched, {h.close} close, {h.missed} missed{h.practise.length > 0 ? `. Practise again: ${h.practise.map((id) => (phrases.find((p) => p.id === id) ?? findPlayable(id))?.en ?? id).join(', ')}` : ''}</li>)}</ul>
+          <ul>{history.map((h) => <li key={h.at}>{new Date(h.at).toLocaleString()}: {h.matched} matched, {h.close} close, {h.missed} missed{h.practise.length > 0 ? `. Practise again: ${h.practise.map((id) => findOwnOrPack(id, phrases)?.en ?? id).join(', ')}` : ''}</li>)}</ul>
           <IconButton label="Clear history" icon={<TrashIcon />} onClick={() => { if (clearHistory()) setHistory([]); else toast.show('Could not clear the history', { variant: 'error' }); }} />
         </div>
       )}

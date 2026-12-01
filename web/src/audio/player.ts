@@ -170,7 +170,6 @@ export class Player extends EventTarget {
   this.gate?.();
   this.gate = undefined;
  }
- skip() { this.stop(); }
  /**
   * iOS Safari (and the installed app) only lets speechSynthesis speak once it has been started inside a user gesture, so
   * a browser-voice line that follows a recording, from a timer, stayed silent (sayback#38). Call from a tap or click.

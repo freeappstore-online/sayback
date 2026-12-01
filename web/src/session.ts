@@ -159,11 +159,11 @@ export const stopMessages: Record<StopReason, string> = {
 /**
  * Queue indices in play order (sayback#34, #40). `groups` names each item's conversation, null for an entry: a
  * conversation's lines are one block that keeps its order, every entry is a block of its own. In queue order, or
- * shuffled: the block holding `first` leads, then the blocks least recently `played` first (never played: 0), in
- * random order among equals, so a shuffle does not repeat what was just heard.
+ * shuffled: the block holding `first` leads, then the rest by `recency` tier (lower first; a block takes its highest
+ * line), in random order within a tier, so a shuffle does not repeat what was just heard.
  */
-export function buildOrder(groups: (string | null)[], o: { shuffle: boolean; first?: number; played?: (i: number) => number; random?: () => number }): number[] {
-  const { shuffle, first, played = () => 0, random = Math.random } = o;
+export function buildOrder(groups: (string | null)[], o: { shuffle: boolean; first?: number; recency?: (i: number) => number; random?: () => number }): number[] {
+  const { shuffle, first, recency = () => 0, random = Math.random } = o;
   const blocks: number[][] = [];
   groups.forEach((g, i) => { if (g !== null && i > 0 && groups[i - 1] === g) blocks[blocks.length - 1].push(i); else blocks.push([i]); });
   if (!shuffle) return blocks.flat();
@@ -173,8 +173,8 @@ export function buildOrder(groups: (string | null)[], o: { shuffle: boolean; fir
     const j = Math.floor(random() * (i + 1));
     [rest[i], rest[j]] = [rest[j], rest[i]];
   }
-  const recency = (b: number[]) => Math.max(...b.map(played));
-  rest.sort((a, b) => recency(a) - recency(b));
+  const tier = (b: number[]) => Math.max(...b.map(recency));
+  rest.sort((a, b) => tier(a) - tier(b));
   return [...(lead < 0 ? [] : blocks[lead]), ...rest.flat()];
 }
 

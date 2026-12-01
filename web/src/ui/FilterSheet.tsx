@@ -11,7 +11,7 @@ export type Filters = { conversation: string; topic: string; difficulty: string;
 
 const conversations = loadPack().conversations;
 const label = (v: string) => (v === 'all' ? 'All' : v);
-export const activeFilters = (f: Filters) => [f.topic, f.difficulty].filter((v) => v !== 'all').length + [f.type, f.audio].filter((v) => v.length).length;
+export const activeFilters = (f: Filters) => [f.topic, f.difficulty].filter((v) => v !== 'all').length + [f.type, f.audio].filter((v) => v.length).length + (f.conversation ? 1 : 0);
 const sources = audioSources(), sourceIds = sources.map((s) => s.id);
 
 /** A single choice, or several when `value` is an array. */

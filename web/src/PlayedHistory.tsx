@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useToast } from '@freeappstore/sdk/ui';
-import { findPlayable, type Entry, type Playable } from './data/packLoader';
+import { findOwnOrPack, type Entry } from './data/packLoader';
 import { clearPlayed, loadPlayed } from './played';
 import { IconButton } from './ui/IconButton';
 import { TrashIcon } from './ui/icons';
@@ -12,7 +12,6 @@ export default function PlayedHistory({ mine }: { mine: Entry[] }) {
   const toast = useToast();
   const [played, setPlayed] = useState(loadPlayed);
   const [shown, setShown] = useState(PAGE);
-  const lookup = (id: string): Playable | undefined => mine.find((e) => e.id === id) ?? findPlayable(id);
   const clear = () => { if (clearPlayed()) setPlayed([]); else toast.show('Could not clear the history', { variant: 'error' }); };
   return (
     <section className="my-phrases" aria-labelledby="history-heading">
@@ -21,7 +20,7 @@ export default function PlayedHistory({ mine }: { mine: Entry[] }) {
       {played.length === 0 ? <p>Nothing played yet.</p> : (
         <ol className="phrase-list" data-testid="played">
           {played.slice(0, shown).map((p, i) => {
-            const e = lookup(p.id);
+            const e = findOwnOrPack(p.id, mine);
             return (
               <li key={`${p.at}-${i}`}>
                 <div>

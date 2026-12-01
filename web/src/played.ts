@@ -14,17 +14,26 @@ export function normalizePlayed(raw: unknown): Played[] {
 }
 
 export function loadPlayed(): Played[] {
+  if (cache) return cache;
   const saved = getPreference<unknown>('sayback', 'played');
-  return normalizePlayed(saved.ok ? saved.value : undefined);
+  return (cache = normalizePlayed(saved.ok ? saved.value : undefined));
 }
 
-/** Adds an item at the front and keeps the latest 1,000. False when the device refused the write. */
+// Read once, then kept in memory: every played item would otherwise parse the whole list again (sayback#41).
+let cache: Played[] | null = null;
+const save = (next: Played[]) => { cache = next; return setPreference('sayback', 'played', next).ok; };
+
+/**
+ * Adds an item at the front and keeps the latest 1,000. The same item again right after itself (a replay, Play after
+ * its preview) only updates the time. False when the device refused the write.
+ */
 export function recordPlayed(id: string, at = Date.now()): boolean {
-  return setPreference('sayback', 'played', [{ id, at }, ...loadPlayed()].slice(0, MAX_PLAYED)).ok;
+  const list = loadPlayed();
+  return save([{ id, at }, ...(list[0]?.id === id ? list.slice(1) : list)].slice(0, MAX_PLAYED));
 }
 
 export function clearPlayed(): boolean {
-  return setPreference('sayback', 'played', []).ok;
+  return save([]);
 }
 
 /** When each id was last played. */

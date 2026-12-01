@@ -2,7 +2,7 @@
 import { beforeEach, expect, test } from 'vitest';
 import { clearPlayed, lastPlayed, loadPlayed, normalizePlayed, recordPlayed } from './played';
 
-beforeEach(() => localStorage.clear());
+beforeEach(() => { localStorage.clear(); clearPlayed(); });
 
 // sayback#40: what was played is kept on the device, newest first.
 test('records played items newest first and knows when each was last played', () => {
@@ -18,4 +18,9 @@ test('keeps the latest 1,000 and drops invalid saved items', () => {
   expect(loadPlayed()).toHaveLength(1000);
   expect(loadPlayed()[0].id).toBe('e1001');
   expect(normalizePlayed([{ id: 'a', at: 1 }, { id: 2, at: 1 }, null, { id: 'b' }])).toEqual([{ id: 'a', at: 1 }]);
+});
+
+test('the same item right after itself only updates its time (a replay, or Play after its preview)', () => {
+  recordPlayed('hello', 1); recordPlayed('hello', 2); recordPlayed('tea', 3); recordPlayed('hello', 4);
+  expect(loadPlayed()).toEqual([{ id: 'hello', at: 4 }, { id: 'tea', at: 3 }, { id: 'hello', at: 2 }]);
 });

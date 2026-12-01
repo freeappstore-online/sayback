@@ -22,7 +22,7 @@ export function Card({ current, settings, talking, veiled, running, shown, leftM
   const text = (role: TextRole, cls: string) => ({ className: `${cls} card-font-${settings[`${role}Font`]}`, style: { fontSize: `${settings[`${role}Size`]}px` } });
   const enRole: TextRole = reverse ? 'translation' : 'original', zhRole: TextRole = reverse ? 'original' : 'translation';
   return (
-    <section className="card" aria-live="polite">
+    <section className="card">
       {current ? <>
         {current.speaker && <p className="speaker" data-testid="speaker">Speaker {current.speaker}</p>}
         {(!reverse || !veiled) && <p lang="en" {...text(enRole, 'english')}>{current.en}</p>}
@@ -36,7 +36,7 @@ export function Card({ current, settings, talking, veiled, running, shown, leftM
       {running && <p className="progress">{current?.speaker ? 'Line' : 'Phrase'} {shown}{maxPhrases > 0 ? ` of ${maxPhrases}` : ''}{leftMs !== null ? ` - ${formatClock(leftMs)} left` : ''}</p>}
       {listening && <p className="listening" data-testid="listening"><span className="dot" aria-hidden="true" />{listening === 'phrase' ? 'Listening. Say the phrase aloud' : `Listening. Say: ${commandWords(settings.commandLangs).join(', ')}`}</p>}
       {result && (
-        <div className="check-result" data-testid="check-result" data-level={result.level}>
+        <div className="check-result" data-testid="check-result" data-level={result.level} aria-live="polite">
           <strong>{lookup(result.id)?.[reverse ? 'en' : 'zh']}</strong> <span className="badge">{result.heard ? levelLabel[result.level] : 'Nothing heard'}</span>
           {result.replayed && <span> (after a replay)</span>}
           {result.heard && <p>Heard: {result.heard}</p>}
@@ -45,7 +45,8 @@ export function Card({ current, settings, talking, veiled, running, shown, leftM
         </div>
       )}
       {checkNote && <p role="status" className="hint">{checkNote}</p>}
-      <p className="status">{status}</p>
+      {/* Only the status and the check result are announced: the clock ticks every second (sayback#41). */}
+      <p className="status" aria-live="polite">{status}</p>
       {source && <p className="source" data-source={source.kind}>Audio: {source.label}</p>}
     </section>
   );

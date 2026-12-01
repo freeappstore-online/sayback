@@ -18,5 +18,7 @@ export type PackManifest = { id: string; version: number; languages: string[]; t
 export function loadPack(): PackManifest { return data as PackManifest; }
 /** Every line of every conversation, in pack order. */
 export const conversationLines = (pack: PackManifest = loadPack()): Line[] => pack.conversations.flatMap((c) => c.lines);
+/** The learner's own entry with this id, else the pack's entry or line. */
+export const findOwnOrPack = (id: string, mine: Entry[]): Playable | undefined => mine.find((e) => e.id === id) ?? findPlayable(id);
 /** The entry or line with this id. */
 export const findPlayable = (id: string, pack: PackManifest = loadPack()): Playable | undefined => pack.entries.find((e) => e.id === id) ?? conversationLines(pack).find((l) => l.id === id);

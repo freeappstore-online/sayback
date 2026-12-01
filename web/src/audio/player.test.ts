@@ -108,7 +108,7 @@ test('pause resume and skip control audio', async () => {
   expect(el().pause).toHaveBeenCalled();
   p.resume();
   expect(el().play).toHaveBeenCalledTimes(2);
-  p.skip();
+  p.stop();
   expect(el().pause).toHaveBeenCalledTimes(2);
 });
 
@@ -117,7 +117,7 @@ test('a skipped phrase does not touch the next one', async () => {
   p.addEventListener('ended', ended);
   void p.playSequence(entry(), { reverse: false, thinkingPauseMs: 0, practicePauseMs: 0 });
   await vi.waitFor(() => expect(played).toHaveLength(1));
-  p.skip();
+  p.stop();
   void p.playSequence(loadPack().entries[1], { reverse: false, thinkingPauseMs: 0, practicePauseMs: 0 });
   await vi.waitFor(() => expect(played).toHaveLength(2));
   expect(played[1]).toContain('good-morning-en.m4a');

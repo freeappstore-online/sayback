@@ -1,9 +1,9 @@
-import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
+import { useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import { createPortal } from 'react-dom';
 import { StatusBar } from '@freeappstore/sdk/ui';
 import { coreKeys, loadTakes, matchesAudio, warmTakes, type SetTakes } from './audio/clips';
 import { Player } from './audio/player';
-import { findPlayable, loadPack, type Conversation, type Entry, type Playable } from './data/packLoader';
+import { findOwnOrPack, loadPack, type Conversation, type Entry, type Playable } from './data/packLoader';
 import { Card, CheckSummary } from './practice/Card';
 import { PlaybackBar } from './practice/PlaybackBar';
 import { Queue } from './practice/Queue';
@@ -21,12 +21,11 @@ const pack = loadPack();
 let loadedTakes: SetTakes | null = null;
 const noTakes: SetTakes = new Map();
 
-
 /** `controls` is the slot in the Shell top bar that the filters (and, above phone width, the playback buttons) are rendered into. */
 export default function Practice({ settings, mine, position, setPosition, controls }: {
   settings: Settings; mine: Entry[]; position: Position; setPosition: Dispatch<SetStateAction<Position>>; controls: HTMLElement | null;
 }) {
-  const { conversation, topic, difficulty, type, audio, index } = position;
+  const { conversation, topic, difficulty, type, audio } = position;
   const [player] = useState(() => new Player());
   // The platform's recordings, by set: they drive the audio fallback and the Audio filter (sayback#25, #30). Null until first loaded.
   const [loaded, setLoaded] = useState(loadedTakes);
@@ -37,43 +36,59 @@ export default function Practice({ settings, mine, position, setPosition, contro
   const phone = usePhone();
 
   // What the filters select: the entries of the selected types, then the lines of each matching conversation (sayback#28, #34).
+  // Built only when the filters, own phrases or recordings change, not on every tick of the session clock (sayback#41).
   const onlyTalks = type.length === 1 && type[0] === CONVERSATION;
-  const entries = [...pack.entries, ...mine];
-  const heard = (id: string, filter: string[] = audio) => matchesAudio(id, filter, takes);
-  const allHeard = (c: Conversation, filter: string[] = audio) => c.lines.every((l) => heard(l.id, filter));
-  const talks = withTalks(type) ? filterConversations(pack.conversations, topic, difficulty).filter((c) => (!conversation || c.id === conversation) && allHeard(c)) : [];
-  const picked = onlyTalks ? [] : filterEntries(entries, topic, difficulty, type.filter((t) => t !== CONVERSATION)).filter((e) => heard(e.id));
-  const queue: Playable[] = [...picked, ...talks.flatMap((c) => c.lines)];
-  const groups = [...picked.map(() => null), ...talks.flatMap((c) => c.lines.map(() => c.id))];
-  // The queue list names each conversation above its first line.
-  const headings = new Map(talks.map((c) => [queue.indexOf(c.lines[0]), c.title]));
+  const allHeard = (c: Conversation, filter: string[] = audio) => c.lines.every((l) => matchesAudio(l.id, filter, takes));
+  const { talks, queue, groups, headings } = useMemo(() => {
+    const talks = withTalks(type) ? filterConversations(pack.conversations, topic, difficulty).filter((c) => (!conversation || c.id === conversation) && allHeard(c)) : [];
+    const picked = onlyTalks ? [] : filterEntries([...pack.entries, ...mine], topic, difficulty, type.filter((t) => t !== CONVERSATION)).filter((e) => matchesAudio(e.id, audio, takes));
+    const queue: Playable[] = [...picked, ...talks.flatMap((c) => c.lines)];
+    const groups = [...picked.map(() => null), ...talks.flatMap((c) => c.lines.map(() => c.id))];
+    // The queue list names each conversation above its first line.
+    const headings = new Map(talks.map((c) => [picked.length + talks.slice(0, talks.indexOf(c)).reduce((n, t) => n + t.lines.length, 0), c.title]));
+    return { talks, queue, groups, headings };
+    // allHeard and onlyTalks follow from these.
+  }, [mine, topic, difficulty, type, audio, conversation, takes]);
+  // The saved item, found again by id: the queue may have changed since (own phrases, a pack update, new recordings);
+  // otherwise the saved place, or the top when the queue got shorter (sayback#27, #41).
+  const found = position.id ? queue.findIndex((e) => e.id === position.id) : -1;
+  const index = found >= 0 ? found : position.index < queue.length ? position.index : 0;
   const current = queue[index];
-  const lookup = (id: string): Playable | undefined => entries.find((e) => e.id === id) ?? findPlayable(id);
-  const setIndex = (i: number) => setPosition((p) => ({ ...p, index: i }));
+  const lookup = (id: string) => findOwnOrPack(id, mine);
+  const setIndex = (i: number) => setPosition((p) => ({ ...p, index: i, id: queue[i]?.id ?? '' }));
 
   const session = usePracticeSession({ player, settings, queue, groups, index, setIndex });
 
+  // Manifests that arrive during a session wait for it to end: with an Audio filter they can change the queue, and the
+  // session's play order holds queue indices (sayback#41).
+  const running = useRef(false); running.current = session.running;
+  const pending = useRef<SetTakes | null>(null);
   useEffect(() => {
     let on = true;
     if (loadedTakes) player.takes = loadedTakes;
-    void loadTakes().then((t) => { loadedTakes = t; if (!on) return; player.takes = t; setLoaded(t); void warmTakes(t, coreKeys); });
+    void loadTakes().then((t) => {
+      loadedTakes = t;
+      if (!on) return;
+      player.takes = t;
+      if (running.current) pending.current = t; else setLoaded(t);
+      void warmTakes(t, coreKeys);
+    });
     return () => { on = false; };
   }, [player]);
+  useEffect(() => { if (!session.running && pending.current) { setLoaded(pending.current); pending.current = null; } }, [session.running]);
   // Sessions play only the selected sources (sayback#33).
   useEffect(() => { player.sources = audio; }, [player, audio]);
-  // The position outlives this screen: a queue that got shorter meanwhile, such as deleted own phrases, starts again at the top (sayback#27).
-  useEffect(() => { if (settled && index > 0 && index >= queue.length) setIndex(0); }, [settled, index, queue.length]);
 
   const filters: Filters = { conversation, topic, difficulty, type, audio };
   const filtersOn = activeFilters(filters);
   // Applying changed filters stops the session and starts the new queue at the top.
   const apply = (f: Filters) => {
     setSheet(false);
-    if ((Object.keys(f) as (keyof Filters)[]).some((k) => String(f[k]) !== String(filters[k]))) { session.stop(); setPosition({ ...f, index: 0 }); }
+    if ((Object.keys(f) as (keyof Filters)[]).some((k) => String(f[k]) !== String(filters[k]))) { session.stop(); setPosition({ ...f, index: 0, id: '' }); }
   };
 
   const playback = (
-    <PlaybackBar canPlay={settled && !!current} running={session.running} paused={session.paused} position={index} total={queue.length} leftMs={session.progress.leftMs}
+    <PlaybackBar canPlay={settled && !!current} canStop={session.busy} running={session.running} paused={session.paused} position={index} total={queue.length} leftMs={session.progress.leftMs}
       onPlay={session.start} onPause={session.pause} onResume={session.resume} onMove={session.move} onReplay={session.replay} onStop={session.stop} />
   );
   const filterButton = <IconButton label={filtersOn ? `Filters, ${filtersOn} active` : 'Filters'} icon={<FilterIcon />} badge={filtersOn} onClick={() => setSheet(true)} />;
