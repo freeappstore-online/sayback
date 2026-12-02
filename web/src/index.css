@@ -203,8 +203,8 @@ html { touch-action: manipulation; }
 .bottom-bar .playback { justify-content: center; padding: 8px; }
 .topbar-progress { font-size: 13px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (max-width: 360px) { .playback { gap: 0; } }
-/* On a phone the app name gives its room to the tabs, filters and avatar, so the bar stays on one row. */
-@media (max-width: 639px) {
+/* On a phone, portrait or landscape, the app name gives its room to the tabs, filters and avatar, so the bar stays on one row (sayback#42). */
+@media (max-width: 639px), (orientation: landscape) and (max-height: 500px) {
   header:has(.topbar-slot) > div:first-child { display: none; }
   header:has(.topbar-slot) { flex-wrap: nowrap; }
 }
