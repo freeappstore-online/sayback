@@ -181,6 +181,13 @@ test('History lists what was played, newest first, and can be cleared', async ({
   const rows = page.locator('.practice ol li button');
   await rows.nth(0).click();
   await rows.nth(1).click();
+  // sayback#44: the conversation's title heads the card, and the queue lists only the current line and those after it.
+  await expect(page.locator('.practice > h2 + .card')).toBeVisible();
+  await expect(page.locator('.practice > h2')).toHaveText('Ordering noodles');
+  await expect(rows.nth(0)).toHaveAttribute('aria-current', 'true');
+  await expect(rows.nth(0)).toContainText('B: Two. Do you have a menu?');
+  await expect(rows).toHaveCount(6);
+  await expect(page.locator('.practice ol').getByText('A: Hello, how many people?')).toHaveCount(0);
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'History' }).click();
   const played = page.getByTestId('played').locator('li');
   await expect(played).toHaveCount(2);

@@ -54,6 +54,8 @@ export default function Practice({ settings, mine, position, setPosition, contro
   const found = position.id ? queue.findIndex((e) => e.id === position.id) : -1;
   const index = found >= 0 ? found : position.index < queue.length ? position.index : 0;
   const current = queue[index];
+  // The conversation the current line belongs to: its title heads the card (sayback#44).
+  const talk = groups[index] ? talks.find((c) => c.id === groups[index]) : undefined;
   const lookup = (id: string) => findOwnOrPack(id, mine);
   const setIndex = (i: number) => setPosition((p) => ({ ...p, index: i, id: queue[i]?.id ?? '' }));
 
@@ -98,13 +100,14 @@ export default function Practice({ settings, mine, position, setPosition, contro
       {controls && createPortal(phone ? filterButton : <div className="topbar-controls">{playback}{filterButton}</div>, controls)}
       {phone && <div className="bottom-bar">{playback}<StatusBar /></div>}
       {sheet && <FilterSheet initial={filters} keep={(id, filter) => allHeard(pack.conversations.find((c) => c.id === id)!, filter)} onClose={() => setSheet(false)} onApply={apply} />}
+      {talk && <h2>{talk.title}</h2>}
       <Card current={current} settings={settings} talking={onlyTalks}
         veiled={settings.hideTarget && session.running && !session.targetSpoken}
         running={session.running} shown={session.progress.completed + 1} leftMs={session.progress.leftMs}
         listening={session.listening} result={session.result} checkNote={session.checkNote} status={session.status} source={session.source} lookup={lookup}
         takes={takes} playingChip={session.playingChip} onPlayChip={session.playChip} />
       {session.summary && <CheckSummary summary={session.summary} lookup={lookup} />}
-      <Queue title={conversation && talks[0] ? talks[0].title : 'Queue'} headings={conversation ? undefined : headings} queue={queue} index={index} reverse={settings.reverse} hideTarget={settings.hideTarget} onChoose={session.choose} />
+      <Queue headings={headings} queue={queue} index={index} reverse={settings.reverse} hideTarget={settings.hideTarget} onChoose={session.choose} />
       <footer>Phrase pack v{pack.version} - <a href="https://freeappstore.online">FreeAppStore</a></footer>
     </div>
   );
