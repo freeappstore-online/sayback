@@ -40,6 +40,7 @@ test.describe('platform recordings', () => {
     await fetched;
     await page.getByRole('button', { name: 'Play', exact: true }).click();
     await expect(page.locator('.status')).toHaveText('Speaking source');
+    await page.getByRole('button', { name: 'Recordings and audio credits' }).click();
     await expect(page.locator('.source')).toHaveText('Audio: Kokoro v1.0 · af_heart (platform)');
     await expect(page.locator('.status')).toHaveText('Speaking target', { timeout: 15000 });
     await expect(page.locator('.source')).toHaveText(`Audio: ${fallbackLabel('hello-zh')}`);
@@ -51,6 +52,7 @@ test.describe('platform recordings', () => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Play', exact: true }).click();
     await expect(page.locator('.status')).toHaveText('Think', { timeout: 15000 });
+    await page.getByRole('button', { name: 'Recordings and audio credits' }).click();
     await expect(page.locator('.source')).toHaveText(`Audio: ${fallbackLabel('hello-en')}`);
   });
 
@@ -73,6 +75,7 @@ test.describe('platform recordings', () => {
     await page.addInitScript(() => localStorage.setItem('fas:sayback:settings', JSON.stringify({ thinkingSec: 0, practiceSec: 0, delaySec: 0, maxPhrases: 1 })));
     await page.goto('/');
     await page.getByRole('button', { name: 'Play', exact: true }).click();
+    await page.getByRole('button', { name: 'Recordings and audio credits' }).click();
     await expect(page.locator('.source')).toHaveText('Audio: browser voice');
     await expect(page.locator('.status')).toHaveText('Session complete: maximum phrases reached', { timeout: 15000 });
     expect(await page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken)).toEqual(['en-US:Hello', 'zh-CN:你好']);

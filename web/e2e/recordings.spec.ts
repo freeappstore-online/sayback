@@ -47,6 +47,7 @@ test.beforeEach(async ({ page }) => {
   });
   await page.goto('/');
   await expect(page.locator('.card .english')).toHaveText(first.en);
+  await page.getByRole('button', { name: 'Recordings and audio credits' }).click();
 });
 
 for (const lang of ['en', 'zh'] as const) {
@@ -66,6 +67,16 @@ test('tapping a chip plays that recording once, labels it and marks the chip', a
   await expect(chip).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('.status')).toHaveText('Ready');
   expect(await page.evaluate(() => window.__played)).toHaveLength(1);
+});
+
+test('tapping the English or Chinese text plays that phrase in that language with the best recording', async ({ page }) => {
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: `Play English: ${first.en}` }).click();
+  await expect.poll(() => page.evaluate(() => window.__played.length)).toBe(1);
+  await page.getByRole('button', { name: `Play Mandarin: ${first.zh}` }).click();
+  await expect.poll(() => page.evaluate(() => window.__played.length)).toBe(2);
+  expect((await page.evaluate(() => window.__played))[1]).toMatch(/zh/);
+  await expect(page.locator('.status')).toHaveText('Ready');
 });
 
 test('a human chip plays the human file and its attribution is visible on the card', async ({ page }) => {

@@ -120,6 +120,7 @@ test('own phrases play with the browser voice and ask for no recording', async (
   await page.goto('/');
   await expect(page.locator('.card')).toContainText('Good luck');
   await page.getByRole('button', { name: 'Play', exact: true }).click();
+  await page.getByRole('button', { name: 'Recordings and audio credits' }).click();
   await expect(page.locator('.source')).toHaveText('Audio: browser voice');
   await expect(page.locator('.status')).toHaveText('Session complete: maximum phrases reached', { timeout: 15000 });
   expect(await page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken)).toEqual(['en-US:Good luck', 'zh-CN:祝你好运']);

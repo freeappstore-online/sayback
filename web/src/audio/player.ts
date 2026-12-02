@@ -89,6 +89,13 @@ export class Player extends EventTarget {
   this.clip = false;
   this.wake = undefined;
  }
+ /** Plays an entry once outside any session as a session would: the selected sources in fallback order, then the browser voice (sayback#43). */
+ async playBest(entry: Playable, lang: Lang, rate: number, onSource?: (source: ClipSource) => void) {
+  this.stop();
+  const token = this.generation;
+  this.rate = rate;
+  await this.play(entry, lang, token, onSource);
+ }
  /** Plays one chosen recording once, outside any session (sayback#23); `clip` null is the browser voice. Rejects when it cannot play; resolves when it ends or is stopped. */
  async playOne(entry: Playable, lang: Lang, clip: Clip | null, rate: number, onSource?: (source: ClipSource) => void) {
   this.stop();

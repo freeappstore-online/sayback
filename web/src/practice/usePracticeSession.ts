@@ -18,8 +18,8 @@ const CHECK_GRACE_MS = 2500;
 export type CheckView = CheckResult & { id: string; replayed: boolean };
 export type Summary = { matched: number; close: number; missed: number; practise: string[] };
 export type Listening = null | 'command' | 'phrase';
-/** Names one recording chip of an entry. */
-export const chipKey = (id: string, lang: Lang, clip: Clip | null) => `${id}:${lang}:${clip?.url ?? 'browser'}`;
+/** Names one recording chip of an entry; `undefined` is the tapped text, which plays the best recording of the selected sources (sayback#43). */
+export const chipKey = (id: string, lang: Lang, clip: Clip | null | undefined) => `${id}:${lang}:${clip === undefined ? 'best' : clip?.url ?? 'browser'}`;
 
 /**
  * The practice session (sayback#5, #7, #8, #13, #20): plays the queue through the player with repeats, loop,
@@ -319,13 +319,14 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
     if (active.current) { Object.assign(session.current, orderFrom(i)); go(i); }
     else { picked.current = i; setIndex(i); recordPlayed(items.current[i].id); setPreviewing(true); run(i, true); }
   }
-  /** Plays one recording of an entry once, outside a session (sayback#23); `clip` null is the browser voice. */
-  function playChip(e: Playable, lang: Lang, clip: Clip | null) {
+  /** Plays one recording of an entry once, outside a session (sayback#23); `clip` null is the browser voice, `undefined` the best of the selected sources. */
+  function playChip(e: Playable, lang: Lang, clip?: Clip | null) {
     if (active.current) stop();
     const key = chipKey(e.id, lang, clip), token = ++chipToken.current, s = live.current;
     setPlayingChip(key); setStatus('Playing one recording');
-    player.playOne(e, lang, clip, (lang === 'zh') === s.reverse ? s.sourceRate : s.targetRate, setSource)
-      .catch(() => { if (token === chipToken.current) setStatus(`Recording unavailable: ${clip?.chip}`); })
+    const rate = (lang === 'zh') === s.reverse ? s.sourceRate : s.targetRate;
+    (clip === undefined ? player.playBest(e, lang, rate, setSource) : player.playOne(e, lang, clip, rate, setSource))
+      .catch(() => { if (token === chipToken.current) setStatus(`Recording unavailable: ${clip?.chip ?? (lang === 'zh' ? 'Mandarin' : 'English')}`); })
       .finally(() => {
         if (token !== chipToken.current) return;
         setPlayingChip(null);

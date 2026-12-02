@@ -1,38 +1,47 @@
+import { useState } from 'react';
+import { Modal } from '@freeappstore/sdk/ui';
 import { clipsFor, type Clip, type ClipSource, type Lang, type SetTakes } from '../audio/clips';
 import type { Playable } from '../data/packLoader';
 import { formatClock, type Settings } from '../session';
 import { commandWords } from '../speech/commands';
 import type { Level } from '../speech/compare';
+import { IconButton } from '../ui/IconButton';
+import { CloseIcon, SpeakerIcon } from '../ui/icons';
 import { chipKey, type CheckView, type Listening, type Summary } from './usePracticeSession';
 
 const levelLabel: Record<Level, string> = { match: 'Match', close: 'Close', missed: 'Missed' };
 type TextRole = 'original' | 'translation' | 'pinyin';
 
-/** The current entry or line, the session's progress, the pronunciation check's result and where the audio comes from. */
+/** The current entry or line (tap a text to hear it), the session's progress and the pronunciation check's result. Recordings, credits and the audio source are in a dialog (sayback#43). */
 export function Card({ current, settings, talking, veiled, running, shown, leftMs, listening, result, checkNote, status, source, lookup, takes, playingChip, onPlayChip }: {
   current: Playable | undefined; settings: Settings; talking: boolean;
   /** The target is hidden until it has been spoken. */
   veiled: boolean;
   running: boolean; shown: number; leftMs: number | null; listening: Listening; result: CheckView | null; checkNote: string | null;
   status: string; source: ClipSource | null; lookup: (id: string) => Playable | undefined;
-  takes: SetTakes; playingChip: string | null; onPlayChip: (e: Playable, lang: Lang, clip: Clip | null) => void;
+  takes: SetTakes; playingChip: string | null; onPlayChip: (e: Playable, lang: Lang, clip?: Clip | null) => void;
 }) {
+  const [audioOpen, setAudioOpen] = useState(false);
   const { reverse, showPinyin, maxPhrases } = settings;
   // Size is per device, inline; the typeface is a `.card-font-<id>` class from index.css.
   const text = (role: TextRole, cls: string) => ({ className: `${cls} card-font-${settings[`${role}Font`]}`, style: { fontSize: `${settings[`${role}Size`]}px` } });
   const enRole: TextRole = reverse ? 'translation' : 'original', zhRole: TextRole = reverse ? 'original' : 'translation';
+  const say = (lang: Lang, textOf: string, name: string) => current && (
+    <button type="button" className="say" aria-pressed={playingChip === chipKey(current.id, lang, undefined)} aria-label={`Play ${name}: ${textOf}`} onClick={() => onPlayChip(current, lang)}>{textOf}</button>
+  );
+  const enLang: Lang = 'en', zhLang: Lang = 'zh';
   return (
     <section className="card">
+      {current && <div className="card-tools"><IconButton label="Recordings and audio credits" icon={<SpeakerIcon />} onClick={() => setAudioOpen(true)} /></div>}
       {current ? <>
         {current.speaker && <p className="speaker" data-testid="speaker">Speaker {current.speaker}</p>}
-        {(!reverse || !veiled) && <p lang="en" {...text(enRole, 'english')}>{current.en}</p>}
+        {(!reverse || !veiled) && <p lang="en" {...text(enRole, 'english')}>{say(enLang, current.en, 'English')}</p>}
         {(reverse || !veiled) && <>
-          <p lang="zh-Hans" {...text(zhRole, 'chinese')}>{current.zh}</p>
-          {showPinyin && <p lang="zh-Latn-pinyin" {...text('pinyin', 'pinyin')}>{current.pinyin}</p>}
+          <p lang="zh-Hans" {...text(zhRole, 'chinese')}>{say(zhLang, current.zh, 'Mandarin')}</p>
+          {showPinyin && <p lang="zh-Latn-pinyin" {...text('pinyin', 'pinyin')}>{say(zhLang, current.pinyin, 'Mandarin (pinyin)')}</p>}
         </>}
         {veiled && <p>Target hidden until it has been spoken.</p>}
       </> : <p>No {talking ? 'conversations' : 'entries'} match these filters.</p>}
-      {current && <Recordings entry={current} langs={(['en', 'zh'] as const).filter((l) => !(veiled && l === (reverse ? 'en' : 'zh')))} takes={takes} playing={playingChip} onPlay={onPlayChip} />}
       {running && <p className="progress">{current?.speaker ? 'Line' : 'Phrase'} {shown}{maxPhrases > 0 ? ` of ${maxPhrases}` : ''}{leftMs !== null ? ` - ${formatClock(leftMs)} left` : ''}</p>}
       {listening && <p className="listening" data-testid="listening"><span className="dot" aria-hidden="true" />{listening === 'phrase' ? 'Listening. Say the phrase aloud' : `Listening. Say: ${commandWords(settings.commandLangs).join(', ')}`}</p>}
       {result && (
@@ -41,13 +50,21 @@ export function Card({ current, settings, talking, veiled, running, shown, leftM
           {result.replayed && <span> (after a replay)</span>}
           {result.heard && <p>Heard: {result.heard}</p>}
           {result.diffs.length > 0 && <p>Differs: {result.diffs.map((d) => `${d.text}${d.kind === 'tone' ? ' (tone)' : d.kind === 'missing' ? ' (missing)' : ''}`).join(', ')}</p>}
-          <p className="hint">A guide only: speech recognition can mishear you.</p>
         </div>
       )}
       {checkNote && <p role="status" className="hint">{checkNote}</p>}
       {/* Only the status and the check result are announced: the clock ticks every second (sayback#41). */}
       <p className="status" aria-live="polite">{status}</p>
-      {source && <p className="source" data-source={source.kind}>Audio: {source.label}</p>}
+      {audioOpen && current && (
+        <Modal open onClose={() => setAudioOpen(false)} ariaLabel="Recordings" maxWidth={560}>
+          <div className="filter-sheet">
+            <div className="row"><h2>Recordings</h2><IconButton label="Close recordings" icon={<CloseIcon />} onClick={() => setAudioOpen(false)} /></div>
+            <Recordings entry={current} langs={(['en', 'zh'] as const).filter((l) => !(veiled && l === (reverse ? 'en' : 'zh')))} takes={takes} playing={playingChip} onPlay={onPlayChip} />
+            {source && <p className="source" data-source={source.kind}>Audio: {source.label}</p>}
+            <p className="hint">The pronunciation check is a guide only: speech recognition can mishear you.</p>
+          </div>
+        </Modal>
+      )}
     </section>
   );
 }

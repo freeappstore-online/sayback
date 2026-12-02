@@ -76,7 +76,9 @@ test('Mandarin: a match, a close tone and a miss show a badge with the differing
   await say(page, '再见');
   await expect(result(page)).toHaveAttribute('data-level', 'missed');
   await expect(result(page)).toContainText('Differs');
-  await expect(result(page)).toContainText('A guide only');
+  await page.getByRole('button', { name: 'Recordings and audio credits' }).click();
+  await expect(page.getByRole('dialog', { name: 'Recordings' })).toContainText('guide only');
+  await page.keyboard.press('Escape');
   await stopSession(page);
   const summary = page.getByTestId('check-summary');
   await expect(summary).toContainText('1 matched, 1 close, 1 missed');

@@ -147,6 +147,12 @@ html { touch-action: manipulation; }
 .chips { margin-top: 0.9rem; }
 .chips button[aria-pressed=true], .primary { background: var(--accent); color: var(--paper); border-color: var(--accent); }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.25rem; min-height: 215px; }
+.card-tools { float: right; margin: -0.4rem -0.4rem 0 0.5rem; }
+.filter-sheet .hint { font-size: 0.85rem; margin: 0.75rem 0 0; }
+.filter-sheet .source { margin: 0.75rem 0 0; }
+.practice button.say { display: inline; min-height: 44px; max-width: 100%; padding: 0; margin: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; border-radius: var(--radius-sm); }
+.practice button.say[aria-pressed=true] { color: var(--accent); }
+.practice button.say:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .english { font-size: 1.35rem; font-weight: 700; }
 .chinese { font-size: 2rem; margin: 0.3em 0; }
 .english, .chinese, .pinyin { overflow-wrap: anywhere; }

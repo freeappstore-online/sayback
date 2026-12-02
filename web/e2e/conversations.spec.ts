@@ -91,6 +91,7 @@ test.describe(() => {
     page.on('request', (r) => { if (r.url().includes('/audio/en-zh-v1/')) requested.push(r.url()); });
     await openConversations(page, 'At the doctor');
     await play(page);
+    await page.getByRole('button', { name: 'Recordings and audio credits' }).click();
     await expect(page.locator('.source')).toHaveText('Audio: browser voice');
     await expect(speaker(page)).toHaveText('Speaker A');
     await expect(speaker(page)).toHaveText('Speaker B', { timeout: 15000 });
