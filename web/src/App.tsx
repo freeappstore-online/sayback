@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { ProfilePage, Shell, type ShellNavContext } from '@freeappstore/sdk/ui';
+import { ProfilePage, Shell, useStandalone, type ShellNavContext } from '@freeappstore/sdk/ui';
 import { fas } from './fas';
 import PlayedHistory from './PlayedHistory';
 import Practice from './Practice';
@@ -52,6 +52,8 @@ export default function App() {
   useEffect(() => { savePosition(position); }, [position]);
   // On a phone, Practice shows the status bar under its playback bar instead.
   const phonePractice = usePhone() && path !== '/profile' && path !== '/phrases' && path !== '/history';
+  // The status bar is for the installed app only, as in the current SDK; a browser tab installs from Profile (sayback#49).
+  const installed = useStandalone();
 
   useEffect(() => {
     const sync = () => setPath(currentPath());
@@ -74,7 +76,7 @@ export default function App() {
   const changePhrases = (next: Entry[]) => { setPhrases(next); return savePhrases(next); };
 
   return (
-    <Shell app={fas} appName="Sayback" nav={nav} renderNav={tabBar} onNavigate={navigate} profileHref="/profile" headerAppearance={false} statusBar={!phonePractice} headerActions={<div ref={setControls} className="topbar-slot" />}>
+    <Shell app={fas} appName="Sayback" nav={nav} renderNav={tabBar} onNavigate={navigate} profileHref="/profile" headerAppearance={false} statusBar={installed && !phonePractice} headerActions={<div ref={setControls} className="topbar-slot" />}>
       <div className={phonePractice ? "pb-28" : undefined}>
       {path === '/profile' ? (
         <ProfilePage app={fas} appName="Sayback" about="Listen to a phrase in English or Mandarin, think, and say it back. Your settings stay on this device.">

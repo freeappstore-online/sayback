@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import { createPortal } from 'react-dom';
-import { StatusBar } from '@freeappstore/sdk/ui';
+import { StatusBar, useStandalone } from '@freeappstore/sdk/ui';
 import { coreKeys, loadTakes, matchesAudio, playableSources, warmTakes, type SetTakes } from './audio/clips';
 import { Player } from './audio/player';
 import { findOwnOrPack, loadPack, type Conversation, type Entry, type Playable } from './data/packLoader';
@@ -35,7 +35,7 @@ export default function Practice({ settings, mine, position, setPosition, contro
   // With an Audio filter, the queue is only known once the manifests are in.
   const settled = loaded !== null || audio.length === 0;
   const [sheet, setSheet] = useState(false);
-  const phone = usePhone();
+  const phone = usePhone(), installed = useStandalone();
 
   // What the filters select: the entries of the selected types, then the lines of each matching conversation (sayback#28, #34).
   // Built only when the filters, own phrases or recordings change, not on every tick of the session clock (sayback#41).
@@ -101,7 +101,7 @@ export default function Practice({ settings, mine, position, setPosition, contro
   return (
     <div className="practice">
       {controls && createPortal(phone ? filterButton : <div className="topbar-controls">{playback}{filterButton}</div>, controls)}
-      {phone && <div className="bottom-bar">{playback}<StatusBar /></div>}
+      {phone && <div className="bottom-bar">{playback}{installed && <StatusBar />}</div>}
       {sheet && <FilterSheet initial={filters} recordedOnly={settings.recordedOnly} keep={(id, filter) => allHeard(pack.conversations.find((c) => c.id === id)!, playableSources(filter, settings.recordedOnly))} onClose={() => setSheet(false)} onApply={apply} />}
       {talk && <h2>{talk.title}</h2>}
       <Card current={current} settings={settings} talking={onlyTalks}

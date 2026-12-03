@@ -112,8 +112,9 @@ test('on a phone every playback control is in the bottom bar at 390px and 360px'
     const box = (await bottom.boundingBox())!;
     expect(box.y + box.height).toBeCloseTo(844, 0);
     if (width === 390) await page.screenshot({ path: 'test-results/bottom-bar-390.png' });
-    expect(box.height).toBeLessThan(110); // one row of controls and the status bar
-    await expect(bottom.getByRole('button', { name: 'Save to home screen' })).toBeVisible();
+    expect(box.height).toBeLessThan(110); // one row of controls
+    // A browser tab has no status bar; Profile has Install (sayback#49).
+    await expect(bottom.locator('[data-fas-status-bar]')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     for (const name of ['Previous', 'Play', 'Next', 'Replay', 'Stop']) {
       const b = bottom.getByRole('button', { name, exact: true });
@@ -211,6 +212,34 @@ test('nothing in the top bar changes size or place with the text size', async ({
     for (const scale of ['87.5%', '112.5%', '137.5%', '175%']) {
       await page.evaluate((s) => { document.documentElement.style.fontSize = s; }, scale);
       expect(await boxes(), `${width}px at ${scale}`).toEqual(normal);
+    }
+  }
+});
+
+// sayback#49: the status bar is for the installed app only, and never thicker than 16px (plus nothing for the safe area,
+// which a test browser does not have) at any text size.
+test('no status bar in a browser tab', async ({ page }) => {
+  for (const [width, height] of [[375, 812], [1280, 800]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await expect(page.getByRole('button', { name: /^Filters/ })).toBeVisible();
+    await expect(page.locator('[data-fas-status-bar]')).toHaveCount(0);
+  }
+});
+
+test('the installed status bar is 16px at every text size', async ({ page }) => {
+  await page.addInitScript(() => {
+    const real = window.matchMedia.bind(window);
+    window.matchMedia = (q: string) => (q.includes('display-mode: standalone') ? { ...real(q), matches: true, media: q, addEventListener() {}, removeEventListener() {} } as MediaQueryList : real(q));
+  });
+  const bar = page.locator('[data-fas-status-bar]');
+  for (const [width, height] of [[375, 812], [1280, 800]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await expect(bar).toHaveCount(1);
+    for (const scale of ['', '175%']) {
+      await page.evaluate((s) => { document.documentElement.style.fontSize = s; }, scale);
+      expect((await bar.boundingBox())!.height, `${width}px at ${scale || 'default'}`).toBe(16);
     }
   }
 });
