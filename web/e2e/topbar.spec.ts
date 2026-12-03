@@ -166,3 +166,24 @@ test('Profile has no text buttons of its own: Clear history is an icon button', 
   await expect(clear).toHaveAttribute('title', 'Clear history');
   await expect(clear).toHaveText('');
 });
+
+test.describe('installed on a touch device', () => {
+  test.use({ hasTouch: true, isMobile: true });
+  test('the status bar never shows in landscape, and shows in portrait (sayback#46)', async ({ page }) => {
+    // Pretend to be the installed app: the SDK shows its status bar only in standalone display mode.
+    await page.addInitScript(() => {
+      const real = window.matchMedia.bind(window);
+      window.matchMedia = (q: string) => (q.includes('display-mode: standalone') ? { ...real(q), matches: true, media: q, addEventListener() {}, removeEventListener() {} } as MediaQueryList : real(q));
+    });
+    const bar = page.locator('[data-fas-status-bar]');
+    for (const [width, height] of [[812, 375], [1024, 768]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto('/');
+      await expect(page.getByRole('button', { name: /^Filters/ })).toBeVisible();
+      await expect(bar).toHaveCount(1);
+      await expect(bar).toBeHidden();
+    }
+    await page.setViewportSize({ width: 375, height: 812 });
+    await expect(bar).toBeVisible();
+  });
+});

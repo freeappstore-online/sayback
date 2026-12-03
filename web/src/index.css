@@ -253,3 +253,11 @@ html { touch-action: manipulation; }
 .field-error { margin: 0.35rem 0 0; font-size: 0.85rem; font-weight: 600; color: var(--danger); }
 .phrase-form select { text-transform: capitalize; }
 }
+
+/* Never a status bar on a touch device in landscape (sayback#46, platform#913). Unlayered, so it beats the SDK's
+   utilities; the playback bar and the content pad for the safe area the strip padded. */
+@media (orientation: landscape) and (pointer: coarse) {
+  [data-fas-status-bar] { display: none !important; }
+  .bottom-bar { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  main { padding-bottom: env(safe-area-inset-bottom, 0px); }
+}
