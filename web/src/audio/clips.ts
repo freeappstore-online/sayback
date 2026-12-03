@@ -83,6 +83,12 @@ export function audioSources(sets: AudioSet[] = SETS): { id: string; label: stri
     { id: 'browser', label: 'Browser voice' },
   ];
 }
+/** The sources that may play: the selection, without the browser voice when only recordings may play (sayback#45). */
+export function playableSources(selected: string[], recordedOnly: boolean, sets: AudioSet[] = SETS): string[] {
+  if (!recordedOnly) return selected;
+  const recorded = selected.filter((s) => s !== 'browser');
+  return recorded.length ? recorded : audioSources(sets).map((s) => s.id).filter((s) => s !== 'browser');
+}
 /** The clips from the selected sources, in fallback order. */
 export function allowedClips(clips: Clip[], sources: string[]): Clip[] {
   return sources.length ? clips.filter((c) => sources.includes(c.source)) : clips;

@@ -55,3 +55,30 @@ test('the audio sources are remembered when the app is opened again (sayback#39)
   await expect(page.getByTestId('topbar-progress')).toHaveText('1/312');
   await expect(page.getByRole('button', { name: 'Filters, 1 active' })).toBeVisible();
 });
+
+test('only entries with a recording play when the setting is on (sayback#45)', async ({ page }) => {
+  await page.route('**/v1/apps/sayback/generation/sets/*/manifest', (route) => route.fulfill({ headers: cors, json: { artifacts: [] } }));
+  await page.goto('/profile');
+  const only = page.getByRole('checkbox', { name: /Only play entries with a recording/ });
+  await only.check();
+  await page.getByRole('link', { name: 'Practice' }).click();
+  // Without platform recordings: the pack entries with a human or bundled recording in both languages, no conversation line.
+  const progress = page.getByTestId('topbar-progress');
+  await expect(progress).not.toHaveText('1/1642');
+  await expect(progress).toHaveText(/^1\/\d+$/);
+  await page.getByRole('button', { name: /^Filters/ }).click();
+  const audio = page.getByRole('dialog', { name: 'Filters' }).getByRole('group', { name: 'Audio' });
+  await expect(audio.getByRole('button', { name: 'Human', exact: true })).toBeVisible();
+  await expect(audio.getByRole('button', { name: 'Browser voice', exact: true })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Close filters' }).click();
+  await applyFilters(page, { type: 'conversation' });
+  await expect(page.getByText('No conversations match these filters.')).toBeVisible();
+
+  // Saved on the device; turning it off brings everything back.
+  await page.reload();
+  await expect(page.getByText('No conversations match these filters.')).toBeVisible();
+  await page.goto('/profile');
+  await page.getByRole('checkbox', { name: /Only play entries with a recording/ }).uncheck();
+  await page.getByRole('link', { name: 'Practice' }).click();
+  await expect(page.getByTestId('topbar-progress')).toHaveText('1/361');
+});

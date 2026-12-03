@@ -52,6 +52,7 @@ export function PracticeSettings({ settings, phrases, onChange, onOpenPhrases }:
         <label className="field">Maximum phrases (0 = no limit)<input type="number" min="0" max="999" step="1" value={s.maxPhrases} onChange={(e) => update({ maxPhrases: Math.max(0, Math.floor(Number(e.target.value)) || 0) })} /></label>
         <label className="check"><input type="checkbox" checked={s.loop} onChange={(e) => update({ loop: e.target.checked })} /> Loop the queue</label>
         <label className="check"><input type="checkbox" checked={s.shuffle} onChange={(e) => update({ shuffle: e.target.checked })} /> Shuffle</label>
+        <label className="check"><input type="checkbox" checked={s.recordedOnly} onChange={(e) => update({ recordedOnly: e.target.checked })} /> Only play entries with a recording (never the browser voice)</label>
         <label className="check"><input type="checkbox" checked={s.continueConversations} onChange={(e) => update({ continueConversations: e.target.checked })} /> Continue to the next conversation (otherwise a conversation plays once and stops)</label>
         <label className="check"><input type="checkbox" checked={s.showPinyin} onChange={(e) => update({ showPinyin: e.target.checked })} /> Show pinyin</label>
         <label className="check"><input type="checkbox" checked={s.hideTarget} onChange={(e) => update({ hideTarget: e.target.checked })} /> Hide the target text until it has been spoken</label>

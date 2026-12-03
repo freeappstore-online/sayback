@@ -55,11 +55,14 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
   const live = useRef(settings); live.current = settings;
   const items = useRef(queue); items.current = queue;
   const blocks = useRef(groups); blocks.current = groups;
+  // The player's handlers are registered once: they must select with this render's queue, not the first one's.
+  const select = useRef(setIndex); select.current = setIndex;
   const active = useRef(false), pausedRef = useRef(false);
   // The item the learner selected (tap, or Next/Previous outside a session): a shuffled Play leads with it (sayback#41).
   const picked = useRef<number | null>(null);
   // The running session: play order (queue indices), position in it, phrases finished, time left.
-  const session = useRef({ order: [] as number[], cursor: 0, completed: 0, plays: 0, leftMs: null as number | null, expired: false });
+  // `failed`: items skipped in a row because no recording would play (sayback#45).
+  const session = useRef({ order: [] as number[], cursor: 0, completed: 0, plays: 0, leftMs: null as number | null, expired: false, failed: 0 });
   // Hands-free: the running command listener, whether the session waits for a command, and the latest handlers.
   const listener = useRef<{ cancel: () => void } | null>(null), awaiting = useRef(false);
   const advance = useRef(() => {});
@@ -100,6 +103,7 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
       // A tapped queue item (sayback#20) plays once outside a session.
       if (!active.current) { setPreviewing(false); setStatus('Ready'); return; }
       const s = session.current;
+      s.failed = 0;
       // Repeat the phrase before moving on, unless the time is up.
       if (!s.expired && !lastRepeat()) { s.plays++; run(s.order[s.cursor]); return; }
       s.completed++; s.plays = 0;
@@ -128,8 +132,19 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
       } else afterCheck();
     };
     const error = (e: Event) => {
+      const message = (e as CustomEvent<string>).detail, s = session.current;
+      // An item with no recording that plays (offline, or only recordings allowed) is skipped, not the end of the session,
+      // unless the time is up or nothing in the whole pass played (sayback#45).
+      if (active.current && message.startsWith('Recording unavailable') && !s.expired && ++s.failed < s.order.length) {
+        s.plays = 0;
+        if (s.cursor + 1 < s.order.length) s.cursor++;
+        else if (live.current.loop) { s.order = nextPass(); s.cursor = 0; }
+        else { finish(stopMessages.end); return; }
+        go(s.order[s.cursor]);
+        return;
+      }
       teardown();
-      setRunning(false); setPaused(false); setPreviewing(false); setStatus((e as CustomEvent<string>).detail);
+      setRunning(false); setPaused(false); setPreviewing(false); setStatus(message);
     };
     player.addEventListener('ended', ended);
     player.addEventListener('practiced', practiced);
@@ -191,7 +206,7 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
       onSource: setSource,
     });
   }
-  function go(i: number) { session.current.plays = 0; check.current.replayed = false; setIndex(i); recordPlayed(items.current[i].id); run(i); }
+  function go(i: number) { session.current.plays = 0; check.current.replayed = false; select.current(i); recordPlayed(items.current[i].id); run(i); }
 
   function stopCheckListener() {
     const c = check.current;
@@ -292,7 +307,7 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
     const minutes = live.current.sessionMinutes;
     const fresh = !live.current.shuffle || picked.current === index || !lastPlayed().has(items.current[index].id);
     picked.current = null; setPreviewing(false);
-    session.current = { ...orderFrom(index, fresh), completed: 0, plays: 0, leftMs: minutes > 0 ? minutes * 60000 : null, expired: false };
+    session.current = { ...orderFrom(index, fresh), completed: 0, plays: 0, leftMs: minutes > 0 ? minutes * 60000 : null, expired: false, failed: 0 };
     setProgress({ completed: 0, leftMs: session.current.leftMs }); setSummary(null); setResult(null); setCheckNote(null);
     check.current.records = new Map(); check.current.replayed = false;
     if (live.current.checkPronunciation) void import('../speech/compare');

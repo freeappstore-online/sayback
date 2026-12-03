@@ -28,6 +28,8 @@ export type Settings = {
   /** Start again from the first entry when the queue ends. */
   loop: boolean;
   shuffle: boolean;
+  /** Never use the browser voice: only entries with a recording are queued and played (sayback#45). */
+  recordedOnly: boolean;
   /** After a conversation's last line, go on to the next item instead of stopping (sayback#34). */
   continueConversations: boolean;
   /** Play each phrase this many times before moving on. */
@@ -72,6 +74,7 @@ export const defaultSettings: Settings = {
   maxPhrases: 0,
   loop: false,
   shuffle: false,
+  recordedOnly: false,
   continueConversations: false,
   repeatCount: 1,
   sourceRate: 1,
@@ -114,6 +117,7 @@ export function normalizeSettings(raw: unknown): Settings {
     maxPhrases: number(r.maxPhrases, 0, 999, d.maxPhrases, true),
     loop: flag(r.loop, d.loop),
     shuffle: flag(r.shuffle, d.shuffle),
+    recordedOnly: flag(r.recordedOnly, d.recordedOnly),
     continueConversations: flag(r.continueConversations, d.continueConversations),
     repeatCount: number(r.repeatCount, 1, 5, d.repeatCount, true),
     // A saved single speed from before sayback#18 seeds both sides.

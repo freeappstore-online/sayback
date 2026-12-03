@@ -1,7 +1,7 @@
 import { expect, test, vi } from 'vitest';
 import { loadPack } from '../data/packLoader';
 import humanManifest from './human.json';
-import { audioSources, bundledUrl, clipsFor, humanUrl, licenceUrl, matchesAudio, loadTakes, manifestUrls, takesFromManifest, warmTakes, type AudioSet, type Human } from './clips';
+import { audioSources, playableSources, bundledUrl, clipsFor, humanUrl, licenceUrl, matchesAudio, loadTakes, manifestUrls, takesFromManifest, warmTakes, type AudioSet, type Human } from './clips';
 
 const manifest = {
   artifacts: [
@@ -68,6 +68,18 @@ test('the Audio filter keeps entries with a selected source in both languages', 
   expect(pass(['zh-best', 'bundled'])).toEqual(['hello', 'goodbye']);
   expect(pass(['browser'])).toHaveLength(4);
   expect(pass([])).toHaveLength(4);
+});
+
+// sayback#45: only recordings play, never the browser voice.
+test('only recorded audio drops the browser voice from the sources', () => {
+  expect(playableSources([], false, sets)).toEqual([]);
+  expect(playableSources(['browser', 'human'], false, sets)).toEqual(['browser', 'human']);
+  expect(playableSources(['browser', 'human'], true, sets)).toEqual(['human']);
+  const recorded = ['zh-best', 'zh-lower', 'en-best', 'human', 'bundled'];
+  expect(playableSources([], true, sets)).toEqual(recorded);
+  expect(playableSources(['browser'], true, sets)).toEqual(recorded);
+  const both = new Map([['zh-best', takesFromManifest({ artifacts: [{ key: 'line-zh', url: '/l' }] })]]);
+  expect(['hello', 'line', 'own_x'].filter((id) => matchesAudio(id, playableSources([], true, sets), both, sets))).toEqual(['hello']);
 });
 
 test('the sources list each set, then human, bundled and the browser voice', () => {

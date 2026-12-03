@@ -110,3 +110,14 @@ test('Stop ends a tapped item playing outside a session', async ({ page }) => {
   await expect(page.locator('.status')).toHaveText('Ready');
   await expect(stop).toBeDisabled();
 });
+
+test('with only recordings, an item whose recording fails is skipped instead of ending the session (sayback#45)', async ({ page }) => {
+  await seed(page, { recordedOnly: true, thinkingSec: 5, practiceSec: 5, delaySec: 0 });
+  await page.route('**/audio/**/hello-*.m4a', (route) => route.abort());
+  await page.goto('/');
+  await expect(page.locator('ol li button[aria-current="true"]')).toContainText('Hello');
+  await bar(page).getByRole('button', { name: 'Play', exact: true }).click();
+  await expect(progress(page)).toHaveText(/^2\//);
+  await expect(bar(page).getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
+  await expect(page.locator('.status')).not.toContainText('Recording unavailable');
+});

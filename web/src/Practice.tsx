@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import { createPortal } from 'react-dom';
 import { StatusBar } from '@freeappstore/sdk/ui';
-import { coreKeys, loadTakes, matchesAudio, warmTakes, type SetTakes } from './audio/clips';
+import { coreKeys, loadTakes, matchesAudio, playableSources, warmTakes, type SetTakes } from './audio/clips';
 import { Player } from './audio/player';
 import { findOwnOrPack, loadPack, type Conversation, type Entry, type Playable } from './data/packLoader';
 import { Card, CheckSummary } from './practice/Card';
@@ -25,7 +25,9 @@ const noTakes: SetTakes = new Map();
 export default function Practice({ settings, mine, position, setPosition, controls }: {
   settings: Settings; mine: Entry[]; position: Position; setPosition: Dispatch<SetStateAction<Position>>; controls: HTMLElement | null;
 }) {
-  const { conversation, topic, difficulty, type, audio } = position;
+  const { conversation, topic, difficulty, type } = position;
+  // The sources that may play: the Audio filter's, without the browser voice when only recordings play (sayback#45).
+  const audio = useMemo(() => playableSources(position.audio, settings.recordedOnly), [position.audio, settings.recordedOnly]);
   const [player] = useState(() => new Player());
   // The platform's recordings, by set: they drive the audio fallback and the Audio filter (sayback#25, #30). Null until first loaded.
   const [loaded, setLoaded] = useState(loadedTakes);
@@ -81,7 +83,7 @@ export default function Practice({ settings, mine, position, setPosition, contro
   // Sessions play only the selected sources (sayback#33).
   useEffect(() => { player.sources = audio; }, [player, audio]);
 
-  const filters: Filters = { conversation, topic, difficulty, type, audio };
+  const filters: Filters = { conversation, topic, difficulty, type, audio: position.audio };
   const filtersOn = activeFilters(filters);
   // Applying changed filters stops the session and starts the new queue at the top.
   const apply = (f: Filters) => {
@@ -99,7 +101,7 @@ export default function Practice({ settings, mine, position, setPosition, contro
     <div className="practice">
       {controls && createPortal(phone ? filterButton : <div className="topbar-controls">{playback}{filterButton}</div>, controls)}
       {phone && <div className="bottom-bar">{playback}<StatusBar /></div>}
-      {sheet && <FilterSheet initial={filters} keep={(id, filter) => allHeard(pack.conversations.find((c) => c.id === id)!, filter)} onClose={() => setSheet(false)} onApply={apply} />}
+      {sheet && <FilterSheet initial={filters} recordedOnly={settings.recordedOnly} keep={(id, filter) => allHeard(pack.conversations.find((c) => c.id === id)!, playableSources(filter, settings.recordedOnly))} onClose={() => setSheet(false)} onApply={apply} />}
       {talk && <h2>{talk.title}</h2>}
       <Card current={current} settings={settings} talking={onlyTalks}
         veiled={settings.hideTarget && session.running && !session.targetSpoken}

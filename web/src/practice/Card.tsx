@@ -59,7 +59,7 @@ export function Card({ current, settings, talking, veiled, running, shown, leftM
         <Modal open onClose={() => setAudioOpen(false)} ariaLabel="Recordings" maxWidth={560}>
           <div className="filter-sheet">
             <div className="row"><h2>Recordings</h2><IconButton label="Close recordings" icon={<CloseIcon />} onClick={() => setAudioOpen(false)} /></div>
-            <Recordings entry={current} langs={(['en', 'zh'] as const).filter((l) => !(veiled && l === (reverse ? 'en' : 'zh')))} takes={takes} playing={playingChip} onPlay={onPlayChip} />
+            <Recordings entry={current} browser={!settings.recordedOnly} langs={(['en', 'zh'] as const).filter((l) => !(veiled && l === (reverse ? 'en' : 'zh')))} takes={takes} playing={playingChip} onPlay={onPlayChip} />
             {source && <p className="source" data-source={source.kind}>Audio: {source.label}</p>}
             <p className="hint">The pronunciation check is a guide only: speech recognition can mishear you.</p>
           </div>
@@ -84,8 +84,8 @@ const langName: Record<Lang, string> = { en: 'English', zh: 'Mandarin' };
 const langTag: Record<Lang, string> = { en: 'EN', zh: '中文' };
 
 /** Every recording of the entry per language, in fallback order, plus the browser voice: tap one to hear it once (sayback#23). Human recordings are credited. */
-function Recordings({ entry, langs, takes, playing, onPlay }: {
-  entry: Playable; langs: Lang[]; takes: SetTakes; playing: string | null; onPlay: (e: Playable, lang: Lang, clip: Clip | null) => void;
+function Recordings({ entry, browser, langs, takes, playing, onPlay }: {
+  entry: Playable; /** Offer the browser voice (not when only recordings play, sayback#45). */ browser: boolean; langs: Lang[]; takes: SetTakes; playing: string | null; onPlay: (e: Playable, lang: Lang, clip: Clip | null) => void;
 }) {
   const rows = langs.map((lang) => ({ lang, clips: clipsFor(entry.id, lang, takes) }));
   const credits = rows.flatMap((r) => r.clips.flatMap((c) => (c.human ? [{ lang: r.lang, url: c.url, human: c.human }] : [])));
@@ -99,7 +99,7 @@ function Recordings({ entry, langs, takes, playing, onPlay }: {
         <div key={r.lang} className="recordings" role="group" aria-label={`${langName[r.lang]} recordings`}>
           <span className="rec-lang" aria-hidden="true">{langTag[r.lang]}</span>
           {r.clips.map((c) => chip(r.lang, c, c.chip))}
-          {typeof speechSynthesis !== 'undefined' && chip(r.lang, null, 'Browser voice')}
+          {browser && typeof speechSynthesis !== 'undefined' && chip(r.lang, null, 'Browser voice')}
         </div>
       ))}
       {credits.length > 0 && (

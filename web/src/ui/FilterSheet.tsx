@@ -12,7 +12,6 @@ export type Filters = { conversation: string; topic: string; difficulty: string;
 const conversations = loadPack().conversations;
 const label = (v: string) => (v === 'all' ? 'All' : v);
 export const activeFilters = (f: Filters) => [f.topic, f.difficulty].filter((v) => v !== 'all').length + [f.type, f.audio].filter((v) => v.length).length + (f.conversation ? 1 : 0);
-const sources = audioSources(), sourceIds = sources.map((s) => s.id);
 
 /** A single choice, or several when `value` is an array. */
 function Group({ name, options, value, onPick, labelOf = label }: { name: string; options: string[]; value: string | string[]; onPick: (v: string) => void; labelOf?: (v: string) => string }) {
@@ -25,8 +24,10 @@ function Group({ name, options, value, onPick, labelOf = label }: { name: string
 }
 
 /** Topic, difficulty, types and audio sources, kept as a draft until Apply so browsing does not stop playback. The `conversation` type can also narrow to one conversation (sayback#28, #34). */
-export function FilterSheet({ initial, keep = () => true, onApply, onClose }: { initial: Filters; /** Whether a conversation passes the draft's Audio filter. */ keep?: (conversationId: string, audio: string[]) => boolean; onApply: (f: Filters) => void; onClose: () => void }) {
+export function FilterSheet({ initial, recordedOnly = false, keep = () => true, onApply, onClose }: { initial: Filters; /** Only recordings play, so the browser voice is not offered (sayback#45). */ recordedOnly?: boolean; /** Whether a conversation passes the draft's Audio filter. */ keep?: (conversationId: string, audio: string[]) => boolean; onApply: (f: Filters) => void; onClose: () => void }) {
   const [draft, setDraft] = useState(initial);
+  const sources = audioSources().filter((s) => !recordedOnly || s.id !== 'browser'), sourceIds = sources.map((s) => s.id);
+  const audio = draft.audio.filter((id) => sourceIds.includes(id));
   const pick = (key: keyof Filters) => (v: string) => setDraft((d) => ({ ...d, [key]: v }));
   const picking = draft.type.includes(CONVERSATION);
   const talks = picking ? filterConversations(conversations, draft.topic, draft.difficulty).filter((c) => keep(c.id, draft.audio)) : [];
@@ -43,7 +44,7 @@ export function FilterSheet({ initial, keep = () => true, onApply, onClose }: { 
         <Group name="Topic" options={topics} value={draft.topic} onPick={pick('topic')} labelOf={topicLabel} />
         <Group name="Difficulty" options={difficulties} value={draft.difficulty} onPick={pick('difficulty')} />
         <Group name="Type (pick any)" options={['all', ...types]} value={draft.type.length ? draft.type : 'all'} onPick={(v) => setDraft((d) => ({ ...d, type: v === 'all' ? [] : toggleIn(types, d.type, v) }))} />
-        <Group name="Audio (pick any)" options={['all', ...sources.map((s) => s.id)]} value={draft.audio.length ? draft.audio : 'all'}
+        <Group name="Audio (pick any)" options={['all', ...sources.map((s) => s.id)]} value={audio.length ? audio : 'all'}
           onPick={(v) => setDraft((d) => ({ ...d, audio: v === 'all' ? [] : toggleIn(sourceIds, d.audio, v) }))} labelOf={(v) => sources.find((s) => s.id === v)?.label ?? 'All'} />
         {picking && (talks.length
           ? <Group name="Conversation" options={['all', ...talks.map((c) => c.id)]} value={talk?.id ?? 'all'} onPick={(v) => setDraft((d) => ({ ...d, conversation: v === 'all' ? '' : v }))} labelOf={(id) => talks.find((c) => c.id === id)?.title ?? 'All'} />
