@@ -112,7 +112,8 @@ export default function Practice({ settings, mine, position, setPosition, contro
         takes={takes} playingChip={session.playingChip} onPlayChip={session.playChip} />
       {session.summary && <CheckSummary summary={session.summary} lookup={lookup} />}
       <Queue headings={headings} queue={queue} index={index} ahead={session.ahead} reverse={settings.reverse} hideTarget={settings.hideTarget} onChoose={session.choose} />
-      <footer>Phrase pack v{pack.version} - <a href="https://freeappstore.online">FreeAppStore</a></footer>
+      {/* The status bar links to the store page; no attribution here (sayback#51). */}
+      <footer>Phrase pack v{pack.version}</footer>
     </div>
   );
 }
