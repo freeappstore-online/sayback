@@ -261,3 +261,7 @@ html { touch-action: manipulation; }
   .bottom-bar { padding-bottom: env(safe-area-inset-bottom, 0px); }
   main { padding-bottom: env(safe-area-inset-bottom, 0px); }
 }
+
+/* The top bar is a fixed 49px at every text size, as in SDK 0.21 (platform#908, sayback#47): SDK 0.20 pads it by 0.5rem,
+   which made it 61px and grew with the text size. Unlayered, so it beats the SDK's padding utility. */
+header:has(.topbar-slot) { padding: 2px 8px; }

@@ -187,3 +187,15 @@ test.describe('installed on a touch device', () => {
     await expect(bar).toBeVisible();
   });
 });
+
+test('the top bar is 49px at every width and text size (sayback#47)', async ({ page }) => {
+  for (const [width, height] of [[375, 812], [812, 375], [1280, 800]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await expect(page.getByRole('button', { name: /^Filters/ })).toBeVisible();
+    expect((await header(page).boundingBox())!.height).toBe(49);
+  }
+  // The largest text size: the root font grows, the bar does not.
+  await page.evaluate(() => { document.documentElement.style.fontSize = '150%'; });
+  expect((await header(page).boundingBox())!.height).toBe(49);
+});
