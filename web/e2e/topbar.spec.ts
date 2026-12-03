@@ -195,7 +195,22 @@ test('the top bar is 49px at every width and text size (sayback#47)', async ({ p
     await expect(page.getByRole('button', { name: /^Filters/ })).toBeVisible();
     expect((await header(page).boundingBox())!.height).toBe(49);
   }
-  // The largest text size: the root font grows, the bar does not.
-  await page.evaluate(() => { document.documentElement.style.fontSize = '150%'; });
-  expect((await header(page).boundingBox())!.height).toBe(49);
+});
+
+// sayback#48: every text size step (SDK 0.20: 87.5% to 175% root font) leaves every element of the bar where and as big as it was.
+test('nothing in the top bar changes size or place with the text size', async ({ page }) => {
+  const boxes = () => page.evaluate(() => [...document.querySelectorAll('header, header *')].map((el) => { const r = el.getBoundingClientRect(); return [el.tagName, r.x, r.y, r.width, r.height].map((v) => typeof v === 'number' ? Math.round(v) : v).join(' '); }));
+  for (const [width, height] of [[375, 812], [812, 375], [1280, 800]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    // Wait for the queue and the controls to settle: the progress count's width moves what follows it.
+    await expect(page.getByTestId('topbar-progress')).toHaveText(/^1\/\d+$/);
+    await page.waitForLoadState('networkidle');
+    await expect.poll(boxes).toEqual(await boxes());
+    const normal = await boxes();
+    for (const scale of ['87.5%', '112.5%', '137.5%', '175%']) {
+      await page.evaluate((s) => { document.documentElement.style.fontSize = s; }, scale);
+      expect(await boxes(), `${width}px at ${scale}`).toEqual(normal);
+    }
+  }
 });

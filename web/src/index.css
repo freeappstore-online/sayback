@@ -262,6 +262,8 @@ html { touch-action: manipulation; }
   main { padding-bottom: env(safe-area-inset-bottom, 0px); }
 }
 
-/* The top bar is a fixed 49px at every text size, as in SDK 0.21 (platform#908, sayback#47): SDK 0.20 pads it by 0.5rem,
-   which made it 61px and grew with the text size. Unlayered, so it beats the SDK's padding utility. */
-header:has(.topbar-slot) { padding: 2px 8px; }
+/* The top bar never scales with the text size (sayback#47, #48; platform#908): a fixed 49px with px padding, gaps and
+   app name, where SDK 0.20 uses rem. Unlayered, so it beats the SDK's utilities. */
+header:has(.topbar-slot) { padding: 2px 8px; gap: 8px; }
+header:has(.topbar-slot) .gap-2 { gap: 8px; }
+header:has(.topbar-slot) > div:first-child > span { font-size: 16px; line-height: 24px; }

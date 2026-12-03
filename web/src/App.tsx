@@ -25,7 +25,7 @@ const icons: Record<string, ReactNode> = {
  * Phones show the icon only, wider screens the label too; sizes are in px so the text size preference never resizes them (sayback#35).
  */
 const tabBar = ({ items, currentPath, onNavigate }: ShellNavContext) => (
-  <nav aria-label="Main" className="flex items-stretch gap-1">
+  <nav aria-label="Main" className="flex items-stretch gap-[4px]">
     {items.map((item) => (
       <a key={item.href} href={item.href} aria-label={item.label} title={item.label} aria-current={currentPath.split('?')[0] === item.href ? 'page' : undefined}
         onClick={(e) => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && e.button === 0) { e.preventDefault(); onNavigate(item.href); } }}
