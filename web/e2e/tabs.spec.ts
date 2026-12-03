@@ -18,7 +18,7 @@ test('the practice screen opens on the now-playing card, with no hero text', asy
   await page.screenshot({ path: 'test-results/tabs-390-practice.png' });
 });
 
-test('on a phone the top bar has the Practice tab, Filters and Profile, and keeps the queue position', async ({ page }) => {
+test('on a phone the top bar has the Practice tab, Filters and Settings, and keeps the queue position', async ({ page }) => {
   await page.goto('/');
   const header = page.locator('header');
   const box = (await header.boundingBox())!;
@@ -26,7 +26,7 @@ test('on a phone the top bar has the Practice tab, Filters and Profile, and keep
   expect(box.height).toBeLessThan(70); // one row
   await expect(tabs(page).getByRole('link')).toHaveText(['Practice', 'My phrases', 'History']);
   await expect(tabs(page).getByRole('link', { name: 'Practice' })).toHaveAttribute('aria-current', 'page');
-  const profile = header.getByRole('link', { name: 'Profile', exact: true });
+  const profile = header.getByRole('link', { name: 'Settings', exact: true });
   for (const target of [tabs(page).getByRole('link', { name: 'Practice' }), header.getByRole('button', { name: 'Filters', exact: true }), profile]) {
     await expect(target).toBeVisible();
     expect((await target.boundingBox())!.height).toBeGreaterThanOrEqual(44);
@@ -37,7 +37,7 @@ test('on a phone the top bar has the Practice tab, Filters and Profile, and keep
   await page.locator('ol li button').nth(2).click();
   const english = await page.locator('.card .english').textContent();
   await profile.click();
-  await expect(page).toHaveURL(/\/profile$/);
+  await expect(page).toHaveURL(/\/settings$/);
   await expect(tabs(page).getByRole('link', { name: 'Practice' })).not.toHaveAttribute('aria-current', 'page');
   await page.screenshot({ path: 'test-results/tabs-390-profile.png' });
 
@@ -49,11 +49,11 @@ test('on a phone the top bar has the Practice tab, Filters and Profile, and keep
   await expect(page.getByTestId('topbar-progress')).toHaveText(/^3\//);
 });
 
-test('on a wide screen the tabs are inline in the header and Profile is the avatar', async ({ page }) => {
+test('on a wide screen the tabs are inline in the header and Settings is the avatar', async ({ page }) => {
   await page.setViewportSize({ width: 1200, height: 800 });
   await page.goto('/');
   const bar = tabs(page);
   expect((await bar.boundingBox())!.y).toBeLessThan(100);
   await expect(bar.getByRole('link', { name: 'Practice' })).toHaveAttribute('aria-current', 'page');
-  await expect(bar.getByRole('link', { name: 'Profile' })).toBeHidden();
+  await expect(bar.getByRole('link', { name: 'Settings' })).toBeHidden();
 });

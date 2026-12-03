@@ -37,8 +37,8 @@ async function trackAudio(page: Page) {
 }
 
 test('practice settings are saved on the device and still applied after a reload', async ({ page }) => {
-  await page.goto('/profile');
-  await expect(page.getByRole('heading', { name: 'Profile' })).toBeVisible();
+  await page.goto('/settings');
+  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Practice' })).toBeVisible();
   await page.getByLabel('Language direction').selectOption('zh-en');
   await page.getByLabel('Thinking pause').fill('4');
@@ -81,7 +81,7 @@ test('practice settings are saved on the device and still applied after a reload
   await expect(card(page)).not.toContainText('shuǐ');
 });
 
-test('the Profile page is reachable by keyboard and Practice keeps its place', async ({ page }) => {
+test('the Settings page is reachable by keyboard and Practice keeps its place', async ({ page }) => {
   await page.goto('/');
   await applyFilters(page, { topic: 'Food and drink' });
   await page.locator('ol li button').nth(1).click();
@@ -90,10 +90,10 @@ test('the Profile page is reachable by keyboard and Practice keeps its place', a
   const english = await card(page).locator('.english').textContent();
 
   await page.locator('body').focus();
-  await tabTo(page, 'Profile');
+  await tabTo(page, 'Settings');
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/profile$/);
-  await expect(page.getByRole('heading', { name: 'Profile' })).toBeVisible();
+  await expect(page).toHaveURL(/\/settings$/);
+  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
 
   await tabTo(page, 'Practice');
   await page.keyboard.press('Enter');
@@ -103,19 +103,19 @@ test('the Profile page is reachable by keyboard and Practice keeps its place', a
   await expect(card(page).locator('.english')).toHaveText(english!);
 
   // Browser Back returns to the same place too.
-  await page.locator('header').getByRole('link', { name: 'Profile', exact: true }).click();
+  await page.locator('header').getByRole('link', { name: 'Settings', exact: true }).click();
   await page.goBack();
   await expect(card(page).locator('.english')).toHaveText(english!);
 });
 
-test('playback stops when Profile opens', async ({ page }) => {
+test('playback stops when Settings opens', async ({ page }) => {
   await trackAudio(page);
   await page.addInitScript(() => localStorage.setItem('fas:sayback:settings', JSON.stringify({ thinkingSec: 5, practiceSec: 5, delaySec: 5 })));
   await page.goto('/');
   await play(page);
   await expect(page.locator('.status')).toHaveText('Speaking source');
-  await page.locator('header').getByRole('link', { name: 'Profile', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Profile' })).toBeVisible();
+  await page.locator('header').getByRole('link', { name: 'Settings', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
   const states = await page.evaluate(() => (window as unknown as { __audio: HTMLMediaElement[] }).__audio.map((a) => a.paused));
   expect(states.length).toBeGreaterThan(0);
   expect(states.every(Boolean)).toBe(true);
@@ -148,12 +148,12 @@ test('repeat plays each phrase that many times before moving on', async ({ page 
   expect(played.slice(0, 5)).toEqual(['hello-en.m4a', 'hello-zh.m4a', 'hello-en.m4a', 'hello-zh.m4a', 'good-morning-en.m4a']);
 });
 
-test('the practice screen has no settings and Profile has them all', async ({ page }) => {
+test('the practice screen has no settings and Settings has them all', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('input[type=range], input[type=number], input[type=checkbox]')).toHaveCount(0);
   await expect(page.getByLabel('Language direction')).toHaveCount(0);
   await expect(page.getByLabel('Loop the queue')).toHaveCount(0);
-  await page.locator('header').getByRole('link', { name: 'Profile', exact: true }).click();
+  await page.locator('header').getByRole('link', { name: 'Settings', exact: true }).click();
   await expect(page.locator('.practice-settings input[type=range]')).toHaveCount(8);
   await expect(page.locator('.practice-settings input[type=number]')).toHaveCount(3);
   await expect(page.locator('.practice-settings input[type=checkbox]')).toHaveCount(8); // six (with Continue to the next conversation and Only play entries with a recording), plus the hands-free and pronunciation check toggles (shown where the browser has speech recognition)
@@ -169,6 +169,6 @@ test('card text size and font apply to the original, translation and pinyin sepa
   await expect(page.locator('.chinese')).toHaveCSS('font-family', /^ui-serif, serif$/);
   await expect(page.locator('.chinese')).toHaveAttribute('lang', 'zh-Hans');
   await expect(page.locator('.pinyin')).toHaveCSS('font-size', '30px');
-  await page.goto('/profile');
+  await page.goto('/settings');
   await expect(page.getByLabel(/Original size: 40px/)).toBeVisible();
 });

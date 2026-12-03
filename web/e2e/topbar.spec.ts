@@ -113,7 +113,7 @@ test('on a phone every playback control is in the bottom bar at 390px and 360px'
     expect(box.y + box.height).toBeCloseTo(844, 0);
     if (width === 390) await page.screenshot({ path: 'test-results/bottom-bar-390.png' });
     expect(box.height).toBeLessThan(110); // one row of controls
-    // A browser tab has no status bar; Profile has Install (sayback#49).
+    // A browser tab has no status bar; Settings has Install (sayback#49).
     await expect(bottom.locator('[data-fas-status-bar]')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     for (const name of ['Previous', 'Play', 'Next', 'Replay', 'Stop']) {
@@ -160,9 +160,9 @@ test('the controls stay in view while the queue scrolls', async ({ page }) => {
   expect(last.y + last.height).toBeLessThanOrEqual(bar.y);
 });
 
-test('Profile has no text buttons of its own: Clear history is an icon button', async ({ page }) => {
+test('Settings has no text buttons of its own: Clear history is an icon button', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('fas:sayback:history', JSON.stringify([{ at: '2026-01-01T00:00:00.000Z', matched: 1, close: 0, missed: 0, practise: [] }])));
-  await page.goto('/profile');
+  await page.goto('/settings');
   const clear = page.getByRole('button', { name: 'Clear history' });
   await expect(clear).toHaveAttribute('title', 'Clear history');
   await expect(clear).toHaveText('');

@@ -81,12 +81,12 @@ test('add with keyboard typing, pinyin pre-fill, validation, edit, reload and de
   await expect(row).toContainText('How are you');
 });
 
-test('own phrases are reachable from Profile and the tab bar, and filter under My phrases', async ({ page }) => {
+test('own phrases are reachable from Settings and the tab bar, and filter under My phrases', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('fas:sayback:myPhrases', JSON.stringify([
     { id: 'own_a', en: 'Good luck', zh: '祝你好运', pinyin: 'zhù nǐ hǎo yùn', topic: 'my-phrases', difficulty: '', type: 'phrase' },
     { id: 'own_b', en: 'Tea', zh: '茶', pinyin: 'chá', topic: 'my-phrases', difficulty: 'beginner', type: 'word' },
   ])));
-  await page.goto('/profile');
+  await page.goto('/settings');
   await page.getByRole('button', { name: 'Open My phrases' }).click();
   await expect(page).toHaveURL(/\/phrases$/);
   await expect(page.locator('.phrase-list li')).toHaveCount(2);
@@ -152,6 +152,6 @@ test('a shorter queue starts at the top again, and the history names own phrases
   await page.addInitScript(() => localStorage.setItem('fas:sayback:myPhrases', JSON.stringify([
     { id: 'own_b', en: 'Tea', zh: '茶', pinyin: 'chá', topic: 'my-phrases', difficulty: 'beginner', type: 'word' },
   ])));
-  await page.goto('/profile');
+  await page.goto('/settings');
   await expect(page.getByTestId('check-history')).toContainText('Practise again: Tea');
 });

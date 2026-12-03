@@ -29,8 +29,8 @@ const seed = (page: Page, extra: Record<string, unknown> = {}) =>
   }, extra);
 const tab = (page: Page, name: string) => page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name }).click();
 
-test('Profile lists every preset with a preview', async ({ page }) => {
-  await page.goto('/profile');
+test('Settings lists every preset with a preview', async ({ page }) => {
+  await page.goto('/settings');
   const group = page.getByRole('group', { name: 'Playback pattern' });
   await expect(group.getByRole('radio')).toHaveCount(10);
   await expect(group.getByRole('radio', { name: /Listen & repeat/ })).toBeChecked();
@@ -42,7 +42,7 @@ test('Profile lists every preset with a preview', async ({ page }) => {
 test('Sandwich plays source, target, source, target at the step speed times each side\'s speed', async ({ page }) => {
   await trackClips(page);
   await seed(page, { sourceRate: 1.25, targetRate: 0.75 });
-  await page.goto('/profile');
+  await page.goto('/settings');
   await page.getByRole('radio', { name: /Sandwich/ }).check();
   await tab(page, 'Practice');
   await page.getByRole('button', { name: 'Play', exact: true }).click();
@@ -57,7 +57,7 @@ test('Sandwich plays source, target, source, target at the step speed times each
 test('Slow, then natural plays the target at 0.75 and then at 1', async ({ page }) => {
   await trackClips(page);
   await seed(page);
-  await page.goto('/profile');
+  await page.goto('/settings');
   await page.getByRole('radio', { name: /Slow, then natural/ }).check();
   await tab(page, 'Practice');
   await page.getByRole('button', { name: 'Play', exact: true }).click();
@@ -68,7 +68,7 @@ test('Slow, then natural plays the target at 0.75 and then at 1', async ({ page 
 test('a custom pattern is built with the keyboard-friendly editor, persists and plays', async ({ page }) => {
   await trackClips(page);
   await seed(page);
-  await page.goto('/profile');
+  await page.goto('/settings');
   await page.getByRole('radio', { name: /Custom/ }).check();
   const steps = page.getByRole('list', { name: 'Custom pattern steps' });
   await expect(steps.getByRole('listitem')).toHaveCount(3); // two steps and the Add button

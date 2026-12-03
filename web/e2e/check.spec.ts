@@ -17,7 +17,7 @@ const say = (page: Page, text: string) => page.evaluate((t) => window.__speech.s
 
 test('the check is off by default, asks for the microphone once when turned on, and shares the privacy note', async ({ page }) => {
   await fakeRecognizer(page);
-  await page.goto('/profile');
+  await page.goto('/settings');
   const toggle = page.getByLabel('Listen to me say the phrase and compare it');
   await expect(toggle).not.toBeChecked();
   await expect(page.getByTestId('handsfree-privacy')).toHaveCount(1);
@@ -38,7 +38,7 @@ test('the check is off by default, asks for the microphone once when turned on, 
 
 test('a refused microphone leaves the check off, and no recognition hides it', async ({ page }) => {
   await fakeRecognizer(page, { mic: false });
-  await page.goto('/profile');
+  await page.goto('/settings');
   await page.getByLabel('Listen to me say the phrase and compare it').click();
   await expect(page.getByText('Microphone access was refused, so the pronunciation check stays off')).toBeVisible();
   await expect(page.getByLabel('Listen to me say the phrase and compare it')).not.toBeChecked();
@@ -87,7 +87,7 @@ test('Mandarin: a match, a close tone and a miss show a badge with the differing
   expect(starts.length).toBeGreaterThanOrEqual(3);
   expect(starts.every((s) => s.lang === 'zh-CN' && !s.whilePlaying)).toBe(true);
   // The session is kept on this device.
-  await page.goto('/profile');
+  await page.goto('/settings');
   await expect(page.getByTestId('check-history')).toContainText('1 matched, 1 close, 1 missed. Practise again: Good evening');
   await page.getByRole('button', { name: 'Clear history' }).click();
   await expect(page.getByTestId('check-history')).toHaveCount(0);

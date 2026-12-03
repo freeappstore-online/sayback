@@ -209,11 +209,9 @@ html { touch-action: manipulation; }
 .bottom-bar .playback { justify-content: center; padding: 8px; }
 .topbar-progress { font-size: 13px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (max-width: 360px) { .playback { gap: 0; } }
-/* On a phone, portrait or landscape, the app name gives its room to the tabs, filters and avatar, so the bar stays on one row (sayback#42). */
-@media (max-width: 639px), (orientation: landscape) and (max-height: 500px) {
-  header:has(.topbar-slot) > div:first-child { display: none; }
-  header:has(.topbar-slot) { flex-wrap: nowrap; }
-}
+/* Without a status bar under it (a browser tab, or a touch device in landscape, where the SDK hides it), the playback bar pads for the safe area itself. */
+.bottom-bar:not(:has([data-fas-status-bar])) { padding-bottom: env(safe-area-inset-bottom, 0px); }
+@media (orientation: landscape) and (pointer: coarse) { .bottom-bar { padding-bottom: env(safe-area-inset-bottom, 0px); } }
 .icon-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; font: inherit; color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: var(--radius-sm); cursor: pointer; }
 .icon-btn:hover:not(:disabled) { background: var(--accent-soft); }
 .icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -253,24 +251,3 @@ html { touch-action: manipulation; }
 .field-error { margin: 0.35rem 0 0; font-size: 0.85rem; font-weight: 600; color: var(--danger); }
 .phrase-form select { text-transform: capitalize; }
 }
-
-/* The status bar is never thicker than max(16px, the bottom safe area), text at its top, in px (sayback#49, platform#916):
-   SDK 0.20 sizes it in rem (25px, 43px at Huge) and adds the safe area under it. */
-[data-fas-status-bar] { height: max(16px, env(safe-area-inset-bottom, 0px)); padding: 0; align-items: flex-start; overflow: hidden; }
-[data-fas-status-bar] > * { min-height: 0; padding: 0 8px; font-size: 10px; line-height: 15px; }
-/* Without the status bar (a browser tab), the phone's playback bar pads for the safe area itself. */
-.bottom-bar:not(:has([data-fas-status-bar])) { padding-bottom: env(safe-area-inset-bottom, 0px); }
-
-/* Never a status bar on a touch device in landscape (sayback#46, platform#913). Unlayered, so it beats the SDK's
-   utilities; the playback bar and the content pad for the safe area the strip padded. */
-@media (orientation: landscape) and (pointer: coarse) {
-  [data-fas-status-bar] { display: none !important; }
-  .bottom-bar { padding-bottom: env(safe-area-inset-bottom, 0px); }
-  main { padding-bottom: env(safe-area-inset-bottom, 0px); }
-}
-
-/* The top bar never scales with the text size (sayback#47, #48; platform#908): a fixed 49px with px padding, gaps and
-   app name, where SDK 0.20 uses rem. Unlayered, so it beats the SDK's utilities. */
-header:has(.topbar-slot) { padding: 2px 8px; gap: 8px; }
-header:has(.topbar-slot) .gap-2 { gap: 8px; }
-header:has(.topbar-slot) > div:first-child > span { font-size: 16px; line-height: 24px; }

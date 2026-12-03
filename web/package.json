@@ -11,7 +11,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@freeappstore/sdk": "^0.20.0",
+    "@freeappstore/sdk": "^0.21.39",
     "pinyin-pro": "^3.29.5",
     "react": "^19",
     "react-dom": "^19"

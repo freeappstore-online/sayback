@@ -58,7 +58,7 @@ test('the audio sources are remembered when the app is opened again (sayback#39)
 
 test('only entries with a recording play when the setting is on (sayback#45)', async ({ page }) => {
   await page.route('**/v1/apps/sayback/generation/sets/*/manifest', (route) => route.fulfill({ headers: cors, json: { artifacts: [] } }));
-  await page.goto('/profile');
+  await page.goto('/settings');
   const only = page.getByRole('checkbox', { name: /Only play entries with a recording/ });
   await only.check();
   await page.getByRole('link', { name: 'Practice' }).click();
@@ -77,7 +77,7 @@ test('only entries with a recording play when the setting is on (sayback#45)', a
   // Saved on the device; turning it off brings everything back.
   await page.reload();
   await expect(page.getByText('No conversations match these filters.')).toBeVisible();
-  await page.goto('/profile');
+  await page.goto('/settings');
   await page.getByRole('checkbox', { name: /Only play entries with a recording/ }).uncheck();
   await page.getByRole('link', { name: 'Practice' }).click();
   await expect(page.getByTestId('topbar-progress')).toHaveText('1/361');

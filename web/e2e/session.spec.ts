@@ -17,8 +17,8 @@ test('leaving Practice during the pronunciation check turns the microphone off a
   await page.goto('/');
   await bar(page).getByRole('button', { name: 'Play', exact: true }).click();
   await expect(page.getByTestId('listening')).toContainText('Say the phrase aloud', { timeout: 15000 });
-  await page.locator('header').getByRole('link', { name: 'Profile', exact: true }).click();
-  await expect(page).toHaveURL(/\/profile$/);
+  await page.locator('header').getByRole('link', { name: 'Settings', exact: true }).click();
+  await expect(page).toHaveURL(/\/settings$/);
   expect(await page.evaluate(() => window.__speech.listening())).toBe(false);
   const starts = await page.evaluate(() => window.__speech.starts.length);
   // Past the check's grace time and the command timeout: nothing starts listening again, and the place is kept.
@@ -54,7 +54,7 @@ test('the session timer ends a session that waits for a spoken command without a
   expect(await page.evaluate(() => window.__speech.listening())).toBe(false);
 });
 
-test('with an Audio filter, the place is kept across a visit to Profile even while the manifests load', async ({ page }) => {
+test('with an Audio filter, the place is kept across a visit to Settings even while the manifests load', async ({ page }) => {
   // The first five pack entries have platform recordings in both languages; the manifests take a moment to arrive.
   const ids = ['hello', 'good-morning', 'good-evening', 'goodbye', 'thank-you'];
   const artifacts = ids.flatMap((id) => ['en', 'zh'].map((l) => ({ key: `${id}-${l}`, url: `https://api.freeappstore.online/a/${id}-${l}?v=1` })));
@@ -67,7 +67,7 @@ test('with an Audio filter, the place is kept across a visit to Profile even whi
   await expect(progress(page)).toHaveText('1/5');
   for (let i = 0; i < 3; i++) await bar(page).getByRole('button', { name: 'Next', exact: true }).click();
   await expect(progress(page)).toHaveText('4/5');
-  await page.locator('header').getByRole('link', { name: 'Profile', exact: true }).click();
+  await page.locator('header').getByRole('link', { name: 'Settings', exact: true }).click();
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Practice' }).click();
   await expect(progress(page)).toHaveText('4/5');
   await page.waitForTimeout(1200);

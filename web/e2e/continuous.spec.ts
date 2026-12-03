@@ -30,7 +30,7 @@ async function enforceGestureUnlock(page: Page) {
   });
 }
 
-/** Settings are saved on the device from Profile; these tests start from a saved set (see profile.spec.ts for the UI). */
+/** Settings are saved on the device from Settings; these tests start from a saved set (see profile.spec.ts for the UI). */
 async function seed(page: Page, settings: Record<string, unknown>) {
   await page.addInitScript((value) => {
     if (!localStorage.getItem('fas:sayback:settings')) localStorage.setItem('fas:sayback:settings', JSON.stringify(value));

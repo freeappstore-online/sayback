@@ -16,7 +16,7 @@ const say = (page: Page, text: string) => page.evaluate((t) => window.__speech.s
 
 test('hands-free is off by default and asks for the microphone only when turned on', async ({ page }) => {
   await fakeRecognizer(page);
-  await page.goto('/profile');
+  await page.goto('/settings');
   const toggle = page.getByLabel('Wait for a spoken command instead of moving on');
   await expect(toggle).not.toBeChecked();
   await expect(page.getByTestId('handsfree-privacy')).toContainText('Sayback itself stores no audio');
@@ -36,19 +36,19 @@ test('hands-free is off by default and asks for the microphone only when turned 
 
 test('a refused microphone leaves hands-free off', async ({ page }) => {
   await fakeRecognizer(page, { mic: false });
-  await page.goto('/profile');
+  await page.goto('/settings');
   const toggle = page.getByLabel('Wait for a spoken command instead of moving on');
   await toggle.click();
   await expect(page.getByText('Microphone access was refused')).toBeVisible();
   await expect(toggle).not.toBeChecked();
 });
 
-test('without speech recognition the option is hidden and Profile explains why', async ({ page }) => {
+test('without speech recognition the option is hidden and Settings explains why', async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(window, 'webkitSpeechRecognition', { value: undefined, configurable: true });
     Object.defineProperty(window, 'SpeechRecognition', { value: undefined, configurable: true });
   });
-  await page.goto('/profile');
+  await page.goto('/settings');
   await expect(page.getByTestId('handsfree-unsupported')).toBeVisible();
   await expect(page.getByLabel('Wait for a spoken command instead of moving on')).toHaveCount(0);
 });
