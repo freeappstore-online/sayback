@@ -52,7 +52,8 @@ class FakeAudio {
   preservesPitch = false;
   constructor() { elements.push(this); }
   removeAttribute = vi.fn();
-  play = vi.fn(async () => { played.push({ src: this.src, rate: this.playbackRate }); });
+  // Pauses play as blob: silence (sayback#52): not a recording.
+  play = vi.fn(async () => { if (!this.src.startsWith('blob:')) played.push({ src: this.src, rate: this.playbackRate }); });
   pause = vi.fn();
 }
 beforeEach(() => { vi.useFakeTimers(); elements = []; played = []; vi.stubGlobal('Audio', FakeAudio); });

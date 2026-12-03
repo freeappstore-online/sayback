@@ -1,5 +1,20 @@
 import type { Playable } from '../data/packLoader'; import { planSteps, presets, type Side, type Step } from './pattern'; import { allowedClips, browserAllowed, clipsFor, type Clip, type ClipSource, type Lang, type SetTakes } from './clips';
 export type Options = { reverse: boolean; /** The pattern to play (sayback#13); the listen-and-repeat preset when not given. */ steps?: Step[]; /** Called after a practice pause; `last` when no clip or pause follows. */ onPracticeEnd?: (last: boolean) => void; /** Playback speed of the source and target recordings, 1 is normal. */ rates?: Record<Side, number>; thinkingPauseMs: number; practicePauseMs: number; /** Silence after the practice pause, read when it starts so the app can skip it before the last phrase. */ delayMs?: () => number; onState?: (state: string) => void; onSource?: (source: ClipSource) => void; /** Read after the practice pause: true to emit `practiced` and wait for the app (a spoken command) instead of the delay and `ended`. */ awaitCommand?: () => boolean };
+const silences = new Map<number, string>();
+/** `ms` of silence as a WAV (8 kHz, 16-bit mono): pauses play on the audio element so a locked screen keeps the session going (sayback#52). */
+function silence(ms: number) {
+ let url = silences.get(ms);
+ if (url) return url;
+ const rate = 8000, bytes = Math.round((ms / 1000) * rate) * 2, buf = new ArrayBuffer(44 + bytes), v = new DataView(buf);
+ const text = (at: number, t: string) => { for (let i = 0; i < t.length; i++) v.setUint8(at + i, t.charCodeAt(i)); };
+ text(0, 'RIFF'); v.setUint32(4, 36 + bytes, true); text(8, 'WAVE'); text(12, 'fmt ');
+ v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+ text(36, 'data'); v.setUint32(40, bytes, true);
+ url = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+ silences.set(ms, url);
+ return url;
+}
+const hidden = () => typeof document !== 'undefined' && document.visibilityState === 'hidden';
 export class Player extends EventTarget {
  takes: SetTakes = new Map();
  /** The Audio filter's selected sources: only these play in a session (sayback#33). Empty is every source. */
@@ -26,13 +41,33 @@ export class Player extends EventTarget {
  private async ready() { if (this.paused) await new Promise<void>((r) => { this.gate = r; }); }
  private startTimer() {
   this.started = Date.now();
-  this.timer = setTimeout(() => { this.timer = undefined; this.waiting = false; this.wake?.(); this.wake = undefined; }, this.remaining);
+  this.timer = setTimeout(this.elapse, this.remaining);
  }
+ /** A pause ends when its timer fires or its silence ends, whichever is first: a locked screen freezes timers but not audio (sayback#52). */
+ private elapse = () => {
+  clearTimeout(this.timer);
+  this.timer = undefined;
+  if (this.waiting && this.audio) { this.audio.onended = this.audio.onerror = null; this.clip = false; }
+  this.waiting = false;
+  this.wake?.();
+  this.wake = undefined;
+ };
  private async wait(ms: number, token: number) {
   this.remaining = ms;
   await this.ready();
   if (token !== this.generation) return;
-  await new Promise<void>((resolve) => { this.wake = resolve; this.waiting = true; this.startTimer(); });
+  await new Promise<void>((resolve) => { this.wake = resolve; this.waiting = true; this.startTimer(); if (ms > 0) this.playSilence(ms); });
+ }
+ /** Keeps the audio element playing through a pause, so iOS does not suspend the page between clips while the screen is locked. */
+ private playSilence(ms: number) {
+  const audio = (this.audio ??= new Audio());
+  audio.onended = this.elapse;
+  audio.onerror = null;
+  audio.removeAttribute('crossorigin');
+  audio.src = silence(ms);
+  audio.defaultPlaybackRate = audio.playbackRate = 1;
+  this.clip = true;
+  void audio.play().catch(() => {});
  }
  private async play(entry: Playable, lang: 'en' | 'zh', token: number, onSource?: (source: ClipSource) => void) {
   await this.ready();
@@ -46,7 +81,8 @@ export class Player extends EventTarget {
    try { await this.playUrl(clip.url, entry, lang, token); return; }
    catch { this.clip = false; if (token !== this.generation) return; }
   }
-  if (typeof speechSynthesis === 'undefined' || !browserAllowed(this.sources)) throw new Error(`Recording unavailable: ${entry.id} (${lang})`);
+  // A locked screen cannot speak with the browser voice: the item is skipped (sayback#52).
+  if (typeof speechSynthesis === 'undefined' || !browserAllowed(this.sources) || hidden()) throw new Error(`Recording unavailable: ${entry.id} (${lang})`);
   await this.ready();
   if (token !== this.generation) return;
   await this.speak(lang === 'zh' ? entry.zh : entry.en, lang, token, onSource);
@@ -59,17 +95,21 @@ export class Player extends EventTarget {
   if (voice) utterance.voice = voice;
   utterance.rate = this.rate;
   onSource?.({ kind: 'browser', label: voice ? `browser voice ${voice.name}` : 'browser voice' });
+  // Locking the screen mid-utterance would leave it hanging: cancel it and go on (sayback#52).
+  const lock = () => { if (hidden()) speechSynthesis.cancel(); };
   try { await new Promise<void>((resolve, reject) => {
    utterance.onend = () => resolve();
    // stop() cancels the utterance, which is not a failure.
    utterance.onerror = (e) => (e.error === 'interrupted' || e.error === 'canceled' ? resolve() : reject(new Error(`Browser voice failed: ${e.error}`)));
    this.wake = resolve;
    this.speaking = true;
+   document.addEventListener('visibilitychange', lock);
    speechSynthesis.cancel();
    // Chrome keeps a pause() across cancel(), which would leave this utterance silent (sayback#27).
    speechSynthesis.resume();
    speechSynthesis.speak(utterance);
   }); } finally {
+   document.removeEventListener('visibilitychange', lock);
    if (token === this.generation) { this.speaking = false; this.wake = undefined; }
   }
  }

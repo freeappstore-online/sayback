@@ -17,7 +17,8 @@ class FakeAudio {
   crossOrigin?: string;
   constructor() { elements.push(this); }
   removeAttribute = vi.fn();
-  play = vi.fn(async () => { played.push(this.src); });
+  // Pauses play as blob: silence (sayback#52): not a recording.
+  play = vi.fn(async () => { if (!this.src.startsWith('blob:')) played.push(this.src); });
   pause = vi.fn();
 }
 /** The one element every recording plays on. */
@@ -247,4 +248,31 @@ test('playOne rejects when its recording cannot be played', async () => {
   await vi.waitFor(() => expect(played).toHaveLength(1));
   el().onerror?.();
   await expect(done).rejects.toThrow('Recording unavailable');
+});
+
+// sayback#52: a locked screen freezes timers, so a pause plays silence on the same element and its end moves on.
+test('a pause plays silence on the element, and the end of the silence starts the next clip without the timer', async () => {
+  const p = new Player();
+  void p.playSequence(entry(), { reverse: false, thinkingPauseMs: 3000, practicePauseMs: 0 });
+  await vi.waitFor(() => expect(played).toHaveLength(1));
+  el().onended?.();
+  await vi.waitFor(() => expect(el().src.startsWith('blob:')).toBe(true));
+  expect(el().playbackRate).toBe(1);
+  el().onended?.();
+  await vi.waitFor(() => expect(played).toHaveLength(2));
+  expect(played[1]).toContain('hello-zh.m4a');
+  expect(elements).toHaveLength(1);
+  p.stop();
+});
+
+test('a locked screen skips an item that only the browser voice could play', async () => {
+  vi.stubGlobal('speechSynthesis', { getVoices: () => [], speak: vi.fn(), cancel: vi.fn(), resume: vi.fn() });
+  const vis = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+  const p = new Player(), errors: string[] = [];
+  p.addEventListener('error', (e) => errors.push((e as CustomEvent<string>).detail));
+  p.sources = ['browser'];
+  await p.playSequence(entry(), { reverse: false, thinkingPauseMs: 0, practicePauseMs: 0 });
+  expect(errors[0]).toMatch(/^Recording unavailable/);
+  vis.mockRestore();
+  vi.unstubAllGlobals();
 });
