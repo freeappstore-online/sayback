@@ -84,7 +84,8 @@ export default function Practice({ settings, mine, position, setPosition, contro
   useEffect(() => { player.sources = audio; }, [player, audio]);
 
   const filters: Filters = { conversation, topic, difficulty, type, audio: position.audio };
-  const filtersOn = activeFilters(filters);
+  // With only recordings, a saved Browser voice choice is not shown in the sheet, so it is not counted (sayback#45).
+  const filtersOn = activeFilters({ ...filters, audio: settings.recordedOnly ? filters.audio.filter((a) => a !== 'browser') : filters.audio });
   // Applying changed filters stops the session and starts the new queue at the top.
   const apply = (f: Filters) => {
     setSheet(false);
@@ -109,7 +110,7 @@ export default function Practice({ settings, mine, position, setPosition, contro
         listening={session.listening} result={session.result} checkNote={session.checkNote} status={session.status} source={session.source} lookup={lookup}
         takes={takes} playingChip={session.playingChip} onPlayChip={session.playChip} />
       {session.summary && <CheckSummary summary={session.summary} lookup={lookup} />}
-      <Queue headings={headings} queue={queue} index={index} reverse={settings.reverse} hideTarget={settings.hideTarget} onChoose={session.choose} />
+      <Queue headings={headings} queue={queue} index={index} ahead={session.ahead} reverse={settings.reverse} hideTarget={settings.hideTarget} onChoose={session.choose} />
       <footer>Phrase pack v{pack.version} - <a href="https://freeappstore.online">FreeAppStore</a></footer>
     </div>
   );

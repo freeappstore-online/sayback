@@ -39,11 +39,16 @@ export class Player extends EventTarget {
   if (token !== this.generation) return;
   // Of the selected sources: best platform model first, then lower ones, then human, then the bundled file; a recording that is missing or unreachable falls through (sayback#25).
   for (const clip of allowedClips(clipsFor(entry.id, lang, this.takes), this.sources)) {
+   // Paused while a failing recording loaded: the next one waits for Resume.
+   await this.ready();
+   if (token !== this.generation) return;
    onSource?.({ kind: clip.kind, label: clip.label });
    try { await this.playUrl(clip.url, entry, lang, token); return; }
    catch { this.clip = false; if (token !== this.generation) return; }
   }
   if (typeof speechSynthesis === 'undefined' || !browserAllowed(this.sources)) throw new Error(`Recording unavailable: ${entry.id} (${lang})`);
+  await this.ready();
+  if (token !== this.generation) return;
   await this.speak(lang === 'zh' ? entry.zh : entry.en, lang, token, onSource);
  }
  /** The last fallback: the browser's own voice for the language, at the step's speed. */
@@ -54,7 +59,7 @@ export class Player extends EventTarget {
   if (voice) utterance.voice = voice;
   utterance.rate = this.rate;
   onSource?.({ kind: 'browser', label: voice ? `browser voice ${voice.name}` : 'browser voice' });
-  await new Promise<void>((resolve, reject) => {
+  try { await new Promise<void>((resolve, reject) => {
    utterance.onend = () => resolve();
    // stop() cancels the utterance, which is not a failure.
    utterance.onerror = (e) => (e.error === 'interrupted' || e.error === 'canceled' ? resolve() : reject(new Error(`Browser voice failed: ${e.error}`)));
@@ -64,10 +69,9 @@ export class Player extends EventTarget {
    // Chrome keeps a pause() across cancel(), which would leave this utterance silent (sayback#27).
    speechSynthesis.resume();
    speechSynthesis.speak(utterance);
-  });
-  if (token !== this.generation) return;
-  this.speaking = false;
-  this.wake = undefined;
+  }); } finally {
+   if (token === this.generation) { this.speaking = false; this.wake = undefined; }
+  }
  }
  private async playUrl(url: string, entry: Playable, lang: 'en' | 'zh', token: number) {
   const audio = (this.audio ??= new Audio());

@@ -156,7 +156,7 @@ test('the practice screen has no settings and Profile has them all', async ({ pa
   await page.locator('header').getByRole('link', { name: 'Profile', exact: true }).click();
   await expect(page.locator('.practice-settings input[type=range]')).toHaveCount(8);
   await expect(page.locator('.practice-settings input[type=number]')).toHaveCount(3);
-  await expect(page.locator('.practice-settings input[type=checkbox]')).toHaveCount(7); // five (with Continue to the next conversation), plus the hands-free and pronunciation check toggles (shown where the browser has speech recognition)
+  await expect(page.locator('.practice-settings input[type=checkbox]')).toHaveCount(8); // six (with Continue to the next conversation and Only play entries with a recording), plus the hands-free and pronunciation check toggles (shown where the browser has speech recognition)
   await expect(page.locator('.practice-settings select')).toHaveCount(4); // the direction plus a font for each card line
 });
 

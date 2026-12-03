@@ -93,7 +93,7 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
   const nextPass = () => order();
   const lastPhrase = () => live.current.maxPhrases > 0 && session.current.completed + 1 >= live.current.maxPhrases;
   // No wait after the phrase that ends the session.
-  const delayMs = () => (session.current.expired || lastPhrase() ? 0 : live.current.delaySec * 1000);
+  const delayMs = () => (session.current.expired || (lastPhrase() && lastRepeat()) ? 0 : live.current.delaySec * 1000);
   const checkOn = () => live.current.checkPronunciation && isRecognitionSupported();
   const wantsCommand = () => live.current.handsFree && isRecognitionSupported() && !session.current.expired && !lastPhrase();
   const lastRepeat = () => session.current.plays + 1 >= live.current.repeatCount;
@@ -143,6 +143,8 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
         go(s.order[s.cursor]);
         return;
       }
+      // A session that ends on an error keeps its pronunciation results.
+      if (active.current) { finish(message); return; }
       teardown();
       setRunning(false); setPaused(false); setPreviewing(false); setStatus(message);
     };
@@ -337,6 +339,8 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
   /** Plays one recording of an entry once, outside a session (sayback#23); `clip` null is the browser voice, `undefined` the best of the selected sources. */
   function playChip(e: Playable, lang: Lang, clip?: Clip | null) {
     if (active.current) stop();
+    // playBest/playOne stop a preview without its `ended`, so it ends here.
+    setPreviewing(false);
     const key = chipKey(e.id, lang, clip), token = ++chipToken.current, s = live.current;
     setPlayingChip(key); setStatus('Playing one recording');
     const rate = (lang === 'zh') === s.reverse ? s.sourceRate : s.targetRate;
@@ -364,6 +368,8 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
   };
 
   return {
+    /** In a session, the queue indices still to play in play order (shuffled or not); null outside one. */
+    ahead: running ? session.current.order.slice(session.current.cursor) : null,
     status, running, paused, source, listening, result, summary, checkNote, progress, targetSpoken, playingChip,
     /** Something plays that Stop can end: the session, a preview or a recording chip. */
     busy: running || previewing || playingChip !== null,
