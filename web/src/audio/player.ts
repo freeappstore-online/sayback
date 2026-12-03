@@ -14,7 +14,8 @@ function silence(ms: number) {
  silences.set(ms, url);
  return url;
 }
-const hidden = () => typeof document !== 'undefined' && document.visibilityState === 'hidden';
+/** The page is hidden: the screen is locked or the app is in the background (sayback#52). */
+export const hidden = () => document.visibilityState === 'hidden';
 export class Player extends EventTarget {
  takes: SetTakes = new Map();
  /** The Audio filter's selected sources: only these play in a session (sayback#33). Empty is every source. */
@@ -38,6 +39,17 @@ export class Player extends EventTarget {
  private speaking = false;
  private waiting = false;
  private emit(name: string) { this.dispatchEvent(new Event(name)); }
+ /**
+  * The one audio element. When something else pauses it (a call, Siri, another app), the player emits `interrupted`
+  * so the session pauses and Play, on the lock screen too, resumes it (sayback#53).
+  */
+ private element() {
+  if (this.audio) return this.audio;
+  const audio = (this.audio = new Audio());
+  // Still paused when the event arrives: a new source that started playing again is not an interruption.
+  audio.onpause = () => { if (this.clip && !this.paused && audio.paused && !audio.ended) this.emit('interrupted'); };
+  return audio;
+ }
  private async ready() { if (this.paused) await new Promise<void>((r) => { this.gate = r; }); }
  private startTimer() {
   this.started = Date.now();
@@ -60,7 +72,7 @@ export class Player extends EventTarget {
  }
  /** Keeps the audio element playing through a pause, so iOS does not suspend the page between clips while the screen is locked. */
  private playSilence(ms: number) {
-  const audio = (this.audio ??= new Audio());
+  const audio = this.element();
   audio.onended = this.elapse;
   audio.onerror = null;
   audio.removeAttribute('crossorigin');
@@ -114,7 +126,7 @@ export class Player extends EventTarget {
   }
  }
  private async playUrl(url: string, entry: Playable, lang: 'en' | 'zh', token: number) {
-  const audio = (this.audio ??= new Audio());
+  const audio = this.element();
   await new Promise<void>((resolve, reject) => {
    audio.onended = () => resolve();
    audio.onerror = () => reject(new Error(`Recording unavailable: ${entry.id} (${lang})`));
@@ -200,7 +212,8 @@ export class Player extends EventTarget {
  resume() {
   if (!this.paused) return;
   this.paused = false;
-  if (this.clip) void this.audio?.play().catch((e) => { if (e?.name !== 'AbortError') this.dispatchEvent(new CustomEvent('error', { detail: String(e) })); });
+  // During a pause the element only plays silence and the timer carries the wait: a failed silence is not an error (sayback#53).
+  if (this.clip) void this.audio?.play().catch((e) => { if (e?.name !== 'AbortError' && !this.waiting) this.dispatchEvent(new CustomEvent('error', { detail: String(e) })); });
   if (this.speaking) speechSynthesis.resume();
   if (this.waiting) this.startTimer();
   this.gate?.();

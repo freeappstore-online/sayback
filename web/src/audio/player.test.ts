@@ -276,3 +276,37 @@ test('a locked screen skips an item that only the browser voice could play', asy
   vis.mockRestore();
   vi.unstubAllGlobals();
 });
+
+// sayback#53: a call or another app pausing the element pauses the session, so Play resumes it.
+test('the element paused by something else emits interrupted; its own pause, stop or end does not', async () => {
+  const p = new Player(), interrupted = vi.fn();
+  p.addEventListener('interrupted', interrupted);
+  void p.playSequence(entry(), { reverse: false, thinkingPauseMs: 0, practicePauseMs: 0 });
+  await vi.waitFor(() => expect(played).toHaveLength(1));
+  const audio = el() as FakeAudio & { onpause?: () => void; paused?: boolean; ended?: boolean };
+  audio.paused = true;
+  p.pause(); audio.onpause?.();
+  expect(interrupted).not.toHaveBeenCalled();
+  p.resume(); audio.onpause?.();
+  expect(interrupted).toHaveBeenCalledOnce();
+  audio.ended = true; audio.onpause?.();
+  expect(interrupted).toHaveBeenCalledOnce();
+  p.stop(); audio.ended = false; audio.onpause?.();
+  expect(interrupted).toHaveBeenCalledOnce();
+});
+
+test('a silence that fails to resume during a pause is not an error', async () => {
+  const p = new Player(), errors = vi.fn();
+  p.addEventListener('error', errors);
+  void p.playSequence(entry(), { reverse: false, thinkingPauseMs: 3000, practicePauseMs: 0 });
+  await vi.waitFor(() => expect(played).toHaveLength(1));
+  el().onended?.();
+  await vi.waitFor(() => expect(el().src.startsWith('blob:')).toBe(true));
+  p.pause();
+  el().play.mockRejectedValueOnce(Object.assign(new Error('not allowed'), { name: 'NotAllowedError' }));
+  p.resume();
+  await vi.advanceTimersByTimeAsync(3000);
+  expect(errors).not.toHaveBeenCalled();
+  expect(played).toHaveLength(2);
+  p.stop();
+});

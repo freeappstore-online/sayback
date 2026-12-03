@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Clip, ClipSource, Lang } from '../audio/clips';
 import { stepsFor } from '../audio/pattern';
-import type { Player } from '../audio/player';
+import { hidden, type Player } from '../audio/player';
 import type { Playable } from '../data/packLoader';
 import { addSession } from '../history';
 import { lastPlayed, recordPlayed } from '../played';
@@ -95,9 +95,8 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
   // No wait after the phrase that ends the session.
   const delayMs = () => (session.current.expired || (lastPhrase() && lastRepeat()) ? 0 : live.current.delaySec * 1000);
   // A locked screen (or a hidden page) plays the list without listening: no microphone there (sayback#52).
-  const visible = () => document.visibilityState !== 'hidden';
-  const checkOn = () => live.current.checkPronunciation && isRecognitionSupported() && visible();
-  const wantsCommand = () => live.current.handsFree && isRecognitionSupported() && visible() && !session.current.expired && !lastPhrase();
+  const checkOn = () => live.current.checkPronunciation && isRecognitionSupported() && !hidden();
+  const wantsCommand = () => live.current.handsFree && isRecognitionSupported() && !hidden() && !session.current.expired && !lastPhrase();
   const lastRepeat = () => session.current.plays + 1 >= live.current.repeatCount;
 
   useEffect(() => {
@@ -153,7 +152,11 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
     player.addEventListener('ended', ended);
     player.addEventListener('practiced', practiced);
     player.addEventListener('error', error);
+    // Audio paused by something else (a call, Siri, another app): the session pauses, so Play resumes it (sayback#53).
+    const interrupted = () => { if (active.current && !pausedRef.current) pause(); };
+    player.addEventListener('interrupted', interrupted);
     return () => {
+      player.removeEventListener('interrupted', interrupted);
       player.removeEventListener('ended', ended);
       player.removeEventListener('practiced', practiced);
       player.removeEventListener('error', error);
@@ -185,9 +188,9 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
   // pronunciation check is dropped and a session waiting for a spoken command moves on.
   useEffect(() => {
     // Paused, resume() does the same.
-    const hidden = () => { if (!visible() && active.current && !pausedRef.current) dropListening(); };
-    document.addEventListener('visibilitychange', hidden);
-    return () => document.removeEventListener('visibilitychange', hidden);
+    const change = () => { if (hidden() && active.current && !pausedRef.current) dropListening(); };
+    document.addEventListener('visibilitychange', change);
+    return () => document.removeEventListener('visibilitychange', change);
   }, [player]);
 
   /** Plays queue entry `i`; a `preview` (a tapped queue item) plays the pattern once, without listening or the delay. */
@@ -311,7 +314,7 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
     player.unlockSpeech();
     player.resume();
     // Resumed from the lock screen: no listening there.
-    if (!visible() && active.current) { pausedRef.current = false; setPaused(false); dropListening(); return; }
+    if (hidden() && active.current) { pausedRef.current = false; setPaused(false); dropListening(); return; }
     const c = check.current;
     if (c.state === 'listening') { if (c.atEnd) settleCheck(); else openCheckListener(); }
     if (awaiting.current && active.current) beginListening();
@@ -390,7 +393,8 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
     if (!('mediaSession' in navigator)) return;
     const ms = navigator.mediaSession;
     ms.playbackState = running ? (paused ? 'paused' : 'playing') : 'none';
-    if (running && shown && typeof MediaMetadata !== 'undefined') ms.metadata = new MediaMetadata({ title: `${shown.zh} · ${shown.en}`, artist: 'Sayback' });
+    // Outside a session the lock screen shows no phrase (sayback#53).
+    ms.metadata = running && shown && typeof MediaMetadata !== 'undefined' ? new MediaMetadata({ title: `${shown.zh} · ${shown.en}`, artist: 'Sayback' }) : null;
   }, [running, paused, shown]);
 
   latest.current = {
