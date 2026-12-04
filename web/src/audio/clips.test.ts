@@ -98,6 +98,30 @@ test('a manifest that cannot be fetched leaves no platform recordings', async ()
   expect((await loadTakes(fetcher as unknown as typeof fetch, [{ id: 'a', url: 'https://x.test/manifest' }])).size).toBe(0);
 });
 
+test('verified repairs replace matching takes for the same voice and survive a missing primary manifest', async () => {
+  const url = 'https://x.test/primary';
+  const repairUrl = 'https://x.test/repair';
+  const manifests = [{ id: 'a', url, repairUrl }];
+  const fetcher: typeof fetch = async (request) => {
+    const artifacts = request === repairUrl
+      ? [{ key: 'example-en', url: '/new' }]
+      : [{ key: 'example-en', url: '/old' }, { key: 'another-en', url: '/another' }];
+    return Response.json({ artifacts });
+  };
+  const takes = await loadTakes(fetcher, manifests);
+  const expectedRepair = 'https://api.freeappstore.online/new';
+  expect(takes.get('a')).toEqual(new Map([
+    ['example-en', expectedRepair],
+    ['another-en', 'https://api.freeappstore.online/another'],
+  ]));
+  const offlinePrimary: typeof fetch = (request) =>
+    request === url ? Promise.reject(new Error('offline')) : fetcher(request);
+  expect((await loadTakes(offlinePrimary, manifests)).get('a')?.get('example-en')).toBe(expectedRepair);
+  const offlineRepair: typeof fetch = (request) =>
+    request === repairUrl ? Promise.reject(new Error('offline')) : fetcher(request);
+  expect((await loadTakes(offlineRepair, manifests)).get('a')?.get('example-en')).toBe('https://api.freeappstore.online/old');
+});
+
 test('loads the manifest, and warming fetches each wanted recording once', async () => {
   const fetcher = vi.fn(async (url: string) =>
     url.endsWith('/manifest') ? new Response(JSON.stringify(manifest)) : new Response('audio'),

@@ -6,7 +6,7 @@ import bundledIds from './bundled.json';
 
 export type Lang = 'en' | 'zh';
 /** One platform job set (docs/audio-generation.md). Within a language, `config.sets` lists them best first. */
-export type AudioSet = { id: string; language: string; label: string; communitySet: string };
+export type AudioSet = { id: string; language: string; label: string; communitySet: string; repairSet?: string };
 /** Provenance of one human recording, from `human.json` (written by scripts/human-audio.mjs, sayback#23). */
 export type Human = { speaker: string; licence: string; sourceUrl: string };
 /** What the card shows to credit a human recording: the manifest entry plus the source's name and the licence's page. */
@@ -100,11 +100,19 @@ export function matchesAudio(id: string, sources: string[], takes: SetTakes, set
   return browserAllowed(sources) || (['en', 'zh'] as const).every((lang) => allowedClips(clipsFor(id, lang, takes, sets), sources).length > 0);
 }
 
-/** Manifest URL of each set that has a platform set id. */
-export function manifestUrls(sets: AudioSet[] = SETS): { id: string; url: string }[] {
-  return sets
-    .filter((set) => set.communitySet)
-    .map((set) => ({ id: set.id, url: `${API}/v1/apps/${APP}/generation/sets/${encodeURIComponent(set.communitySet)}/manifest` }));
+type SetManifest = { id: string; url: string; repairUrl?: string };
+
+function manifestUrl(setId: string): string {
+  return `${API}/v1/apps/${APP}/generation/sets/${encodeURIComponent(setId)}/manifest`;
+}
+
+/** Manifests for each source, including a repair set when available. */
+export function manifestUrls(sets: AudioSet[] = SETS): SetManifest[] {
+  return sets.filter((set) => set.communitySet).map((set) => ({
+    id: set.id,
+    url: manifestUrl(set.communitySet),
+    ...(set.repairSet ? { repairUrl: manifestUrl(set.repairSet) } : {}),
+  }));
 }
 
 /** Key to URL for every artifact of a platform manifest; entries without a key or url are ignored. */
@@ -119,19 +127,21 @@ export function takesFromManifest(raw: unknown, into: Takes = new Map()): Takes 
   return into;
 }
 
-/** Fetch every set's manifest. A set that fails to load has no takes, so its clips fall back. */
+/** Fetch each source's manifests and prefer repaired takes for matching keys. */
 export async function loadTakes(fetcher: typeof fetch = fetch, manifests = manifestUrls()): Promise<SetTakes> {
   const takes: SetTakes = new Map();
-  await Promise.all(
-    manifests.map(async ({ id, url }) => {
-      try {
-        const response = await fetcher(url);
-        if (response.ok) takes.set(id, takesFromManifest(await response.json()));
-      } catch {
-        // offline and never cached: the next recording in the chain plays
-      }
-    }),
-  );
+  async function read(url: string): Promise<Takes | undefined> {
+    try {
+      const response = await fetcher(url);
+      if (response.ok) return takesFromManifest(await response.json());
+    } catch {
+      // If a manifest is unavailable its recordings fall back through the other sources.
+    }
+  }
+  await Promise.all(manifests.map(async ({ id, url, repairUrl }) => {
+    const [original, repairs] = await Promise.all([read(url), repairUrl ? read(repairUrl) : undefined]);
+    if (original || repairs) takes.set(id, new Map([...(original ?? []), ...(repairs ?? [])]));
+  }));
   return takes;
 }
 
