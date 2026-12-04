@@ -6,7 +6,7 @@ import bundledIds from './bundled.json';
 
 export type Lang = 'en' | 'zh';
 /** One platform job set (docs/audio-generation.md). Within a language, `config.sets` lists them best first. */
-export type AudioSet = { id: string; language: string; label: string; communitySet: string; repairSet?: string };
+export type AudioSet = { id: string; language: string; label: string; communitySet: string; repairSets?: string[]; skipPrimaryKeys?: string[] };
 /** Provenance of one human recording, from `human.json` (written by scripts/human-audio.mjs, sayback#23). */
 export type Human = { speaker: string; licence: string; sourceUrl: string };
 /** What the card shows to credit a human recording: the manifest entry plus the source's name and the licence's page. */
@@ -100,7 +100,7 @@ export function matchesAudio(id: string, sources: string[], takes: SetTakes, set
   return browserAllowed(sources) || (['en', 'zh'] as const).every((lang) => allowedClips(clipsFor(id, lang, takes, sets), sources).length > 0);
 }
 
-type SetManifest = { id: string; url: string; repairUrl?: string };
+type SetManifest = { id: string; url: string; repairUrls?: string[]; skipPrimaryKeys?: string[] };
 
 function manifestUrl(setId: string): string {
   return `${API}/v1/apps/${APP}/generation/sets/${encodeURIComponent(setId)}/manifest`;
@@ -111,7 +111,8 @@ export function manifestUrls(sets: AudioSet[] = SETS): SetManifest[] {
   return sets.filter((set) => set.communitySet).map((set) => ({
     id: set.id,
     url: manifestUrl(set.communitySet),
-    ...(set.repairSet ? { repairUrl: manifestUrl(set.repairSet) } : {}),
+    ...(set.repairSets?.length ? { repairUrls: set.repairSets.map(manifestUrl) } : {}),
+    ...(set.skipPrimaryKeys?.length ? { skipPrimaryKeys: set.skipPrimaryKeys } : {}),
   }));
 }
 
@@ -138,9 +139,10 @@ export async function loadTakes(fetcher: typeof fetch = fetch, manifests = manif
       // If a manifest is unavailable its recordings fall back through the other sources.
     }
   }
-  await Promise.all(manifests.map(async ({ id, url, repairUrl }) => {
-    const [original, repairs] = await Promise.all([read(url), repairUrl ? read(repairUrl) : undefined]);
-    if (original || repairs) takes.set(id, new Map([...(original ?? []), ...(repairs ?? [])]));
+  await Promise.all(manifests.map(async ({ id, url, repairUrls = [], skipPrimaryKeys = [] }) => {
+    const loaded = await Promise.all([url, ...repairUrls].map(read));
+    for (const key of skipPrimaryKeys) loaded[0]?.delete(key);
+    if (loaded.some(Boolean)) takes.set(id, new Map(loaded.flatMap((manifest) => manifest ? [...manifest] : [])));
   }));
   return takes;
 }

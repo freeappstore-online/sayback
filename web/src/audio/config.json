@@ -8,7 +8,7 @@
       "voice": "af_heart",
       "label": "Kokoro v1.0 · af_heart",
       "communitySet": "8b5402a5-193a-444f-98d6-afa5b71660e3",
-      "repairSet": "45b90992-0033-4ea0-a1de-2fd57ba89f9b"
+      "repairSets": ["45b90992-0033-4ea0-a1de-2fd57ba89f9b", "9381bf2d-a97f-4dc7-bb5f-a7ba865233c5"]
     },
     {
       "id": "en-kokoro-michael",
@@ -53,7 +53,42 @@
       "modelVersion": "zh_en",
       "voice": "melo",
       "label": "MeloTTS zh_en · melo",
-      "communitySet": "d923a41a-81a9-4c9e-91e8-a5139d1a6eed"
+      "communitySet": "d923a41a-81a9-4c9e-91e8-a5139d1a6eed",
+      "repairSets": ["e37e00de-3da0-4b7e-8850-0453e9ec0699"],
+      "skipPrimaryKeys": [
+        "always-zh",
+        "blood-zh",
+        "charger-zh",
+        "chest-zh",
+        "cinema-zh",
+        "correct-zh",
+        "dog-zh",
+        "early-zh",
+        "hand-zh",
+        "home-zh",
+        "horse-zh",
+        "medicine-zh",
+        "mouth-zh",
+        "nine-zh",
+        "north-zh",
+        "old-zh",
+        "pig-zh",
+        "rain-zh",
+        "shrimp-zh",
+        "small-zh",
+        "snow-zh",
+        "soft-zh",
+        "tall-zh",
+        "tax-zh",
+        "the-way-7-zh",
+        "thin-zh",
+        "to-cry-zh",
+        "to-give-zh",
+        "to-take-zh",
+        "to-understand-zh",
+        "to-wait-zh",
+        "to-walk-zh"
+      ]
     }
   ]
 }

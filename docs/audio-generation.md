@@ -40,8 +40,9 @@ Sayback uses it.
 `web/src/audio/config.json` lists the sets: `id` (Sayback's name for it), `language`, `model`, `modelVersion`, `voice`,
 `label` (shown on the card) and `communitySet` (the platform's set id, written by the workflow). **Within a language
 the list is ordered best first**: the app plays the first set that has the recording and falls down the list.
-A source can also specify `repairSet`, a platform set with the same model and voice. An accepted repair takes
-precedence for its job key and appears under the same voice in the app.
+A source can also specify `repairSets`, platform sets with the same model and voice. An accepted repair
+appears under the same voice in the app. When multiple sets have the key, the last repair set takes precedence.
+`skipPrimaryKeys` suppresses known defective takes in the primary manifest while a repair is unavailable.
 
 | Order | Language | Set id | Model | Voice |
 |---|---|---|---|---|

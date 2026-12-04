@@ -101,15 +101,18 @@ test('a manifest that cannot be fetched leaves no platform recordings', async ()
 test('verified repairs replace matching takes for the same voice and survive a missing primary manifest', async () => {
   const url = 'https://x.test/primary';
   const repairUrl = 'https://x.test/repair';
-  const manifests = [{ id: 'a', url, repairUrl }];
+  const latestUrl = 'https://x.test/latest';
+  const manifests = [{ id: 'a', url, repairUrls: [repairUrl, latestUrl] }];
   const fetcher: typeof fetch = async (request) => {
-    const artifacts = request === repairUrl
-      ? [{ key: 'example-en', url: '/new' }]
-      : [{ key: 'example-en', url: '/old' }, { key: 'another-en', url: '/another' }];
+    const artifacts = request === latestUrl
+      ? [{ key: 'example-en', url: '/latest' }]
+      : request === repairUrl
+        ? [{ key: 'example-en', url: '/new' }]
+        : [{ key: 'example-en', url: '/old' }, { key: 'another-en', url: '/another' }];
     return Response.json({ artifacts });
   };
   const takes = await loadTakes(fetcher, manifests);
-  const expectedRepair = 'https://api.freeappstore.online/new';
+  const expectedRepair = 'https://api.freeappstore.online/latest';
   expect(takes.get('a')).toEqual(new Map([
     ['example-en', expectedRepair],
     ['another-en', 'https://api.freeappstore.online/another'],
@@ -118,8 +121,11 @@ test('verified repairs replace matching takes for the same voice and survive a m
     request === url ? Promise.reject(new Error('offline')) : fetcher(request);
   expect((await loadTakes(offlinePrimary, manifests)).get('a')?.get('example-en')).toBe(expectedRepair);
   const offlineRepair: typeof fetch = (request) =>
-    request === repairUrl ? Promise.reject(new Error('offline')) : fetcher(request);
+    request === repairUrl || request === latestUrl ? Promise.reject(new Error('offline')) : fetcher(request);
   expect((await loadTakes(offlineRepair, manifests)).get('a')?.get('example-en')).toBe('https://api.freeappstore.online/old');
+  const skipped = [{ ...manifests[0], skipPrimaryKeys: ['example-en'] }];
+  expect((await loadTakes(offlineRepair, skipped)).get('a')?.has('example-en')).toBe(false);
+  expect((await loadTakes(fetcher, skipped)).get('a')?.get('example-en')).toBe(expectedRepair);
 });
 
 test('loads the manifest, and warming fetches each wanted recording once', async () => {
