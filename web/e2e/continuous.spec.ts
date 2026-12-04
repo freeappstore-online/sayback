@@ -94,7 +94,7 @@ test('loop restarts from the first entry and the queue ends without it', async (
 test('without loop the session ends at the end of the queue', async ({ page }) => {
   await seed(page, pauses(0, 0, 0));
   await page.goto('/');
-  await applyFilters(page, { topic: 'Emergency', difficulty: 'advanced' });
+  await applyFilters(page, { topic: 'Directions', difficulty: 'advanced' });
   await play(page);
   await expect(page.locator('.status')).toHaveText('Queue complete', { timeout: 60000 });
 });

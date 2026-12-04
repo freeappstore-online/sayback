@@ -79,10 +79,10 @@ test('with Shuffle on, Play after tapping an item plays that item', async ({ pag
   await seed(page, { shuffle: true, thinkingSec: 0, practiceSec: 0, delaySec: 0 });
   await page.goto('/');
   await page.locator('.practice ol li button').nth(4).click();
-  await expect(progress(page)).toHaveText('5/1641');
+  await expect(progress(page)).toHaveText('5/1982');
   const english = await page.locator('.card .english').textContent();
   await bar(page).getByRole('button', { name: 'Play', exact: true }).click();
-  await expect(progress(page)).toHaveText('5/1641');
+  await expect(progress(page)).toHaveText('5/1982');
   await expect(page.locator('.card .english')).toHaveText(english!);
   await bar(page).getByRole('button', { name: 'Stop', exact: true }).click();
 });
@@ -91,12 +91,12 @@ test('the place is the same item after the queue changed (an own phrase added be
   // The first line of "Meeting a neighbour", saved as the app does: index and id. All types and topics: the 1,280 entries, then the lines.
   await page.addInitScript(() => { if (!localStorage.getItem('fas:sayback:position')) localStorage.setItem('fas:sayback:position', JSON.stringify({ index: 1280, id: 'neighbour-1' })); });
   await page.goto('/');
-  await expect(progress(page)).toHaveText('1281/1641');
+  await expect(progress(page)).toHaveText('1281/1982');
   await expect(page.locator('.card .english .say')).toHaveText('Hello, I am your new neighbour');
   // An own phrase comes before the conversation lines, so index 1280 is now that phrase; the saved id finds the line.
   await page.evaluate(() => localStorage.setItem('fas:sayback:myPhrases', JSON.stringify([{ id: 'own_a', en: 'Good luck', zh: '祝你好运', pinyin: 'zhù nǐ hǎo yùn', topic: 'my-phrases', difficulty: '', type: 'phrase' }])));
   await page.reload();
-  await expect(progress(page)).toHaveText('1282/1642');
+  await expect(progress(page)).toHaveText('1282/1983');
   await expect(page.locator('.card .english .say')).toHaveText('Hello, I am your new neighbour');
 });
 

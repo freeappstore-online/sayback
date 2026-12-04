@@ -54,7 +54,7 @@ test.describe(() => {
     await expect(page.locator('.card .english .say')).toHaveText('Hello, I am your new neighbour');
     // All, then every conversation; All queues every one, each under its title.
     const titles = await offered(page);
-    expect(titles).toHaveLength(31);
+    expect(titles).toHaveLength(61);
     expect(titles.slice(0, 2)).toEqual(['All', 'Meeting a neighbour']);
     await applyFilters(page, { conversation: 'At the doctor' });
     await expect(page.getByRole('heading', { name: 'At the doctor' })).toBeVisible();
@@ -74,11 +74,11 @@ test.describe(() => {
 
   test('the topic and difficulty filters narrow the conversations offered', async ({ page }) => {
     await openConversations(page);
-    expect(await offered(page, { difficulty: 'beginner' })).toHaveLength(11);
-    expect(await offered(page, { topic: 'Weather' })).toEqual(['All', 'Weather and hometowns']);
+    expect(await offered(page, { difficulty: 'beginner' })).toHaveLength(21);
+    expect(await offered(page, { topic: 'Weather' })).toEqual(['All', 'Weather and hometowns', 'A rainy day']);
     await page.getByRole('button', { name: /^Filters/ }).click();
     const sheet = page.getByRole('dialog', { name: 'Filters' });
-    await sheet.getByRole('group', { name: 'Topic' }).getByRole('button', { name: 'Health', exact: true }).click();
+    await sheet.getByRole('group', { name: 'Topic' }).getByRole('button', { name: 'Colours', exact: true }).click();
     await expect(sheet.getByText('No conversations match these filters.')).toBeVisible();
     await sheet.getByRole('button', { name: 'Apply filters' }).click();
     await expect(page.getByText('No conversations match these filters.')).toBeVisible();
