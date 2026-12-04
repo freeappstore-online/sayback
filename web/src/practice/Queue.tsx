@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Playable } from '../data/packLoader';
+import { SpeakerBadge } from '../ui/SpeakerBadge';
 
 /**
  * The current entry and what comes after it, 50 at a time (more on request). What was played before it is in History
@@ -22,7 +23,7 @@ export function Queue({ headings, queue, index, ahead, reverse, hideTarget, onCh
           <li key={e.id}>
             {n > 0 && headings.has(i) && <h3 className="queue-heading">{headings.get(i)}</h3>}
             <button className={i === index ? 'selected' : ''} aria-current={i === index ? 'true' : undefined} onClick={() => onChoose(i)}>
-              <span>{e.speaker && `${e.speaker}: `}{reverse ? e.zh : e.en}</span>
+              <span>{e.speaker && <SpeakerBadge speaker={e.speaker} />}{reverse ? e.zh : e.en}</span>
               {!hideTarget && <span>{reverse ? e.en : e.zh}</span>}
             </button>
           </li>

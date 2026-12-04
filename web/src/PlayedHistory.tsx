@@ -4,6 +4,7 @@ import { findOwnOrPack, type Entry } from './data/packLoader';
 import { clearPlayed, loadPlayed } from './played';
 import { IconButton } from './ui/IconButton';
 import { TrashIcon } from './ui/icons';
+import { SpeakerBadge } from './ui/SpeakerBadge';
 
 const PAGE = 100;
 
@@ -24,7 +25,7 @@ export default function PlayedHistory({ mine }: { mine: Entry[] }) {
             return (
               <li key={`${p.at}-${i}`}>
                 <div>
-                  <p lang="en" className="phrase-en">{e?.speaker && `${e.speaker}: `}{e?.en ?? p.id}</p>
+                  <p lang="en" className="phrase-en">{e?.speaker && <SpeakerBadge speaker={e.speaker} />}{e?.en ?? p.id}</p>
                   {e && <p lang="zh-Hans">{e.zh}</p>}
                 </div>
                 <time className="hint" dateTime={new Date(p.at).toISOString()}>{new Date(p.at).toLocaleString()}</time>

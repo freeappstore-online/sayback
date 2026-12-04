@@ -12,7 +12,7 @@ test.beforeEach(({ page }) =>
 declare global { interface Window { __spoken: string[] } }
 const fast = { thinkingSec: 0, practiceSec: 0, delaySec: 0 };
 const play = (page: Page) => page.getByRole('button', { name: 'Play', exact: true }).click();
-const speaker = (page: Page) => page.getByTestId('speaker');
+const speaker = (page: Page) => page.locator('.card').getByTestId('speaker');
 /** Conversation is a value of the Type filter (sayback#28); the sheet then also picks which conversation. */
 const openConversations = async (page: Page, conversation?: string) => {
   await page.goto('/');
@@ -50,21 +50,21 @@ test.describe(() => {
     await expect(page.locator('.practice select, .practice .chip:not(.recordings .chip)')).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Filters, 1 active' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Meeting a neighbour' })).toBeVisible();
-    await expect(speaker(page)).toHaveText('Speaker A');
-    await expect(page.locator('.card .english')).toHaveText('Hello, I am your new neighbour');
+    await expect(speaker(page)).toHaveAccessibleName('Speaker A');
+    await expect(page.locator('.card .english .say')).toHaveText('Hello, I am your new neighbour');
     // All, then every conversation; All queues every one, each under its title.
     const titles = await offered(page);
     expect(titles).toHaveLength(31);
     expect(titles.slice(0, 2)).toEqual(['All', 'Meeting a neighbour']);
     await applyFilters(page, { conversation: 'At the doctor' });
     await expect(page.getByRole('heading', { name: 'At the doctor' })).toBeVisible();
-    await expect(page.locator('.card .english')).toHaveText('Where do you feel unwell?');
+    await expect(page.locator('.card .english .say')).toHaveText('Where do you feel unwell?');
     await expect(page.getByTestId('topbar-progress')).toHaveText('1/8');
     // The queue names the speaker of each line, in order.
     const rows = page.locator('.practice ol li button');
     await expect(rows).toHaveCount(8);
-    await expect(rows.nth(0)).toContainText('A: Where do you feel unwell?');
-    await expect(rows.nth(1)).toContainText('B: I have a headache and a slight fever');
+    await expect(rows.nth(0)).toHaveAccessibleName(/^Speaker A Where do you feel unwell\?/);
+    await expect(rows.nth(1)).toHaveAccessibleName(/^Speaker B I have a headache and a slight fever/);
     // Back to phrases through the same Type filter.
     await applyFilters(page, { type: 'All' });
     await expect(page.getByRole('heading', { name: 'Queue' })).toBeVisible();
@@ -93,8 +93,8 @@ test.describe(() => {
     await play(page);
     await page.getByRole('button', { name: 'Recordings and audio credits' }).click();
     await expect(page.locator('.source')).toHaveText('Audio: browser voice');
-    await expect(speaker(page)).toHaveText('Speaker A');
-    await expect(speaker(page)).toHaveText('Speaker B', { timeout: 15000 });
+    await expect(speaker(page)).toHaveAccessibleName('Speaker A');
+    await expect(speaker(page)).toHaveAccessibleName('Speaker B', { timeout: 15000 });
     await expect(page.locator('.status')).toHaveText('Session complete: maximum phrases reached', { timeout: 20000 });
     expect(await page.evaluate(() => window.__spoken)).toEqual([
       'en-US:Where do you feel unwell?', 'zh-CN:你哪里不舒服？',
@@ -147,8 +147,8 @@ test.describe(() => {
     await expect(page.getByRole('heading', { name: 'Four or ten?' })).toBeVisible();
     await expect(speaker(page)).toHaveCount(0);
     // Choosing a line from the queue goes to that conversation.
-    await page.getByRole('button', { name: /^A: Hello, how many people\?/ }).click();
-    await expect(speaker(page)).toHaveText('Speaker A');
+    await page.getByRole('button', { name: /^Speaker A Hello, how many people\?/ }).click();
+    await expect(speaker(page)).toHaveAccessibleName('Speaker A');
   });
 
   test('the pronunciation check works per line', async ({ page }) => {
@@ -161,7 +161,7 @@ test.describe(() => {
     await page.evaluate(() => window.__speech.say('你好我是新搬来的邻居'));
     await expect(page.getByTestId('check-result')).toHaveAttribute('data-level', 'match');
     await expect(page.getByTestId('check-result')).toContainText('你好，我是新搬来的邻居。');
-    await expect(speaker(page)).toHaveText('Speaker B', { timeout: 15000 });
+    await expect(speaker(page)).toHaveAccessibleName('Speaker B', { timeout: 15000 });
     await stopSession(page);
   });
 });
@@ -171,7 +171,7 @@ test('the practice screen reopens on conversations when they were the last type 
   await applyFilters(page, { type: 'conversation' });
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Meeting a neighbour' })).toBeVisible();
-  await expect(speaker(page)).toHaveText('Speaker A');
+  await expect(speaker(page)).toHaveAccessibleName('Speaker A');
   await page.screenshot({ path: 'test-results/conversations-mobile.png' });
 });
 
@@ -186,14 +186,16 @@ test('History lists what was played, newest first, and can be cleared', async ({
   await expect(page.locator('.practice > h2 + .card')).toBeVisible();
   await expect(page.locator('.practice > h2')).toHaveText('Ordering noodles');
   await expect(rows.nth(0)).toHaveAttribute('aria-current', 'true');
-  await expect(rows.nth(0)).toContainText('B: Two. Do you have a menu?');
+  await expect(rows.nth(0)).toHaveAccessibleName(/^Speaker B Two\. Do you have a menu\?/);
   await expect(rows).toHaveCount(6);
-  await expect(page.locator('.practice ol').getByText('A: Hello, how many people?')).toHaveCount(0);
+  await expect(page.locator('.practice ol').getByRole('button', { name: /^Speaker A Hello, how many people\?/ })).toHaveCount(0);
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'History' }).click();
   const played = page.getByTestId('played').locator('li');
   await expect(played).toHaveCount(2);
-  await expect(played.nth(0)).toContainText('B: Two. Do you have a menu?');
-  await expect(played.nth(1)).toContainText('A: Hello, how many people?');
+  await expect(played.nth(0).getByTestId('speaker')).toHaveAccessibleName('Speaker B');
+  await expect(played.nth(0)).toContainText('Two. Do you have a menu?');
+  await expect(played.nth(1).getByTestId('speaker')).toHaveAccessibleName('Speaker A');
+  await expect(played.nth(1)).toContainText('Hello, how many people?');
   await page.getByRole('button', { name: 'Clear history' }).click();
   await expect(page.getByText('Nothing played yet.')).toBeVisible();
 });

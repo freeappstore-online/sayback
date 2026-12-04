@@ -176,7 +176,8 @@ html { touch-action: manipulation; }
 .credits { margin: 0.4rem 0 0; padding: 0; list-style: none; font-size: 0.8rem; }
 .credits li { margin: 0.15rem 0; overflow-wrap: anywhere; }
 .progress { margin: 0; font-weight: 700; }
-.speaker { margin: 0 0 0.4rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
+/* A conversation line's speaker: a round letter before the sentence, sized with it (sayback#54). */
+.speaker { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 1.5em; height: 1.5em; margin-right: 0.4em; border: 1.5px solid currentColor; border-radius: 50%; font-size: 0.7em; font-weight: 700; line-height: 1; color: var(--accent); vertical-align: 0.2em; }
 .practice ol { list-style: none; padding: 0; }
 .queue-heading { margin: 1.25rem 0 0.25rem; font-size: 1rem; font-weight: 700; color: var(--accent); }
 .practice li button { width: 100%; display: flex; justify-content: space-between; text-align: left; gap: 0.75rem; margin: 0.4rem 0; }

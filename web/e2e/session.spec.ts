@@ -92,12 +92,12 @@ test('the place is the same item after the queue changed (an own phrase added be
   await page.addInitScript(() => { if (!localStorage.getItem('fas:sayback:position')) localStorage.setItem('fas:sayback:position', JSON.stringify({ index: 1280, id: 'neighbour-1' })); });
   await page.goto('/');
   await expect(progress(page)).toHaveText('1281/1641');
-  await expect(page.locator('.card .english')).toHaveText('Hello, I am your new neighbour');
+  await expect(page.locator('.card .english .say')).toHaveText('Hello, I am your new neighbour');
   // An own phrase comes before the conversation lines, so index 1280 is now that phrase; the saved id finds the line.
   await page.evaluate(() => localStorage.setItem('fas:sayback:myPhrases', JSON.stringify([{ id: 'own_a', en: 'Good luck', zh: '祝你好运', pinyin: 'zhù nǐ hǎo yùn', topic: 'my-phrases', difficulty: '', type: 'phrase' }])));
   await page.reload();
   await expect(progress(page)).toHaveText('1282/1642');
-  await expect(page.locator('.card .english')).toHaveText('Hello, I am your new neighbour');
+  await expect(page.locator('.card .english .say')).toHaveText('Hello, I am your new neighbour');
 });
 
 test('Stop ends a tapped item playing outside a session', async ({ page }) => {

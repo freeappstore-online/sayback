@@ -7,6 +7,7 @@ import { commandWords } from '../speech/commands';
 import type { Level } from '../speech/compare';
 import { IconButton } from '../ui/IconButton';
 import { CloseIcon, SpeakerIcon } from '../ui/icons';
+import { SpeakerBadge } from '../ui/SpeakerBadge';
 import { chipKey, type CheckView, type Listening, type Summary } from './usePracticeSession';
 
 const levelLabel: Record<Level, string> = { match: 'Match', close: 'Close', missed: 'Missed' };
@@ -30,14 +31,15 @@ export function Card({ current, settings, talking, veiled, running, shown, leftM
     <button type="button" className="say" aria-pressed={playingChip === chipKey(current.id, lang, undefined)} aria-label={`Play ${name}: ${textOf}`} onClick={() => onPlayChip(current, lang)}>{textOf}</button>
   );
   const enLang: Lang = 'en', zhLang: Lang = 'zh';
+  // The speaker goes before the first sentence shown: the English, unless only the Mandarin is.
+  const badge = (first: boolean) => first && current?.speaker && <SpeakerBadge speaker={current.speaker} />;
   return (
     <section className="card">
       {current && <div className="card-tools"><IconButton label="Recordings and audio credits" icon={<SpeakerIcon />} onClick={() => setAudioOpen(true)} /></div>}
       {current ? <>
-        {current.speaker && <p className="speaker" data-testid="speaker">Speaker {current.speaker}</p>}
-        {(!reverse || !veiled) && <p lang="en" {...text(enRole, 'english')}>{say(enLang, current.en, 'English')}</p>}
+        {(!reverse || !veiled) && <p lang="en" {...text(enRole, 'english')}>{badge(true)}{say(enLang, current.en, 'English')}</p>}
         {(reverse || !veiled) && <>
-          <p lang="zh-Hans" {...text(zhRole, 'chinese')}>{say(zhLang, current.zh, 'Mandarin')}</p>
+          <p lang="zh-Hans" {...text(zhRole, 'chinese')}>{badge(reverse && veiled)}{say(zhLang, current.zh, 'Mandarin')}</p>
           {showPinyin && <p lang="zh-Latn-pinyin" {...text('pinyin', 'pinyin')}>{say(zhLang, current.pinyin, 'Mandarin (pinyin)')}</p>}
         </>}
         {veiled && <p>Target hidden until it has been spoken.</p>}
