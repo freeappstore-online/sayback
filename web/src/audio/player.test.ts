@@ -251,7 +251,28 @@ test('playOne rejects when its recording cannot be played', async () => {
 });
 
 // sayback#52: a locked screen freezes timers, so a pause plays silence on the same element and its end moves on.
+/** The page is hidden (screen locked) until the returned restore is called. */
+const lockScreen = () => vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+
+// sayback#56: with the screen on, no audio plays in a pause (the app may be listening).
+test('with the screen on a pause plays no silence; locking the screen mid-pause starts it for the time left', async () => {
+  const p = new Player();
+  void p.playSequence(entry(), { reverse: false, thinkingPauseMs: 3000, practicePauseMs: 0 });
+  await vi.waitFor(() => expect(played).toHaveLength(1));
+  el().onended?.();
+  await vi.advanceTimersByTimeAsync(1000);
+  expect(el().src.startsWith('blob:')).toBe(false);
+  const lock = lockScreen();
+  document.dispatchEvent(new Event('visibilitychange'));
+  expect(el().src.startsWith('blob:')).toBe(true);
+  el().onended?.();
+  await vi.waitFor(() => expect(played).toHaveLength(2));
+  lock.mockRestore();
+  p.stop();
+});
+
 test('a pause plays silence on the element, and the end of the silence starts the next clip without the timer', async () => {
+  const lock = lockScreen();
   const p = new Player();
   void p.playSequence(entry(), { reverse: false, thinkingPauseMs: 3000, practicePauseMs: 0 });
   await vi.waitFor(() => expect(played).toHaveLength(1));
@@ -263,6 +284,7 @@ test('a pause plays silence on the element, and the end of the silence starts th
   expect(played[1]).toContain('hello-zh.m4a');
   expect(elements).toHaveLength(1);
   p.stop();
+  lock.mockRestore();
 });
 
 test('a locked screen skips an item that only the browser voice could play', async () => {
@@ -296,6 +318,7 @@ test('the element paused by something else emits interrupted; its own pause, sto
 });
 
 test('a silence that fails to resume during a pause is not an error', async () => {
+  const lock = lockScreen();
   const p = new Player(), errors = vi.fn();
   p.addEventListener('error', errors);
   void p.playSequence(entry(), { reverse: false, thinkingPauseMs: 3000, practicePauseMs: 0 });
@@ -309,4 +332,5 @@ test('a silence that fails to resume during a pause is not an error', async () =
   expect(errors).not.toHaveBeenCalled();
   expect(played).toHaveLength(2);
   p.stop();
+  lock.mockRestore();
 });

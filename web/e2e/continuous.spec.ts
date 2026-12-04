@@ -116,7 +116,8 @@ test('pause, next, previous and stop work during continuous play', async ({ page
   await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible();
 });
 
-test('hiding the page pauses playback', async ({ page }) => {
+// sayback#52: a locked screen keeps playing the list.
+test('hiding the page keeps playing', async ({ page }) => {
   await seed(page, pauses(5, 5, 5));
   await page.goto('/');
   await play(page);
@@ -125,5 +126,6 @@ test('hiding the page pauses playback', async ({ page }) => {
     Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' });
     document.dispatchEvent(new Event('visibilitychange'));
   });
-  await expect(page.getByRole('button', { name: 'Resume', exact: true })).toBeVisible();
+  await expect(page.locator('.status')).not.toHaveText('Think', { timeout: 10000 });
+  await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
 });

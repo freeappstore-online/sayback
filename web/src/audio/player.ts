@@ -68,9 +68,20 @@ export class Player extends EventTarget {
   this.remaining = ms;
   await this.ready();
   if (token !== this.generation) return;
-  await new Promise<void>((resolve) => { this.wake = resolve; this.waiting = true; this.startTimer(); if (ms > 0) this.playSilence(ms); });
+  document.addEventListener('visibilitychange', this.keepAwake);
+  try { await new Promise<void>((resolve) => { this.wake = resolve; this.waiting = true; this.startTimer(); this.keepAwake(); }); }
+  finally { document.removeEventListener('visibilitychange', this.keepAwake); }
  }
- /** Keeps the audio element playing through a pause, so iOS does not suspend the page between clips while the screen is locked. */
+ /**
+  * While the page is hidden, a running pause plays its remaining time as silence, so iOS does not suspend a locked
+  * screen between clips (sayback#52). With the screen on the timer alone carries it: no audio plays while the app
+  * listens (sayback#56).
+  */
+ private keepAwake = () => {
+  const left = this.remaining - (Date.now() - this.started);
+  // Rounded up to 100 ms, so the silences stay few (each is cached); the timer still ends the pause on time.
+  if (this.waiting && !this.paused && !this.clip && hidden() && left > 50) this.playSilence(Math.ceil(left / 100) * 100);
+ };
  private playSilence(ms: number) {
   const audio = this.element();
   audio.onended = this.elapse;
@@ -215,7 +226,7 @@ export class Player extends EventTarget {
   // During a pause the element only plays silence and the timer carries the wait: a failed silence is not an error (sayback#53).
   if (this.clip) void this.audio?.play().catch((e) => { if (e?.name !== 'AbortError' && !this.waiting) this.dispatchEvent(new CustomEvent('error', { detail: String(e) })); });
   if (this.speaking) speechSynthesis.resume();
-  if (this.waiting) this.startTimer();
+  if (this.waiting) { this.startTimer(); this.keepAwake(); }
   this.gate?.();
   this.gate = undefined;
   this.emit('playing');
