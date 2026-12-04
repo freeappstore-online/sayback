@@ -77,6 +77,21 @@ same. Nothing else is needed to request audio. Run it after every pack change th
   `status`: a set for a model no runner supports is accepted but never generated. Add the set and queue its jobs; the
   app reads each set's manifest.
 
+## Withdrawing a defective recording (#55)
+
+A recording with an audible defect (a click, a burst, a wrong word) is withdrawn so it is rendered again: run the
+**Community generation jobs** workflow with **withdraw_set** (Sayback's set id, such as `en-kokoro-heart`) and
+**withdraw_keys** (the keys, space-separated, such as `lost-keys-2-en four-or-ten-4-en`). Tick `dry_run` first to see
+what it would withdraw. Each key's artifact is withdrawn (`DELETE /v1/apps/sayback/generation/artifacts/:jobId`, with
+the run's OIDC token) and its job reopens for a contributor to render again; until then the app plays the next set's
+recording for that language. Locally, `node scripts/community.mjs --withdraw <set> <key>... --dry-run` does the dry run.
+Withdrawal deletes the artifact from the platform, so a withdrawn version cannot be restored.
+
+On 2026-12-04, 59 `af_heart` recordings accepted on 2026-12-01 between 03:43 and 04:24 UTC were withdrawn for a clipped
+click at a sentence break (the end of a sentence segment hit full scale), found by scanning every accepted recording;
+`am_michael`, `zm_yunxi` and `zf_xiaoyi` had none. The platform's desktop runner now checks for such bursts before
+upload (freeappstore-online/platform fa120365).
+
 ## Status and checking progress
 
 - Public: `curl -s https://api.freeappstore.online/v1/apps/sayback/generation/sets/<set id>/manifest` lists the

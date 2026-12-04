@@ -6,6 +6,8 @@ name: Community generation jobs
 # token, accepted only from main of this repository. The first run creates the English and
 # Mandarin job sets, commits their ids to web/src/audio/config.json, and redeploys so the app can
 # read them. dry_run lists the jobs and calls nothing.
+# With withdraw_keys, the run only withdraws those recordings from withdraw_set (sayback#55): each job reopens for a
+# new render, and the app plays the next set's recording meanwhile. dry_run lists what would be withdrawn.
 
 on:
   workflow_dispatch:
@@ -14,6 +16,14 @@ on:
         description: Only list the jobs; create and send nothing
         type: boolean
         default: false
+      withdraw_set:
+        description: "Withdraw recordings: Sayback's set id (e.g. en-kokoro-heart)"
+        type: string
+        default: ''
+      withdraw_keys:
+        description: 'Withdraw recordings: the keys, space-separated (e.g. lost-keys-2-en); empty queues jobs instead'
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -36,12 +46,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Withdraw recordings
+        if: ${{ inputs.withdraw_keys != '' }}
+        env:
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+          WITHDRAW_SET: ${{ inputs.withdraw_set }}
+          WITHDRAW_KEYS: ${{ inputs.withdraw_keys }}
+        run: node scripts/community.mjs --withdraw "$WITHDRAW_SET" $WITHDRAW_KEYS $DRY_RUN
       - name: Queue phrase recordings
+        if: ${{ inputs.withdraw_keys == '' }}
         env:
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: node scripts/community.mjs $DRY_RUN
       - name: Commit the new job sets and redeploy
-        if: ${{ !cancelled() && !inputs.dry_run }}
+        if: ${{ !cancelled() && !inputs.dry_run && inputs.withdraw_keys == '' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
