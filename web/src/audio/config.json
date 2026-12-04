@@ -54,7 +54,7 @@
       "voice": "melo",
       "label": "MeloTTS zh_en · melo",
       "communitySet": "d923a41a-81a9-4c9e-91e8-a5139d1a6eed",
-      "repairSets": ["e37e00de-3da0-4b7e-8850-0453e9ec0699"],
+      "repairSets": ["e37e00de-3da0-4b7e-8850-0453e9ec0699", "fc536224-5b28-4aee-aae6-7c6cf119c846"],
       "skipPrimaryKeys": [
         "always-zh",
         "blood-zh",

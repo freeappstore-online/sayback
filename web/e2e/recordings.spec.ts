@@ -31,7 +31,11 @@ test.beforeEach(async ({ page }) => {
   // Every created set has a recording of the first phrase, at a URL that names its set.
   await page.route('**/v1/apps/sayback/generation/sets/*/manifest', (route) => {
     const set = /sets\/([^/]+)\/manifest/.exec(route.request().url())![1];
-    const artifacts = ['en', 'zh'].map((l) => ({ key: `${first.id}-${l}`, url: `/v1/apps/sayback/generation/artifacts/${set}-${l}?v=1` }));
+    const source = created.find((s) => s.communitySet === set);
+    const artifacts = source ? [{
+      key: `${first.id}-${source.language}`,
+      url: `/v1/apps/sayback/generation/artifacts/${set}-${source.language}?v=1`,
+    }] : [];
     return route.fulfill({ json: { artifacts }, headers: { 'access-control-allow-origin': '*' } });
   });
   await page.route('**/v1/apps/sayback/generation/artifacts/**', (route) => route.fulfill({ body: wav, contentType: 'audio/wav', headers: { 'access-control-allow-origin': '*' } }));
