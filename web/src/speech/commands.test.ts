@@ -30,6 +30,16 @@ test('the command said first wins', () => {
   expect(matchCommand('next then stop', 'en')).toBe('next');
 });
 
+test.each([
+  ['a a a a a a stop 再 来', 'stop'],
+  ['a a a a a a next 上 一 个', 'next'],
+  ['a a a a a a 再 \t来 stop', 'repeat'],
+  ['下 \n一\t个 stop', 'next'],
+  ['nextdoor 再 来', 'repeat'],
+] as const)('mixed-language commands keep their spoken order in "%s"', (heard, command) => {
+  expect(matchCommand(heard, 'both')).toBe(command);
+});
+
 test('words to show and languages to listen in follow the setting', () => {
   expect(commandWords('en')).toEqual(['next', 'again', 'back', 'stop']);
   expect(commandWords('zh')).toEqual(['下一个', '再来', '上一个', '停']);

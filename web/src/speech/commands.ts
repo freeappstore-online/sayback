@@ -22,7 +22,7 @@ export function recognitionLangs(langs: CommandLangs): string[] {
 
 /**
  * The command in what was heard, or null. English words must stand alone ("next one" matches,
- * "nextdoor" does not); Mandarin is written without spaces so a word may appear anywhere.
+ * "nextdoor" does not); Mandarin may contain recognition-inserted spaces and appear anywhere.
  * When several appear, the one said first wins.
  */
 export function matchCommand(heard: string, langs: CommandLangs): Command | null {
@@ -33,7 +33,8 @@ export function matchCommand(heard: string, langs: CommandLangs): Command | null
     for (const command of Object.keys(words[lang]) as Command[]) {
       for (const word of words[lang][command]) {
         if (lang === 'en') consider(command, text.search(new RegExp(`(?<![a-z])${word}(?![a-z])`)));
-        else consider(command, text.replace(/\s+/g, '').indexOf(word));
+        // Keep Mandarin matches in the original text's coordinates when comparing with English.
+        else consider(command, text.search(new RegExp([...word].join('\\s*'))));
       }
     }
   }
