@@ -43,3 +43,51 @@ test('refused writes do not change the in-memory history or recency', () => {
   } finally { write.mockRestore(); }
   expect(JSON.parse(localStorage.getItem('fas:sayback:played')!)).toEqual([{ id: 'hello', at: 1 }]);
 });
+
+test('recording in a stale tab preserves entries saved by another tab', () => {
+  recordPlayed('hello', 1);
+  // A different document writes to the shared preference after this document has read it.
+  localStorage.setItem('fas:sayback:played', JSON.stringify([{ id: 'tea', at: 2 }, { id: 'hello', at: 1 }]));
+  recordPlayed('goodbye', 3);
+  expect(loadPlayed()).toEqual([{ id: 'goodbye', at: 3 }, { id: 'tea', at: 2 }, { id: 'hello', at: 1 }]);
+  expect(JSON.parse(localStorage.getItem('fas:sayback:played')!)).toEqual(loadPlayed());
+});
+
+test('recording in a stale tab does not resurrect history cleared by another tab', () => {
+  recordPlayed('hello', 1);
+  localStorage.setItem('fas:sayback:played', '[]');
+  recordPlayed('goodbye', 2);
+  expect(loadPlayed()).toEqual([{ id: 'goodbye', at: 2 }]);
+});
+
+test('history and shuffle recency read the latest shared history before another recording', () => {
+  recordPlayed('hello', 1);
+  localStorage.setItem('fas:sayback:played', JSON.stringify([{ id: 'tea', at: 2 }]));
+  expect(loadPlayed()).toEqual([{ id: 'tea', at: 2 }]);
+  expect(lastPlayed()).toEqual(new Map([['tea', 2]]));
+  localStorage.removeItem('fas:sayback:played');
+  expect(loadPlayed()).toEqual([]);
+  expect(lastPlayed()).toEqual(new Map());
+});
+
+test('an unreadable shared history is not overwritten with a stale fallback', () => {
+  recordPlayed('hello', 1);
+  const write = vi.spyOn(window.localStorage, 'setItem');
+  const read = vi.spyOn(window.localStorage, 'getItem').mockImplementation(() => { throw new DOMException('Storage unavailable', 'SecurityError'); });
+  try {
+    expect(recordPlayed('goodbye', 2)).toBe(false);
+    expect(loadPlayed()).toEqual([{ id: 'hello', at: 1 }]);
+    expect(write).not.toHaveBeenCalled();
+  } finally { read.mockRestore(); write.mockRestore(); }
+  expect(JSON.parse(localStorage.getItem('fas:sayback:played')!)).toEqual([{ id: 'hello', at: 1 }]);
+});
+
+test('the next played card recovers malformed history without restoring stale entries', () => {
+  recordPlayed('hello', 1);
+  localStorage.setItem('fas:sayback:played', '{broken');
+  expect(loadPlayed()).toEqual([]);
+  expect(localStorage.getItem('fas:sayback:played')).toBe('{broken');
+  expect(recordPlayed('goodbye', 2)).toBe(true);
+  expect(loadPlayed()).toEqual([{ id: 'goodbye', at: 2 }]);
+  expect(JSON.parse(localStorage.getItem('fas:sayback:played')!)).toEqual([{ id: 'goodbye', at: 2 }]);
+});

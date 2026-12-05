@@ -13,26 +13,34 @@ export function normalizePlayed(raw: unknown): Played[] {
     .slice(0, MAX_PLAYED);
 }
 
-export function loadPlayed(): Played[] {
-  if (cache) return cache;
+// Only a fallback for unavailable storage reads. Every successful read uses the shared preference again,
+// so another tab's new entries or clear cannot be overwritten by an old in-memory snapshot.
+let lastKnown: Played[] = [];
+function readSavedPlayed(): Played[] | undefined {
   const saved = getPreference<unknown>('sayback', 'played');
-  return (cache = normalizePlayed(saved.ok ? saved.value : undefined));
+  if (!saved.ok && saved.reason !== 'corrupt') return undefined;
+  // Malformed bytes have no usable entries; a new play can replace them with a valid list.
+  return (lastKnown = normalizePlayed(saved.ok ? saved.value : undefined));
 }
 
-// Read once, then kept in memory: every played item would otherwise parse the whole list again (sayback#41).
-let cache: Played[] | null = null;
+export function loadPlayed(): Played[] {
+  return readSavedPlayed() ?? lastKnown;
+}
+
 const save = (next: Played[]) => {
   if (!setPreference('sayback', 'played', next).ok) return false;
-  cache = next;
+  lastKnown = next;
   return true;
 };
 
 /**
  * Adds an item at the front and keeps the latest 1,000. The same item again right after itself (a replay, Play after
- * its preview) only updates the time. False when the device refused the write.
+ * its preview) only updates the time. False when the current value cannot be read or the write is refused.
  */
 export function recordPlayed(id: string, at = Date.now()): boolean {
-  const list = loadPlayed();
+  const list = readSavedPlayed();
+  // An unreadable current value cannot safely be merged with a stale fallback.
+  if (!list) return false;
   return save([{ id, at }, ...(list[0]?.id === id ? list.slice(1) : list)].slice(0, MAX_PLAYED));
 }
 
