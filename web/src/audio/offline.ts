@@ -25,15 +25,23 @@ export async function countSaved(wanted: Wanted[], store: CacheStorage = caches)
   return found.filter(Boolean).length;
 }
 
-/** Fetch and store every wanted recording that is not saved yet, a few at a time, reporting progress. A failed file is counted and skipped. */
+/** Fetch and store every wanted recording that is not saved yet, a few at a time. Failed cache lookups and downloads are counted per file and can be retried. */
 export async function downloadAll(
   wanted: Wanted[],
   onProgress: (p: Progress) => void,
   { fetcher = fetch, store = caches, parallel = 8 }: { fetcher?: typeof fetch; store?: CacheStorage; parallel?: number } = {},
 ): Promise<Progress> {
   const todo: Wanted[] = [];
-  for (const w of wanted) if (!(await store.match(w.url))) todo.push(w);
-  const p: Progress = { done: wanted.length - todo.length, total: wanted.length, bytes: 0, failed: 0 };
+  let saved = 0, failed = 0;
+  for (const w of wanted) {
+    try {
+      if (await store.match(w.url)) saved++;
+      else todo.push(w);
+    } catch {
+      failed++;
+    }
+  }
+  const p: Progress = { done: saved, total: wanted.length, bytes: 0, failed };
   onProgress({ ...p });
   let next = 0;
   const worker = async () => {

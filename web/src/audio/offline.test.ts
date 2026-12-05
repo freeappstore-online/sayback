@@ -48,3 +48,39 @@ test('downloads only what is not saved, counts failures, and reports progress', 
   expect(seen[0]).toBe(1);
   expect(await countSaved(wanted, store)).toBe(3);
 });
+
+test('a failed cache lookup is counted per file and a later retry can finish', async () => {
+  const wanted = wantedClips(new Map(), entries);
+  const { files, store } = fakeStore();
+  const match = store.match.bind(store);
+  let denied = true;
+  store.match = (async (url: string) => {
+    if (denied && url === wanted[0].url) throw new DOMException('Cache access refused', 'SecurityError');
+    return match(url);
+  }) as typeof store.match;
+  const fetcher = vi.fn(async () => new Response('1234'));
+  const first = await downloadAll(wanted, () => {}, { fetcher, store });
+  expect(first).toEqual({ done: 3, total: 4, bytes: 12, failed: 1 });
+  expect(files.has(wanted[0].url)).toBe(false);
+  expect(fetcher).toHaveBeenCalledTimes(3);
+  denied = false;
+  expect(await downloadAll(wanted, () => {}, { fetcher, store })).toEqual({ done: 4, total: 4, bytes: 4, failed: 0 });
+  expect(fetcher).toHaveBeenCalledTimes(4);
+});
+
+test('cache write failures leave recordings missing and a retry stores only those files', async () => {
+  const wanted = wantedClips(new Map(), entries);
+  const { store } = fakeStore();
+  const open = store.open.bind(store);
+  let denied = true;
+  store.open = async (name) => {
+    if (denied) throw new DOMException('Storage full', 'QuotaExceededError');
+    return open(name);
+  };
+  const fetcher = vi.fn(async () => new Response('1234'));
+  expect(await downloadAll(wanted, () => {}, { fetcher, store })).toEqual({ done: 0, total: 4, bytes: 0, failed: 4 });
+  expect(await countSaved(wanted, store)).toBe(0);
+  denied = false;
+  expect(await downloadAll(wanted, () => {}, { fetcher, store })).toEqual({ done: 4, total: 4, bytes: 16, failed: 0 });
+  expect(await countSaved(wanted, store)).toBe(4);
+});
