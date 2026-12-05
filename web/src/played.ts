@@ -9,7 +9,7 @@ const MAX_PLAYED = 1000;
 export function normalizePlayed(raw: unknown): Played[] {
   if (!Array.isArray(raw)) return [];
   return raw
-    .filter((p): p is Played => typeof p?.id === 'string' && typeof p?.at === 'number' && Number.isFinite(p.at))
+    .filter((p): p is Played => typeof p?.id === 'string' && !!p.id.trim() && typeof p?.at === 'number' && Number.isFinite(new Date(p.at).getTime()))
     .slice(0, MAX_PLAYED);
 }
 
@@ -21,7 +21,11 @@ export function loadPlayed(): Played[] {
 
 // Read once, then kept in memory: every played item would otherwise parse the whole list again (sayback#41).
 let cache: Played[] | null = null;
-const save = (next: Played[]) => { cache = next; return setPreference('sayback', 'played', next).ok; };
+const save = (next: Played[]) => {
+  if (!setPreference('sayback', 'played', next).ok) return false;
+  cache = next;
+  return true;
+};
 
 /**
  * Adds an item at the front and keeps the latest 1,000. The same item again right after itself (a replay, Play after

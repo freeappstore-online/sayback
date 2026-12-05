@@ -73,11 +73,16 @@ export default function App() {
 
   const change = (patch: Partial<Settings>) => {
     const next = { ...settings, ...patch };
+    if (!saveSettings(next)) return false;
     setSettings(next);
-    return saveSettings(next);
+    return true;
   };
 
-  const changePhrases = (next: Entry[]) => { setPhrases(next); return savePhrases(next); };
+  const changePhrases = (next: Entry[]) => {
+    if (!savePhrases(next)) return false;
+    setPhrases(next);
+    return true;
+  };
   const changeFavorites = (next: string[]) => {
     if (!saveFavorites(next)) return false;
     setFavorites(next);

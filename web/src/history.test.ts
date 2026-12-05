@@ -17,6 +17,7 @@ describe('history', () => {
   });
   it('drops invalid entries', () => {
     expect(normalizeHistory('nope')).toEqual([]);
-    expect(normalizeHistory([null, { matched: 3 }, { at: 'x', matched: -2, close: 'a', practise: [1, 'hi'] }])).toEqual([{ at: 'x', matched: 0, close: 0, missed: 0, practise: ['hi'] }]);
+    expect(normalizeHistory([null, { matched: 3 }, { at: 'x' }, { at: record(1).at, matched: -2, close: 'a', practise: [1, 'hi'] }]))
+      .toEqual([{ at: record(1).at, matched: 0, close: 0, missed: 0, practise: ['hi'] }]);
   });
 });

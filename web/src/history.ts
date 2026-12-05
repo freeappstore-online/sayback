@@ -19,7 +19,11 @@ const count = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v 
 export function normalizeHistory(raw: unknown): SessionRecord[] {
   if (!Array.isArray(raw)) return [];
   return raw
-    .filter((r): r is Record<string, unknown> => typeof r === 'object' && r !== null && typeof (r as Record<string, unknown>).at === 'string')
+    .filter((r): r is Record<string, unknown> => {
+      if (typeof r !== 'object' || r === null) return false;
+      const at = (r as Record<string, unknown>).at;
+      return typeof at === 'string' && Number.isFinite(Date.parse(at));
+    })
     .map((r) => ({
       at: r.at as string, matched: count(r.matched), close: count(r.close), missed: count(r.missed),
       practise: Array.isArray(r.practise) ? r.practise.filter((x): x is string => typeof x === 'string') : [],
