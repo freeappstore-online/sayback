@@ -164,10 +164,11 @@ export const stopMessages: Record<StopReason, string> = {
  * Queue indices in play order (sayback#34, #40). `groups` names each item's conversation, null for an entry: a
  * conversation's lines are one block that keeps its order, every entry is a block of its own. In queue order, or
  * shuffled: the block holding `first` leads, then the rest by `recency` tier (lower first; a block takes its highest
- * line), in random order within a tier, so a shuffle does not repeat what was just heard.
+ * line), in random order within a tier. `avoidFirst` moves the saved block behind another block if it would lead;
+ * an explicit `first` still takes priority.
  */
-export function buildOrder(groups: (string | null)[], o: { shuffle: boolean; first?: number; recency?: (i: number) => number; random?: () => number }): number[] {
-  const { shuffle, first, recency = () => 0, random = Math.random } = o;
+export function buildOrder(groups: (string | null)[], o: { shuffle: boolean; first?: number; avoidFirst?: number; recency?: (i: number) => number; random?: () => number }): number[] {
+  const { shuffle, first, avoidFirst, recency = () => 0, random = Math.random } = o;
   const blocks: number[][] = [];
   groups.forEach((g, i) => { if (g !== null && i > 0 && groups[i - 1] === g) blocks[blocks.length - 1].push(i); else blocks.push([i]); });
   if (!shuffle) return blocks.flat();
@@ -179,6 +180,8 @@ export function buildOrder(groups: (string | null)[], o: { shuffle: boolean; fir
   }
   const tier = (b: number[]) => Math.max(...b.map(recency));
   rest.sort((a, b) => tier(a) - tier(b));
+  // A fresh shuffle should not open on the saved item (or conversation) again when another block exists.
+  if (lead < 0 && rest.length > 1 && avoidFirst !== undefined && rest[0].includes(avoidFirst)) [rest[0], rest[1]] = [rest[1], rest[0]];
   return [...(lead < 0 ? [] : blocks[lead]), ...rest.flat()];
 }
 

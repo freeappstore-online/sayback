@@ -1,5 +1,9 @@
 import { test, expect } from '@playwright/test';
 import { applyFilters } from './filters';
+import pack from '../src/data/packs/en-zh-v1.json' with { type: 'json' };
+
+const lineCount = pack.conversations.reduce((n, c) => n + c.lines.length, 0);
+const packCount = pack.entries.length + lineCount;
 
 // sayback#33: the Audio filter selects any number of sources. The service worker is blocked so the manifest routes apply.
 test.use({ serviceWorkers: 'block' });
@@ -17,7 +21,7 @@ test('the Audio filter keeps entries with a recording from the selected sources 
   ])));
   await page.goto('/');
   const progress = page.getByTestId('topbar-progress');
-  await expect(progress).toHaveText('1/1983');
+  await expect(progress).toHaveText(`1/${packCount + 1}`);
 
   // One model per language: only "Hello" has both.
   await applyFilters(page, { audio: [heart, yunxi] });
@@ -29,9 +33,9 @@ test('the Audio filter keeps entries with a recording from the selected sources 
   await applyFilters(page, { audio: [heart, yunxi, 'Human'] });
   await expect(progress).toHaveText('1/312');
 
-  // Adding the browser voice keeps everything: the own phrase and the 702 conversation lines too.
+  // Adding the browser voice keeps everything: the own phrase and all conversation lines too.
   await applyFilters(page, { audio: ['Browser voice'] });
-  await expect(progress).toHaveText('1/1983');
+  await expect(progress).toHaveText(`1/${packCount + 1}`);
 
   // All clears the selection.
   await page.getByRole('button', { name: /^Filters/ }).click();
@@ -39,7 +43,7 @@ test('the Audio filter keeps entries with a recording from the selected sources 
   await audio.getByRole('button', { name: 'All', exact: true }).click();
   await expect(audio.getByRole('button', { name: 'All', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(audio.getByRole('button', { name: 'Human', exact: true })).toHaveAttribute('aria-pressed', 'false');
-  await page.getByRole('button', { name: 'Apply filters' }).click();
+  await page.getByRole('button', { name: 'Close filters' }).click();
   await expect(page.getByRole('button', { name: 'Filters', exact: true })).toBeVisible();
 
   // No conversation line has a bundled recording.
@@ -64,7 +68,7 @@ test('only entries with a recording play when the setting is on (sayback#45)', a
   await page.getByRole('link', { name: 'Practice' }).click();
   // Without platform recordings: the pack entries with a human or bundled recording in both languages, no conversation line.
   const progress = page.getByTestId('topbar-progress');
-  await expect(progress).not.toHaveText('1/1983');
+  await expect(progress).not.toHaveText(`1/${packCount + 1}`);
   await expect(progress).toHaveText(/^1\/\d+$/);
   await page.getByRole('button', { name: /^Filters/ }).click();
   const audio = page.getByRole('dialog', { name: 'Filters' }).getByRole('group', { name: 'Audio' });
@@ -80,5 +84,5 @@ test('only entries with a recording play when the setting is on (sayback#45)', a
   await page.goto('/settings');
   await page.getByRole('checkbox', { name: /Only play entries with a recording/ }).uncheck();
   await page.getByRole('link', { name: 'Practice' }).click();
-  await expect(page.getByTestId('topbar-progress')).toHaveText('1/702');
+  await expect(page.getByTestId('topbar-progress')).toHaveText(`1/${lineCount}`);
 });

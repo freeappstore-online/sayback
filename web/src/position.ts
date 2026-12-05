@@ -4,7 +4,7 @@ import { loadPack } from './data/packLoader';
 import type { Filters } from './ui/FilterSheet';
 import { difficulties, topics, types } from './ui/filters';
 
-/** Where the learner is: the filters, the queue position and the id of the item there (found again if the queue changed). Saved on the device, so the app reopens there (sayback#39, #41). */
+/** Where the learner is: saved filters, queue position and item id (found again if the queue changed). Shuffle prepares a new starting item on a fresh page load. */
 export type Position = Filters & { index: number; id: string };
 const conversationIds = loadPack().conversations.map((c) => c.id);
 

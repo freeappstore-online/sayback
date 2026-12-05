@@ -5,7 +5,9 @@ Listen, think, and say it back: English and Mandarin phrase practice. Live at ht
 ## Phrase pack
 
 `web/src/data/packs/en-zh-v1.json` holds the topics and the entries (words and phrases, three difficulty levels).
-`conversations` there holds 30 dialogs at every level (lines with speakers A and B), practised through the conversation type in Filters, alone or mixed with phrases and words; their audio is requested from the platform like the entries' and plays the browser voice until it exists.
+`conversations` there holds 72 dialogs across all three levels, including playful misunderstandings and everyday comic stories.
+Lines alternate between speakers A and B. Choose the conversation type in Filters to practise them alone or mixed
+with phrases and words; audio is requested from the platform and falls back to the browser voice until it exists.
 How to write entries and conversations, the validation test and how to add a batch: `docs/pack-authoring.md`.
 
 Offline: the first 32 ("core") entries' recordings are precached with the app; every other recording is cached
@@ -45,6 +47,15 @@ practice they are the `My phrases` topic of the filters and play like pack entri
 Their ids start with `own_` (not `my-`: pack ids such as `my-wife-is-a-nurse` already do), which is not kebab-case
 so it can never be a pack id. No recording exists for them and none can be requested for private text, so
 `clipsFor` returns nothing for them and the player goes straight to the browser voice (labelled on the card).
+
+Filter choices apply immediately and stay saved when the dialog is closed, including with Escape or a click outside.
+With Shuffle on, reopening or refreshing the app prepares a new starting item, avoiding the saved item or conversation
+when another is available. Play starts with that prepared item; visiting Settings keeps your current place. Conversation
+lines still play together in order.
+
+Use the star on a practice card to add or remove it from Favorites. In Filters, choose Topic > Favorites to practise
+only those saved cards. Favorites are kept on this device and work with the other filters; saving a conversation line
+saves that individual card, while ordinary conversation practice still plays complete dialogs in order.
 
 ## Develop
 

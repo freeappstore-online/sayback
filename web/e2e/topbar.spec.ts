@@ -63,7 +63,7 @@ test('playback is driven from the top bar with the keyboard only', async ({ page
   await expect(page.locator('.status')).toHaveText('Stopped');
 });
 
-test('the filter sheet traps focus, closes on Escape, applies and shows a badge', async ({ page }) => {
+test('the filter sheet applies immediately, traps focus and remembers changes after closing', async ({ page }) => {
   await page.setViewportSize({ width: 1200, height: 800 });
   await page.goto('/');
   const open = header(page).getByRole('button', { name: 'Filters', exact: true });
@@ -81,13 +81,16 @@ test('the filter sheet traps focus, closes on Escape, applies and shows a badge'
     await page.keyboard.press('Tab');
     expect(await page.evaluate(() => !!document.activeElement?.closest('[role=dialog]'))).toBe(true);
   }
+  const before = await page.locator('ol li').count();
+  await expect(sheet.getByRole('button', { name: /Apply|Save/ })).toHaveCount(0);
   await sheet.getByRole('group', { name: 'Topic' }).getByRole('button', { name: 'Food and drink', exact: true }).click();
   await sheet.getByRole('group', { name: 'Type' }).getByRole('button', { name: 'word', exact: true }).click();
-  // Nothing changes until it is applied.
-  await expect(page.getByTestId('topbar-progress')).toHaveText(/^1\/(\d+)$/);
-  const before = await page.locator('ol li').count();
+  // The queue changes while the dialog remains open.
+  await expect(page.locator('.card')).toContainText('Water');
+  expect(await page.locator('ol li').count()).toBeLessThan(before);
+  await expect(sheet).toBeVisible();
   await page.screenshot({ path: 'test-results/topbar-filter-sheet-desktop.png' });
-  await sheet.getByRole('button', { name: 'Apply filters' }).click();
+  await page.keyboard.press('Escape');
   await expect(sheet).toBeHidden();
   const after = await page.locator('ol li').count();
   expect(after).toBeLessThan(before);
@@ -96,11 +99,28 @@ test('the filter sheet traps focus, closes on Escape, applies and shows a badge'
   await expect(badged.locator('.icon-btn-badge')).toHaveText('2');
   await expect(page.locator('.card')).toContainText('Water');
 
-  // Reset clears the draft; closing discards it.
+  // Closing with Escape and reloading keep the selected filters.
+  await page.reload();
+  await expect(badged).toBeVisible();
+  await expect(page.locator('.card')).toContainText('Water');
   await badged.click();
+  await expect(sheet.getByRole('group', { name: 'Topic' }).getByRole('button', { name: 'Food and drink', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(sheet.getByRole('group', { name: 'Type' }).getByRole('button', { name: 'word', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  // Reset applies immediately too, and closing keeps it.
   await page.getByRole('button', { name: 'Reset filters' }).click();
+  await expect(page.locator('.card')).toContainText('Hello');
   await page.getByRole('button', { name: 'Close filters' }).click();
-  await expect(header(page).getByRole('button', { name: 'Filters, 2 active' })).toBeVisible();
+  await expect(open).toBeVisible();
+  await page.reload();
+  await expect(open).toBeVisible();
+  await expect(page.locator('.card')).toContainText('Hello');
+  // Clicking the backdrop also keeps the changes.
+  await open.click();
+  await sheet.getByRole('group', { name: 'Topic' }).getByRole('button', { name: 'Food and drink', exact: true }).click();
+  await page.mouse.click(5, 5);
+  await expect(sheet).toBeHidden();
+  await page.reload();
+  await expect(header(page).getByRole('button', { name: 'Filters, 1 active' })).toBeVisible();
 });
 
 test('on a phone every playback control is in the bottom bar at 390px and 360px', async ({ page }) => {

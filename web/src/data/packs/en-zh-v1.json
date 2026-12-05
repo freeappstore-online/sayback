@@ -17079,6 +17079,1110 @@
           "pinyin": "zhè shì wǒmen yīnggāi zuò de, fúwùyuán huì bāng nín bān xíngli."
         }
       ]
+    },
+    {
+      "id": "cat-in-a-meeting",
+      "title": "The cat is in charge",
+      "topic": "nature",
+      "difficulty": "beginner",
+      "lines": [
+        {
+          "id": "cat-in-a-meeting-1",
+          "speaker": "A",
+          "en": "Where is your cat?",
+          "zh": "你的猫在哪里？",
+          "pinyin": "nǐ de māo zài nǎli?"
+        },
+        {
+          "id": "cat-in-a-meeting-2",
+          "speaker": "B",
+          "en": "On my chair",
+          "zh": "在我的椅子上。",
+          "pinyin": "zài wǒ de yǐzi shàng."
+        },
+        {
+          "id": "cat-in-a-meeting-3",
+          "speaker": "A",
+          "en": "You have a meeting now",
+          "zh": "你现在有个会。",
+          "pinyin": "nǐ xiànzài yǒu ge huì."
+        },
+        {
+          "id": "cat-in-a-meeting-4",
+          "speaker": "B",
+          "en": "I know, but he is sleeping",
+          "zh": "我知道，可是他在睡觉。",
+          "pinyin": "wǒ zhīdào, kěshì tā zài shuìjiào."
+        },
+        {
+          "id": "cat-in-a-meeting-5",
+          "speaker": "A",
+          "en": "Can you sit on another chair?",
+          "zh": "你可以坐别的椅子吗？",
+          "pinyin": "nǐ kěyǐ zuò bié de yǐzi ma?"
+        },
+        {
+          "id": "cat-in-a-meeting-6",
+          "speaker": "B",
+          "en": "No, he is on my computer too",
+          "zh": "不行，他还在我的电脑上。",
+          "pinyin": "bù xíng, tā hái zài wǒ de diànnǎo shàng."
+        },
+        {
+          "id": "cat-in-a-meeting-7",
+          "speaker": "A",
+          "en": "Give him some food",
+          "zh": "给他一点吃的吧。",
+          "pinyin": "gěi tā yì diǎn chī de ba."
+        },
+        {
+          "id": "cat-in-a-meeting-8",
+          "speaker": "B",
+          "en": "He just ate",
+          "zh": "他刚吃过。",
+          "pinyin": "tā gāng chī guo."
+        },
+        {
+          "id": "cat-in-a-meeting-9",
+          "speaker": "A",
+          "en": "Then ask him to join the meeting",
+          "zh": "那就请他一起开会吧。",
+          "pinyin": "nà jiù qǐng tā yìqǐ kāihuì ba."
+        },
+        {
+          "id": "cat-in-a-meeting-10",
+          "speaker": "B",
+          "en": "He does not want to work",
+          "zh": "他不想工作。",
+          "pinyin": "tā bù xiǎng gōngzuò."
+        },
+        {
+          "id": "cat-in-a-meeting-11",
+          "speaker": "A",
+          "en": "Is he your boss?",
+          "zh": "他是你的老板吗？",
+          "pinyin": "tā shì nǐ de lǎobǎn ma?"
+        },
+        {
+          "id": "cat-in-a-meeting-12",
+          "speaker": "B",
+          "en": "Yes, and he wants lunch now",
+          "zh": "是的，他现在要吃午饭。",
+          "pinyin": "shì de, tā xiànzài yào chī wǔfàn."
+        }
+      ]
+    },
+    {
+      "id": "coffee-without-coffee",
+      "title": "Coffee without the coffee",
+      "topic": "restaurant",
+      "difficulty": "beginner",
+      "lines": [
+        {
+          "id": "coffee-without-coffee-1",
+          "speaker": "A",
+          "en": "I would like a coffee",
+          "zh": "我要一杯咖啡。",
+          "pinyin": "wǒ yào yì bēi kāfēi."
+        },
+        {
+          "id": "coffee-without-coffee-2",
+          "speaker": "B",
+          "en": "Hot or cold?",
+          "zh": "热的还是冷的？",
+          "pinyin": "rè de háishi lěng de?"
+        },
+        {
+          "id": "coffee-without-coffee-3",
+          "speaker": "A",
+          "en": "Cold, please",
+          "zh": "冷的，谢谢。",
+          "pinyin": "lěng de, xièxie."
+        },
+        {
+          "id": "coffee-without-coffee-4",
+          "speaker": "B",
+          "en": "Would you like milk?",
+          "zh": "要牛奶吗？",
+          "pinyin": "yào niúnǎi ma?"
+        },
+        {
+          "id": "coffee-without-coffee-5",
+          "speaker": "A",
+          "en": "No milk, thank you",
+          "zh": "不要牛奶，谢谢。",
+          "pinyin": "bú yào niúnǎi, xièxie."
+        },
+        {
+          "id": "coffee-without-coffee-6",
+          "speaker": "B",
+          "en": "Would you like sugar?",
+          "zh": "要糖吗？",
+          "pinyin": "yào táng ma?"
+        },
+        {
+          "id": "coffee-without-coffee-7",
+          "speaker": "A",
+          "en": "No sugar either",
+          "zh": "也不要糖。",
+          "pinyin": "yě bú yào táng."
+        },
+        {
+          "id": "coffee-without-coffee-8",
+          "speaker": "B",
+          "en": "Anything else?",
+          "zh": "还要什么？",
+          "pinyin": "hái yào shénme?"
+        },
+        {
+          "id": "coffee-without-coffee-9",
+          "speaker": "A",
+          "en": "I do not want coffee now",
+          "zh": "我现在不想喝咖啡了。",
+          "pinyin": "wǒ xiànzài bù xiǎng hē kāfēi le."
+        },
+        {
+          "id": "coffee-without-coffee-10",
+          "speaker": "B",
+          "en": "Then what would you like?",
+          "zh": "那你想喝什么？",
+          "pinyin": "nà nǐ xiǎng hē shénme?"
+        },
+        {
+          "id": "coffee-without-coffee-11",
+          "speaker": "A",
+          "en": "Just a glass of water",
+          "zh": "一杯水就好。",
+          "pinyin": "yì bēi shuǐ jiù hǎo."
+        },
+        {
+          "id": "coffee-without-coffee-12",
+          "speaker": "B",
+          "en": "Cold water, no milk and no sugar!",
+          "zh": "冷水，不加奶，也不加糖！",
+          "pinyin": "lěng shuǐ, bù jiā nǎi, yě bù jiā táng!"
+        }
+      ]
+    },
+    {
+      "id": "exercise-tomorrow",
+      "title": "Exercise starts tomorrow",
+      "topic": "hobbies",
+      "difficulty": "beginner",
+      "lines": [
+        {
+          "id": "exercise-tomorrow-1",
+          "speaker": "A",
+          "en": "Shall we go running tomorrow?",
+          "zh": "我们明天去跑步，好吗？",
+          "pinyin": "wǒmen míngtiān qù pǎobù, hǎo ma?"
+        },
+        {
+          "id": "exercise-tomorrow-2",
+          "speaker": "B",
+          "en": "Sure, what time?",
+          "zh": "好啊，几点？",
+          "pinyin": "hǎo a, jǐ diǎn?"
+        },
+        {
+          "id": "exercise-tomorrow-3",
+          "speaker": "A",
+          "en": "Six in the morning",
+          "zh": "早上六点。",
+          "pinyin": "zǎoshang liù diǎn."
+        },
+        {
+          "id": "exercise-tomorrow-4",
+          "speaker": "B",
+          "en": "That is too early",
+          "zh": "太早了。",
+          "pinyin": "tài zǎo le."
+        },
+        {
+          "id": "exercise-tomorrow-5",
+          "speaker": "A",
+          "en": "Then seven?",
+          "zh": "那七点呢？",
+          "pinyin": "nà qī diǎn ne?"
+        },
+        {
+          "id": "exercise-tomorrow-6",
+          "speaker": "B",
+          "en": "I want to sleep",
+          "zh": "我想睡觉。",
+          "pinyin": "wǒ xiǎng shuìjiào."
+        },
+        {
+          "id": "exercise-tomorrow-7",
+          "speaker": "A",
+          "en": "How about the afternoon?",
+          "zh": "下午怎么样？",
+          "pinyin": "xiàwǔ zěnmeyàng?"
+        },
+        {
+          "id": "exercise-tomorrow-8",
+          "speaker": "B",
+          "en": "I want to watch a film",
+          "zh": "我想看电影。",
+          "pinyin": "wǒ xiǎng kàn diànyǐng."
+        },
+        {
+          "id": "exercise-tomorrow-9",
+          "speaker": "A",
+          "en": "When do you want to run?",
+          "zh": "你什么时候想跑步？",
+          "pinyin": "nǐ shénme shíhou xiǎng pǎobù?"
+        },
+        {
+          "id": "exercise-tomorrow-10",
+          "speaker": "B",
+          "en": "When it rains",
+          "zh": "下雨的时候。",
+          "pinyin": "xiàyǔ de shíhou."
+        },
+        {
+          "id": "exercise-tomorrow-11",
+          "speaker": "A",
+          "en": "Why?",
+          "zh": "为什么？",
+          "pinyin": "wèishénme?"
+        },
+        {
+          "id": "exercise-tomorrow-12",
+          "speaker": "B",
+          "en": "Then we can stay at home!",
+          "zh": "那我们就可以在家了！",
+          "pinyin": "nà wǒmen jiù kěyǐ zài jiā le!"
+        }
+      ]
+    },
+    {
+      "id": "fifteen-or-fifty",
+      "title": "Fifteen or fifty?",
+      "topic": "shopping",
+      "difficulty": "beginner",
+      "lines": [
+        {
+          "id": "fifteen-or-fifty-1",
+          "speaker": "A",
+          "en": "How much is this hat?",
+          "zh": "这顶帽子多少钱？",
+          "pinyin": "zhè dǐng màozi duōshao qián?"
+        },
+        {
+          "id": "fifteen-or-fifty-2",
+          "speaker": "B",
+          "en": "Fifteen yuan",
+          "zh": "十五块。",
+          "pinyin": "shíwǔ kuài."
+        },
+        {
+          "id": "fifteen-or-fifty-3",
+          "speaker": "A",
+          "en": "Fifty? That is too expensive",
+          "zh": "五十？太贵了。",
+          "pinyin": "wǔshí? tài guì le."
+        },
+        {
+          "id": "fifteen-or-fifty-4",
+          "speaker": "B",
+          "en": "Fifteen, not fifty",
+          "zh": "十五，不是五十。",
+          "pinyin": "shíwǔ, bú shì wǔshí."
+        },
+        {
+          "id": "fifteen-or-fifty-5",
+          "speaker": "A",
+          "en": "Could you say that more slowly?",
+          "zh": "请你说慢一点，好吗？",
+          "pinyin": "qǐng nǐ shuō màn yì diǎn, hǎo ma?"
+        },
+        {
+          "id": "fifteen-or-fifty-6",
+          "speaker": "B",
+          "en": "Ten plus five",
+          "zh": "十加五。",
+          "pinyin": "shí jiā wǔ."
+        },
+        {
+          "id": "fifteen-or-fifty-7",
+          "speaker": "A",
+          "en": "Oh, fifteen! I will take it",
+          "zh": "哦，十五！我要了。",
+          "pinyin": "ò, shíwǔ! wǒ yào le."
+        },
+        {
+          "id": "fifteen-or-fifty-8",
+          "speaker": "B",
+          "en": "What colour would you like?",
+          "zh": "你要什么颜色？",
+          "pinyin": "nǐ yào shénme yánsè?"
+        },
+        {
+          "id": "fifteen-or-fifty-9",
+          "speaker": "A",
+          "en": "Black, please",
+          "zh": "黑色的，谢谢。",
+          "pinyin": "hēisè de, xièxie."
+        },
+        {
+          "id": "fifteen-or-fifty-10",
+          "speaker": "B",
+          "en": "Here you are, one hat",
+          "zh": "给你，一顶帽子。",
+          "pinyin": "gěi nǐ, yì dǐng màozi."
+        },
+        {
+          "id": "fifteen-or-fifty-11",
+          "speaker": "A",
+          "en": "Good, I do not need fifty hats",
+          "zh": "好，我不需要五十顶帽子。",
+          "pinyin": "hǎo, wǒ bù xūyào wǔshí dǐng màozi."
+        },
+        {
+          "id": "fifteen-or-fifty-12",
+          "speaker": "B",
+          "en": "But I have fifty!",
+          "zh": "可是我有五十顶！",
+          "pinyin": "kěshì wǒ yǒu wǔshí dǐng!"
+        }
+      ]
+    },
+    {
+      "id": "dumpling-apprentice",
+      "title": "The dumpling apprentice",
+      "topic": "food",
+      "difficulty": "intermediate",
+      "lines": [
+        {
+          "id": "dumpling-apprentice-1",
+          "speaker": "A",
+          "en": "Let us make dumplings together today",
+          "zh": "今天我们一起包饺子吧。",
+          "pinyin": "jīntiān wǒmen yìqǐ bāo jiǎozi ba."
+        },
+        {
+          "id": "dumpling-apprentice-2",
+          "speaker": "B",
+          "en": "Great, I have already washed my hands",
+          "zh": "太好了，我已经洗好手了。",
+          "pinyin": "tài hǎo le, wǒ yǐjīng xǐ hǎo shǒu le."
+        },
+        {
+          "id": "dumpling-apprentice-3",
+          "speaker": "A",
+          "en": "Do not put in too much filling",
+          "zh": "馅不要放太多。",
+          "pinyin": "xiàn bú yào fàng tài duō."
+        },
+        {
+          "id": "dumpling-apprentice-4",
+          "speaker": "B",
+          "en": "But I like lots of meat",
+          "zh": "可是我喜欢吃很多肉。",
+          "pinyin": "kěshì wǒ xǐhuan chī hěn duō ròu."
+        },
+        {
+          "id": "dumpling-apprentice-5",
+          "speaker": "A",
+          "en": "Look, your dumpling has split open",
+          "zh": "你看，你的饺子破了。",
+          "pinyin": "nǐ kàn, nǐ de jiǎozi pò le."
+        },
+        {
+          "id": "dumpling-apprentice-6",
+          "speaker": "B",
+          "en": "Then I will add another dumpling wrapper",
+          "zh": "那我再加一张饺子皮。",
+          "pinyin": "nà wǒ zài jiā yì zhāng jiǎozi pí."
+        },
+        {
+          "id": "dumpling-apprentice-7",
+          "speaker": "A",
+          "en": "Now it looks like a little ball",
+          "zh": "现在它像个小球。",
+          "pinyin": "xiànzài tā xiàng ge xiǎo qiú."
+        },
+        {
+          "id": "dumpling-apprentice-8",
+          "speaker": "B",
+          "en": "At least the filling is not falling out",
+          "zh": "至少馅不会掉出来了。",
+          "pinyin": "zhìshǎo xiàn bú huì diào chūlai le."
+        },
+        {
+          "id": "dumpling-apprentice-9",
+          "speaker": "A",
+          "en": "Are you sure it will cook through?",
+          "zh": "你确定这样能煮熟吗？",
+          "pinyin": "nǐ quèdìng zhèyàng néng zhǔ shú ma?"
+        },
+        {
+          "id": "dumpling-apprentice-10",
+          "speaker": "B",
+          "en": "Perhaps we should wait a little longer",
+          "zh": "也许应该多等一会。",
+          "pinyin": "yěxǔ yīnggāi duō děng yí huì."
+        },
+        {
+          "id": "dumpling-apprentice-11",
+          "speaker": "A",
+          "en": "The other dumplings are ready",
+          "zh": "别的饺子都好了。",
+          "pinyin": "bié de jiǎozi dōu hǎo le."
+        },
+        {
+          "id": "dumpling-apprentice-12",
+          "speaker": "B",
+          "en": "Mine is still taking a hot bath",
+          "zh": "我的还在泡热水澡。",
+          "pinyin": "wǒ de hái zài pào rèshuǐ zǎo."
+        }
+      ]
+    },
+    {
+      "id": "voice-message-mystery",
+      "title": "The mysterious voice message",
+      "topic": "technology",
+      "difficulty": "intermediate",
+      "lines": [
+        {
+          "id": "voice-message-mystery-1",
+          "speaker": "A",
+          "en": "Why did you send me a three-minute voice message?",
+          "zh": "你为什么给我发了三分钟的语音？",
+          "pinyin": "nǐ wèishénme gěi wǒ fā le sān fēnzhōng de yǔyīn?"
+        },
+        {
+          "id": "voice-message-mystery-2",
+          "speaker": "B",
+          "en": "I wanted to tell you where we are meeting",
+          "zh": "我想告诉你我们在哪里见面。",
+          "pinyin": "wǒ xiǎng gàosu nǐ wǒmen zài nǎli jiànmiàn."
+        },
+        {
+          "id": "voice-message-mystery-3",
+          "speaker": "A",
+          "en": "I listened twice, but all I heard was wind",
+          "zh": "我听了两遍，听到的都是风声。",
+          "pinyin": "wǒ tīng le liǎng biàn, tīng dào de dōu shì fēngshēng."
+        },
+        {
+          "id": "voice-message-mystery-4",
+          "speaker": "B",
+          "en": "I was walking outside",
+          "zh": "我当时正在外面走路。",
+          "pinyin": "wǒ dāngshí zhèngzài wàimiàn zǒulù."
+        },
+        {
+          "id": "voice-message-mystery-5",
+          "speaker": "A",
+          "en": "Then someone said the buns were ready",
+          "zh": "然后有人说包子好了。",
+          "pinyin": "ránhòu yǒu rén shuō bāozi hǎo le."
+        },
+        {
+          "id": "voice-message-mystery-6",
+          "speaker": "B",
+          "en": "Yes, I bought breakfast on the way",
+          "zh": "对，我顺便买了早饭。",
+          "pinyin": "duì, wǒ shùnbiàn mǎi le zǎofàn."
+        },
+        {
+          "id": "voice-message-mystery-7",
+          "speaker": "A",
+          "en": "After that you talked to a dog",
+          "zh": "后来你还跟一只狗说话。",
+          "pinyin": "hòulái nǐ hái gēn yì zhī gǒu shuōhuà."
+        },
+        {
+          "id": "voice-message-mystery-8",
+          "speaker": "B",
+          "en": "It was very friendly",
+          "zh": "它很友好。",
+          "pinyin": "tā hěn yǒuhǎo."
+        },
+        {
+          "id": "voice-message-mystery-9",
+          "speaker": "A",
+          "en": "But where are we meeting?",
+          "zh": "可是我们到底在哪里见面？",
+          "pinyin": "kěshì wǒmen dàodǐ zài nǎli jiànmiàn?"
+        },
+        {
+          "id": "voice-message-mystery-10",
+          "speaker": "B",
+          "en": "At the station entrance, at nine",
+          "zh": "九点，在车站门口。",
+          "pinyin": "jiǔ diǎn, zài chēzhàn ménkǒu."
+        },
+        {
+          "id": "voice-message-mystery-11",
+          "speaker": "A",
+          "en": "You could have just sent those words",
+          "zh": "你直接发这几个字就好了。",
+          "pinyin": "nǐ zhíjiē fā zhè jǐ ge zì jiù hǎo le."
+        },
+        {
+          "id": "voice-message-mystery-12",
+          "speaker": "B",
+          "en": "But then you would not have met the dog",
+          "zh": "可是那样你就不认识那只狗了。",
+          "pinyin": "kěshì nàyàng nǐ jiù bú rènshi nà zhī gǒu le."
+        }
+      ]
+    },
+    {
+      "id": "photo-of-the-photographer",
+      "title": "A photo of the photographer",
+      "topic": "travel",
+      "difficulty": "intermediate",
+      "lines": [
+        {
+          "id": "photo-of-the-photographer-1",
+          "speaker": "A",
+          "en": "Excuse me, could you take a photo for us?",
+          "zh": "不好意思，能帮我们拍张照片吗？",
+          "pinyin": "bù hǎoyìsi, néng bāng wǒmen pāi zhāng zhàopiàn ma?"
+        },
+        {
+          "id": "photo-of-the-photographer-2",
+          "speaker": "B",
+          "en": "Of course, stand a little closer together",
+          "zh": "当然，你们站近一点。",
+          "pinyin": "dāngrán, nǐmen zhàn jìn yì diǎn."
+        },
+        {
+          "id": "photo-of-the-photographer-3",
+          "speaker": "A",
+          "en": "Please include the tower behind us",
+          "zh": "请把后面的塔也拍进去。",
+          "pinyin": "qǐng bǎ hòumiàn de tǎ yě pāi jìnqu."
+        },
+        {
+          "id": "photo-of-the-photographer-4",
+          "speaker": "B",
+          "en": "No problem, smile!",
+          "zh": "没问题，笑一下！",
+          "pinyin": "méi wèntí, xiào yí xià!"
+        },
+        {
+          "id": "photo-of-the-photographer-5",
+          "speaker": "A",
+          "en": "Thank you, let me have a look",
+          "zh": "谢谢，我看一下。",
+          "pinyin": "xièxie, wǒ kàn yí xià."
+        },
+        {
+          "id": "photo-of-the-photographer-6",
+          "speaker": "B",
+          "en": "How is it?",
+          "zh": "拍得怎么样？",
+          "pinyin": "pāi de zěnmeyàng?"
+        },
+        {
+          "id": "photo-of-the-photographer-7",
+          "speaker": "A",
+          "en": "Your face is very clear",
+          "zh": "你的脸拍得很清楚。",
+          "pinyin": "nǐ de liǎn pāi de hěn qīngchu."
+        },
+        {
+          "id": "photo-of-the-photographer-8",
+          "speaker": "B",
+          "en": "My face? Oh, the camera was facing me",
+          "zh": "我的脸？哎呀，镜头对着我自己。",
+          "pinyin": "wǒ de liǎn? āiyā, jìngtóu duì zhe wǒ zìjǐ."
+        },
+        {
+          "id": "photo-of-the-photographer-9",
+          "speaker": "A",
+          "en": "Never mind, let us try again",
+          "zh": "没关系，我们再来一次。",
+          "pinyin": "méi guānxi, wǒmen zài lái yí cì."
+        },
+        {
+          "id": "photo-of-the-photographer-10",
+          "speaker": "B",
+          "en": "All right, this time I can see the tower",
+          "zh": "好，这次我看见塔了。",
+          "pinyin": "hǎo, zhè cì wǒ kànjiàn tǎ le."
+        },
+        {
+          "id": "photo-of-the-photographer-11",
+          "speaker": "A",
+          "en": "And can you see us?",
+          "zh": "那你看见我们了吗？",
+          "pinyin": "nà nǐ kànjiàn wǒmen le ma?"
+        },
+        {
+          "id": "photo-of-the-photographer-12",
+          "speaker": "B",
+          "en": "Yes, but the tower does not look as happy as you",
+          "zh": "看见了，不过塔没有你们笑得开心。",
+          "pinyin": "kànjiàn le, búguò tǎ méiyǒu nǐmen xiào de kāixīn."
+        }
+      ]
+    },
+    {
+      "id": "parcel-for-the-cat",
+      "title": "A parcel for the cat",
+      "topic": "home",
+      "difficulty": "intermediate",
+      "lines": [
+        {
+          "id": "parcel-for-the-cat-1",
+          "speaker": "A",
+          "en": "Could you collect a parcel for me?",
+          "zh": "你能帮我拿一下快递吗？",
+          "pinyin": "nǐ néng bāng wǒ ná yí xià kuàidì ma?"
+        },
+        {
+          "id": "parcel-for-the-cat-2",
+          "speaker": "B",
+          "en": "Sure, what is the collection code?",
+          "zh": "可以，取件码是多少？",
+          "pinyin": "kěyǐ, qǔjiànmǎ shì duōshao?"
+        },
+        {
+          "id": "parcel-for-the-cat-3",
+          "speaker": "A",
+          "en": "I have sent it to your phone",
+          "zh": "我已经发到你手机上了。",
+          "pinyin": "wǒ yǐjīng fā dào nǐ shǒujī shàng le."
+        },
+        {
+          "id": "parcel-for-the-cat-4",
+          "speaker": "B",
+          "en": "Got it, is the box big?",
+          "zh": "收到了，箱子大吗？",
+          "pinyin": "shōudào le, xiāngzi dà ma?"
+        },
+        {
+          "id": "parcel-for-the-cat-5",
+          "speaker": "A",
+          "en": "Not very big, but a little heavy",
+          "zh": "不太大，不过有点重。",
+          "pinyin": "bú tài dà, búguò yǒudiǎn zhòng."
+        },
+        {
+          "id": "parcel-for-the-cat-6",
+          "speaker": "B",
+          "en": "What did you buy this time?",
+          "zh": "你这次又买了什么？",
+          "pinyin": "nǐ zhè cì yòu mǎi le shénme?"
+        },
+        {
+          "id": "parcel-for-the-cat-7",
+          "speaker": "A",
+          "en": "Some food for the cat",
+          "zh": "给猫买了一些吃的。",
+          "pinyin": "gěi māo mǎi le yìxiē chī de."
+        },
+        {
+          "id": "parcel-for-the-cat-8",
+          "speaker": "B",
+          "en": "Yesterday you bought it a new bed",
+          "zh": "你昨天才给它买了新床。",
+          "pinyin": "nǐ zuótiān cái gěi tā mǎi le xīn chuáng."
+        },
+        {
+          "id": "parcel-for-the-cat-9",
+          "speaker": "A",
+          "en": "Yes, but it prefers the box",
+          "zh": "对，可是它更喜欢箱子。",
+          "pinyin": "duì, kěshì tā gèng xǐhuan xiāngzi."
+        },
+        {
+          "id": "parcel-for-the-cat-10",
+          "speaker": "B",
+          "en": "Then why not just buy an empty box?",
+          "zh": "那为什么不直接买个空箱子？",
+          "pinyin": "nà wèishénme bù zhíjiē mǎi ge kōng xiāngzi?"
+        },
+        {
+          "id": "parcel-for-the-cat-11",
+          "speaker": "A",
+          "en": "Because the cat cannot eat the box",
+          "zh": "因为猫不能吃箱子。",
+          "pinyin": "yīnwèi māo bù néng chī xiāngzi."
+        },
+        {
+          "id": "parcel-for-the-cat-12",
+          "speaker": "B",
+          "en": "So one parcel is both dinner and a bedroom",
+          "zh": "所以一个快递，晚饭和卧室都有了。",
+          "pinyin": "suǒyǐ yí ge kuàidì, wǎnfàn hé wòshì dōu yǒu le."
+        }
+      ]
+    },
+    {
+      "id": "meeting-about-meetings",
+      "title": "A meeting about fewer meetings",
+      "topic": "work",
+      "difficulty": "advanced",
+      "lines": [
+        {
+          "id": "meeting-about-meetings-1",
+          "speaker": "A",
+          "en": "We have another meeting this afternoon",
+          "zh": "今天下午又要开会。",
+          "pinyin": "jīntiān xiàwǔ yòu yào kāihuì."
+        },
+        {
+          "id": "meeting-about-meetings-2",
+          "speaker": "B",
+          "en": "What problem are we trying to solve this time?",
+          "zh": "这次准备解决什么问题？",
+          "pinyin": "zhè cì zhǔnbèi jiějué shénme wèntí?"
+        },
+        {
+          "id": "meeting-about-meetings-3",
+          "speaker": "A",
+          "en": "There are too many meetings and it affects our efficiency",
+          "zh": "会议太多，影响工作效率。",
+          "pinyin": "huìyì tài duō, yǐngxiǎng gōngzuò xiàolǜ."
+        },
+        {
+          "id": "meeting-about-meetings-4",
+          "speaker": "B",
+          "en": "So we are holding a meeting to discuss having fewer meetings?",
+          "zh": "所以要开会讨论怎么减少会议？",
+          "pinyin": "suǒyǐ yào kāihuì tǎolùn zěnme jiǎnshǎo huìyì?"
+        },
+        {
+          "id": "meeting-about-meetings-5",
+          "speaker": "A",
+          "en": "Exactly, everyone needs to prepare a report",
+          "zh": "没错，每个人都要准备一份报告。",
+          "pinyin": "méi cuò, měi ge rén dōu yào zhǔnbèi yí fèn bàogào."
+        },
+        {
+          "id": "meeting-about-meetings-6",
+          "speaker": "B",
+          "en": "Could we send our suggestions in a message instead?",
+          "zh": "能不能直接发消息提出建议？",
+          "pinyin": "néng bu néng zhíjiē fā xiāoxi tíchū jiànyì?"
+        },
+        {
+          "id": "meeting-about-meetings-7",
+          "speaker": "A",
+          "en": "The manager says face-to-face communication is more effective",
+          "zh": "经理说面对面沟通更有效。",
+          "pinyin": "jīnglǐ shuō miànduìmiàn gōutōng gèng yǒuxiào."
+        },
+        {
+          "id": "meeting-about-meetings-8",
+          "speaker": "B",
+          "en": "Then let us keep it short and focus on the main point",
+          "zh": "那就长话短说，抓住重点吧。",
+          "pinyin": "nà jiù chánghuà duǎnshuō, zhuāzhù zhòngdiǎn ba."
+        },
+        {
+          "id": "meeting-about-meetings-9",
+          "speaker": "A",
+          "en": "Good idea, you can speak first",
+          "zh": "好主意，你先发言。",
+          "pinyin": "hǎo zhǔyi, nǐ xiān fāyán."
+        },
+        {
+          "id": "meeting-about-meetings-10",
+          "speaker": "B",
+          "en": "My suggestion is to cancel this meeting",
+          "zh": "我的建议是取消这次会议。",
+          "pinyin": "wǒ de jiànyì shì qǔxiāo zhè cì huìyì."
+        },
+        {
+          "id": "meeting-about-meetings-11",
+          "speaker": "A",
+          "en": "That is a major decision and needs proper discussion",
+          "zh": "这是个重大决定，需要认真讨论。",
+          "pinyin": "zhè shì ge zhòngdà juédìng, xūyào rènzhēn tǎolùn."
+        },
+        {
+          "id": "meeting-about-meetings-12",
+          "speaker": "B",
+          "en": "Please do not schedule another meeting for that",
+          "zh": "请不要为这件事再安排一次会议。",
+          "pinyin": "qǐng bú yào wèi zhè jiàn shì zài ānpái yí cì huìyì."
+        }
+      ]
+    },
+    {
+      "id": "smart-fridge-advice",
+      "title": "The fridge has an opinion",
+      "topic": "technology",
+      "difficulty": "advanced",
+      "lines": [
+        {
+          "id": "smart-fridge-advice-1",
+          "speaker": "A",
+          "en": "Why did you replace the fridge when the old one still worked?",
+          "zh": "原来的冰箱还能用，你为什么换了？",
+          "pinyin": "yuánlái de bīngxiāng hái néng yòng, nǐ wèishénme huàn le?"
+        },
+        {
+          "id": "smart-fridge-advice-2",
+          "speaker": "B",
+          "en": "The new one can recommend recipes based on the ingredients inside",
+          "zh": "新冰箱能根据里面的食材推荐菜谱。",
+          "pinyin": "xīn bīngxiāng néng gēnjù lǐmiàn de shícái tuījiàn càipǔ."
+        },
+        {
+          "id": "smart-fridge-advice-3",
+          "speaker": "A",
+          "en": "That sounds convenient, what did it recommend today?",
+          "zh": "听起来挺方便，今天推荐了什么？",
+          "pinyin": "tīng qǐlai tǐng fāngbiàn, jīntiān tuījiàn le shénme?"
+        },
+        {
+          "id": "smart-fridge-advice-4",
+          "speaker": "B",
+          "en": "It suggested that I go shopping first",
+          "zh": "它建议我先去买菜。",
+          "pinyin": "tā jiànyì wǒ xiān qù mǎi cài."
+        },
+        {
+          "id": "smart-fridge-advice-5",
+          "speaker": "A",
+          "en": "What ingredients are left?",
+          "zh": "里面还剩什么食材？",
+          "pinyin": "lǐmiàn hái shèng shénme shícái?"
+        },
+        {
+          "id": "smart-fridge-advice-6",
+          "speaker": "B",
+          "en": "Half a lemon and three bottles of sauce",
+          "zh": "半个柠檬和三瓶酱。",
+          "pinyin": "bàn ge níngméng hé sān píng jiàng."
+        },
+        {
+          "id": "smart-fridge-advice-7",
+          "speaker": "A",
+          "en": "Even the best cook cannot make a meal without ingredients",
+          "zh": "这真是巧妇难为无米之炊。",
+          "pinyin": "zhè zhēn shì qiǎofù nán wéi wúmǐ zhī chuī."
+        },
+        {
+          "id": "smart-fridge-advice-8",
+          "speaker": "B",
+          "en": "I thought being smart meant finding a solution",
+          "zh": "我以为智能就是能想出办法。",
+          "pinyin": "wǒ yǐwéi zhìnéng jiù shì néng xiǎng chū bànfǎ."
+        },
+        {
+          "id": "smart-fridge-advice-9",
+          "speaker": "A",
+          "en": "Has it given you any other advice?",
+          "zh": "它还给了你什么建议吗？",
+          "pinyin": "tā hái gěi le nǐ shénme jiànyì ma?"
+        },
+        {
+          "id": "smart-fridge-advice-10",
+          "speaker": "B",
+          "en": "It told me not to keep opening the door",
+          "zh": "它让我不要总是开门。",
+          "pinyin": "tā ràng wǒ bú yào zǒngshì kāimén."
+        },
+        {
+          "id": "smart-fridge-advice-11",
+          "speaker": "A",
+          "en": "That sounds sensible, you are wasting electricity",
+          "zh": "说得有道理，你这样浪费电。",
+          "pinyin": "shuō de yǒu dàolǐ, nǐ zhèyàng làngfèi diàn."
+        },
+        {
+          "id": "smart-fridge-advice-12",
+          "speaker": "B",
+          "en": "I bought a fridge and got a strict roommate",
+          "zh": "我买的是冰箱，结果多了个严格的室友。",
+          "pinyin": "wǒ mǎi de shì bīngxiāng, jiéguǒ duō le ge yángé de shìyǒu."
+        }
+      ]
+    },
+    {
+      "id": "surprise-party-secret",
+      "title": "A very public secret",
+      "topic": "small-talk",
+      "difficulty": "advanced",
+      "lines": [
+        {
+          "id": "surprise-party-secret-1",
+          "speaker": "A",
+          "en": "We are planning a surprise party, so please keep it secret",
+          "zh": "我们准备办个惊喜派对，你千万要保密。",
+          "pinyin": "wǒmen zhǔnbèi bàn ge jīngxǐ pàiduì, nǐ qiānwàn yào bǎomì."
+        },
+        {
+          "id": "surprise-party-secret-2",
+          "speaker": "B",
+          "en": "Do not worry, I will not say a word",
+          "zh": "放心，我保证一句都不说。",
+          "pinyin": "fàngxīn, wǒ bǎozhèng yí jù dōu bù shuō."
+        },
+        {
+          "id": "surprise-party-secret-3",
+          "speaker": "A",
+          "en": "Then why is there a photo of the cake in the group chat?",
+          "zh": "那群里怎么有一张蛋糕的照片？",
+          "pinyin": "nà qún lǐ zěnme yǒu yì zhāng dàngāo de zhàopiàn?"
+        },
+        {
+          "id": "surprise-party-secret-4",
+          "speaker": "B",
+          "en": "I was only asking whether anyone has food allergies",
+          "zh": "我只是问问大家有没有食物过敏。",
+          "pinyin": "wǒ zhǐ shì wènwen dàjiā yǒu méiyǒu shíwù guòmǐn."
+        },
+        {
+          "id": "surprise-party-secret-5",
+          "speaker": "A",
+          "en": "But the birthday person is in that group too",
+          "zh": "可是过生日的人也在那个群里。",
+          "pinyin": "kěshì guò shēngrì de rén yě zài nà ge qún lǐ."
+        },
+        {
+          "id": "surprise-party-secret-6",
+          "speaker": "B",
+          "en": "I did not mention whose birthday it was",
+          "zh": "我又没说是谁的生日。",
+          "pinyin": "wǒ yòu méi shuō shì shuí de shēngrì."
+        },
+        {
+          "id": "surprise-party-secret-7",
+          "speaker": "A",
+          "en": "His name is written on the cake",
+          "zh": "蛋糕上写着他的名字。",
+          "pinyin": "dàngāo shàng xiě zhe tā de míngzi."
+        },
+        {
+          "id": "surprise-party-secret-8",
+          "speaker": "B",
+          "en": "Maybe he has not noticed yet",
+          "zh": "也许他还没注意到。",
+          "pinyin": "yěxǔ tā hái méi zhùyì dào."
+        },
+        {
+          "id": "surprise-party-secret-9",
+          "speaker": "A",
+          "en": "He has already replied, asking whether he should bring plates",
+          "zh": "他已经回复了，问要不要带盘子。",
+          "pinyin": "tā yǐjīng huífù le, wèn yào bu yào dài pánzi."
+        },
+        {
+          "id": "surprise-party-secret-10",
+          "speaker": "B",
+          "en": "At least he does not know where the party is",
+          "zh": "至少他还不知道派对在哪里。",
+          "pinyin": "zhìshǎo tā hái bù zhīdào pàiduì zài nǎli."
+        },
+        {
+          "id": "surprise-party-secret-11",
+          "speaker": "A",
+          "en": "You sent him the address yesterday",
+          "zh": "你昨天就把地址发给他了。",
+          "pinyin": "nǐ zuótiān jiù bǎ dìzhǐ fā gěi tā le."
+        },
+        {
+          "id": "surprise-party-secret-12",
+          "speaker": "B",
+          "en": "Then the only surprise will be whether we arrive on time",
+          "zh": "那唯一的惊喜就是我们能不能准时到了。",
+          "pinyin": "nà wéiyī de jīngxǐ jiù shì wǒmen néng bu néng zhǔnshí dào le."
+        }
+      ]
+    },
+    {
+      "id": "umbrella-bargain",
+      "title": "The umbrella bargain",
+      "topic": "idioms",
+      "difficulty": "advanced",
+      "lines": [
+        {
+          "id": "umbrella-bargain-1",
+          "speaker": "A",
+          "en": "Why did you buy three umbrellas when you already have one?",
+          "zh": "你已经有伞了，怎么又买了三把？",
+          "pinyin": "nǐ yǐjīng yǒu sǎn le, zěnme yòu mǎi le sān bǎ?"
+        },
+        {
+          "id": "umbrella-bargain-2",
+          "speaker": "B",
+          "en": "Buy two and get one free, it was too good to miss",
+          "zh": "买二送一，机会难得。",
+          "pinyin": "mǎi èr sòng yī, jīhuì nándé."
+        },
+        {
+          "id": "umbrella-bargain-3",
+          "speaker": "A",
+          "en": "But you spent more than you originally planned",
+          "zh": "可是你花的钱比原来计划的还多。",
+          "pinyin": "kěshì nǐ huā de qián bǐ yuánlái jìhuà de hái duō."
+        },
+        {
+          "id": "umbrella-bargain-4",
+          "speaker": "B",
+          "en": "In the long run, I think it is still a bargain",
+          "zh": "从长远来看，我觉得还是划算的。",
+          "pinyin": "cóng chángyuǎn lái kàn, wǒ juéde háishi huásuàn de."
+        },
+        {
+          "id": "umbrella-bargain-5",
+          "speaker": "A",
+          "en": "Are you planning to hold all three at once when it rains?",
+          "zh": "下雨的时候，你准备同时撑三把伞吗？",
+          "pinyin": "xiàyǔ de shíhou, nǐ zhǔnbèi tóngshí chēng sān bǎ sǎn ma?"
+        },
+        {
+          "id": "umbrella-bargain-6",
+          "speaker": "B",
+          "en": "I am saving them for a rainy day",
+          "zh": "我这是未雨绸缪。",
+          "pinyin": "wǒ zhè shì wèiyǔ chóumóu."
+        },
+        {
+          "id": "umbrella-bargain-7",
+          "speaker": "A",
+          "en": "Saving for a rainy day does not mean buying the whole shop",
+          "zh": "未雨绸缪也不用把整个商店买下来。",
+          "pinyin": "wèiyǔ chóumóu yě bú yòng bǎ zhěng ge shāngdiàn mǎi xiàlai."
+        },
+        {
+          "id": "umbrella-bargain-8",
+          "speaker": "B",
+          "en": "Actually, there is another reason",
+          "zh": "其实还有一个原因。",
+          "pinyin": "qíshí hái yǒu yí ge yuányīn."
+        },
+        {
+          "id": "umbrella-bargain-9",
+          "speaker": "A",
+          "en": "Let me guess, you often lose umbrellas",
+          "zh": "我猜猜，你经常丢伞。",
+          "pinyin": "wǒ cāicai, nǐ jīngcháng diū sǎn."
+        },
+        {
+          "id": "umbrella-bargain-10",
+          "speaker": "B",
+          "en": "Exactly, I left my old one on the bus",
+          "zh": "没错，原来那把忘在公交车上了。",
+          "pinyin": "méi cuò, yuánlái nà bǎ wàng zài gōngjiāochē shàng le."
+        },
+        {
+          "id": "umbrella-bargain-11",
+          "speaker": "A",
+          "en": "Where are the three new ones?",
+          "zh": "那三把新伞呢？",
+          "pinyin": "nà sān bǎ xīn sǎn ne?"
+        },
+        {
+          "id": "umbrella-bargain-12",
+          "speaker": "B",
+          "en": "Still in the shop, I forgot to take them",
+          "zh": "还在店里，我忘了拿。",
+          "pinyin": "hái zài diàn lǐ, wǒ wàng le ná."
+        }
+      ]
     }
   ]
 }

@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { fakeRecognizer, seed } from './fakeSpeech';
 import { applyFilters, stopSession } from './filters';
+import pack from '../src/data/packs/en-zh-v1.json' with { type: 'json' };
 
 // The platform has recorded nothing: manifests are empty. Lines have no bundled file, so they play the browser voice (sayback#22).
 test.beforeEach(({ page }) =>
@@ -18,14 +19,14 @@ const openConversations = async (page: Page, conversation?: string) => {
   await page.goto('/');
   await applyFilters(page, { type: 'conversation', conversation });
 };
-/** The conversations the Filters sheet offers, after picking the given topic and difficulty in the draft (then applied). */
+/** The conversations the Filters sheet offers, after picking the given topic and difficulty. */
 async function offered(page: Page, f: { topic?: string; difficulty?: string } = {}) {
   await page.getByRole('button', { name: /^Filters/ }).click();
   const sheet = page.getByRole('dialog', { name: 'Filters' });
   if (f.topic) await sheet.getByRole('group', { name: 'Topic' }).getByRole('button', { name: f.topic, exact: true }).click();
   if (f.difficulty) await sheet.getByRole('group', { name: 'Difficulty' }).getByRole('button', { name: f.difficulty, exact: true }).click();
   const titles = await sheet.getByRole('group', { name: 'Conversation' }).getByRole('button').allTextContents();
-  await sheet.getByRole('button', { name: 'Apply filters' }).click();
+  await sheet.getByRole('button', { name: 'Close filters' }).click();
   return titles;
 }
 
@@ -54,7 +55,7 @@ test.describe(() => {
     await expect(page.locator('.card .english .say')).toHaveText('Hello, I am your new neighbour');
     // All, then every conversation; All queues every one, each under its title.
     const titles = await offered(page);
-    expect(titles).toHaveLength(61);
+    expect(titles).toHaveLength(pack.conversations.length + 1);
     expect(titles.slice(0, 2)).toEqual(['All', 'Meeting a neighbour']);
     await applyFilters(page, { conversation: 'At the doctor' });
     await expect(page.getByRole('heading', { name: 'At the doctor' })).toBeVisible();
@@ -65,6 +66,14 @@ test.describe(() => {
     await expect(rows).toHaveCount(8);
     await expect(rows.nth(0)).toHaveAccessibleName(/^Speaker A Where do you feel unwell\?/);
     await expect(rows.nth(1)).toHaveAccessibleName(/^Speaker B I have a headache and a slight fever/);
+    // A newly appended story can be selected, and its place survives a reload.
+    await applyFilters(page, { conversation: 'The cat is in charge' });
+    await expect(page.getByRole('heading', { name: 'The cat is in charge' })).toBeVisible();
+    await expect(page.locator('.card .english .say')).toHaveText('Where is your cat?');
+    await expect(page.getByTestId('topbar-progress')).toHaveText('1/12');
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'The cat is in charge' })).toBeVisible();
+    await expect(page.locator('.card .english .say')).toHaveText('Where is your cat?');
     // Back to phrases through the same Type filter.
     await applyFilters(page, { type: 'All' });
     await expect(page.getByRole('heading', { name: 'Queue' })).toBeVisible();
@@ -73,14 +82,19 @@ test.describe(() => {
   });
 
   test('the topic and difficulty filters narrow the conversations offered', async ({ page }) => {
-    await openConversations(page);
-    expect(await offered(page, { difficulty: 'beginner' })).toHaveLength(21);
+    await openConversations(page, 'At the doctor');
+    expect(await offered(page, { difficulty: 'beginner' })).toHaveLength(pack.conversations.filter((c) => c.difficulty === 'beginner').length + 1);
+    // Changing difficulty immediately clears an incompatible selected conversation, including after closing.
+    await expect(page.locator('.card .english .say')).toHaveText('Hello, I am your new neighbour');
+    await page.getByRole('button', { name: /^Filters/ }).click();
+    await expect(page.getByRole('dialog', { name: 'Filters' }).getByRole('group', { name: 'Conversation' }).getByRole('button', { name: 'All', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await page.keyboard.press('Escape');
     expect(await offered(page, { topic: 'Weather' })).toEqual(['All', 'Weather and hometowns', 'A rainy day']);
     await page.getByRole('button', { name: /^Filters/ }).click();
     const sheet = page.getByRole('dialog', { name: 'Filters' });
     await sheet.getByRole('group', { name: 'Topic' }).getByRole('button', { name: 'Colours', exact: true }).click();
     await expect(sheet.getByText('No conversations match these filters.')).toBeVisible();
-    await sheet.getByRole('button', { name: 'Apply filters' }).click();
+    await sheet.getByRole('button', { name: 'Close filters' }).click();
     await expect(page.getByText('No conversations match these filters.')).toBeVisible();
   });
 
@@ -141,8 +155,10 @@ test.describe(() => {
     await page.goto('/');
     await applyFilters(page, { topic: 'Restaurant', type: ['phrase', 'conversation'] });
     await expect(page.getByRole('button', { name: 'Filters, 2 active' })).toBeVisible();
-    // 33 restaurant phrases, then the lines of its two conversations under their titles.
-    await expect(page.getByTestId('topbar-progress')).toHaveText('1/52');
+    // Restaurant phrases, then the lines of its conversations under their titles.
+    const count = pack.entries.filter((e) => e.topic === 'restaurant' && e.type === 'phrase').length
+      + pack.conversations.filter((c) => c.topic === 'restaurant').reduce((n, c) => n + c.lines.length, 0);
+    await expect(page.getByTestId('topbar-progress')).toHaveText(`1/${count}`);
     await expect(page.getByRole('heading', { name: 'Ordering noodles' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Four or ten?' })).toBeVisible();
     await expect(speaker(page)).toHaveCount(0);

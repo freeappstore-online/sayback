@@ -17,6 +17,19 @@ test('buildOrder shuffles the rest but keeps the chosen entry first', () => {
   expect(order).not.toEqual([2, 0, 1, 3, 4]);
 });
 
+test('a fresh shuffle avoids reopening the saved item, even without play history', () => {
+  expect(buildOrder(entries(3), { shuffle: true, avoidFirst: 1, random: () => 0 })).toEqual([2, 1, 0]);
+  // An explicit choice still takes priority, and a single available item remains playable.
+  expect(buildOrder(entries(3), { shuffle: true, first: 1, avoidFirst: 1, random: () => 0 })[0]).toBe(1);
+  expect(buildOrder(entries(1), { shuffle: true, avoidFirst: 0 })).toEqual([0]);
+});
+
+test('avoiding the saved conversation keeps every conversation together and starts at its first line', () => {
+  expect(buildOrder([null, 'a', 'a', 'b', 'b'], { shuffle: true, avoidFirst: 2, random: () => 0 }))
+    .toEqual([3, 4, 1, 2, 0]);
+  expect(buildOrder(['a', 'a'], { shuffle: true, avoidFirst: 1 })).toEqual([0, 1]);
+});
+
 // sayback#34: a conversation's lines stay together and in order when shuffling; its block leads when one of its lines is chosen.
 test('buildOrder shuffles conversations as whole blocks', () => {
   const groups = [null, null, 'a', 'a', 'a', 'b', 'b'];

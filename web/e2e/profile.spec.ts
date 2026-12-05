@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { applyFilters } from './filters';
+import pack from '../src/data/packs/en-zh-v1.json' with { type: 'json' };
 
 test.beforeEach(({ page }) =>
   page.route('**/v1/apps/sayback/generation/sets/*/manifest', (route) =>
@@ -69,7 +70,7 @@ test('practice settings are saved on the device and still applied after a reload
   await expect(page.getByLabel('Show pinyin')).not.toBeChecked();
   await expect(page.getByLabel('Hide the target text')).toBeChecked();
 
-  // The main screen reopens on the last filters and position (sayback#39), in the saved direction.
+  // The main screen keeps the filters and direction; Shuffle prepares a new item on reload.
   await page.goto('/');
   await applyFilters(page, { topic: 'Food and drink', difficulty: 'beginner', type: 'word' });
   await page.reload();
@@ -77,8 +78,10 @@ test('practice settings are saved on the device and still applied after a reload
   await page.getByRole('button', { name: /^Filters/ }).click();
   for (const [group, value] of [['Topic', 'Food and drink'], ['Difficulty', 'beginner'], ['Type', 'word']]) await expect(page.getByRole('group', { name: group }).getByRole('button', { name: value, exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.keyboard.press('Escape');
-  await expect(page.locator('ol li button span').first()).toHaveText('水');
-  await expect(card(page)).not.toContainText('shuǐ');
+  const selected = await card(page).locator('.chinese .say').textContent();
+  expect(pack.entries.filter((e) => e.topic === 'food' && e.difficulty === 'beginner' && e.type === 'word').map((e) => e.zh)).toContain(selected);
+  await expect(page.locator('ol li button span').first()).toHaveText(selected!);
+  await expect(card(page).locator('.pinyin')).toHaveCount(0);
 });
 
 test('the Settings page is reachable by keyboard and Practice keeps its place', async ({ page }) => {

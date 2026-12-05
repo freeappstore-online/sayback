@@ -7,7 +7,7 @@ export async function stopSession(page: Page) {
   await stop.click();
 }
 
-/** Opens the filter sheet, picks the given values and applies them. Each `type` and `audio` chip is toggled. */
+/** Opens the filter sheet, picks the given values and closes it. Changes apply immediately. Each `type` and `audio` chip is toggled. */
 export async function applyFilters(page: Page, f: { topic?: string; difficulty?: string; type?: string | string[]; conversation?: string; audio?: string[] }) {
   await page.getByRole('button', { name: /^Filters/ }).click();
   const sheet = page.getByRole('dialog', { name: 'Filters' });
@@ -15,5 +15,5 @@ export async function applyFilters(page: Page, f: { topic?: string; difficulty?:
     if (value) await sheet.getByRole('group', { name: group }).getByRole('button', { name: value, exact: true }).click();
   }
   for (const value of f.audio ?? []) await sheet.getByRole('group', { name: 'Audio' }).getByRole('button', { name: value, exact: true }).click();
-  await sheet.getByRole('button', { name: 'Apply filters' }).click();
+  await sheet.getByRole('button', { name: 'Close filters' }).click();
 }

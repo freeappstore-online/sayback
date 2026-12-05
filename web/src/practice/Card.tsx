@@ -6,7 +6,7 @@ import { formatClock, type Settings } from '../session';
 import { commandWords } from '../speech/commands';
 import type { Level } from '../speech/compare';
 import { IconButton } from '../ui/IconButton';
-import { CloseIcon, SpeakerIcon } from '../ui/icons';
+import { CloseIcon, SpeakerIcon, StarIcon } from '../ui/icons';
 import { SpeakerBadge } from '../ui/SpeakerBadge';
 import { chipKey, type CheckView, type Listening, type Summary } from './usePracticeSession';
 
@@ -14,13 +14,14 @@ const levelLabel: Record<Level, string> = { match: 'Match', close: 'Close', miss
 type TextRole = 'original' | 'translation' | 'pinyin';
 
 /** The current entry or line (tap a text to hear it), the session's progress and the pronunciation check's result. Recordings, credits and the audio source are in a dialog (sayback#43). */
-export function Card({ current, settings, talking, veiled, running, shown, leftMs, listening, result, checkNote, status, source, lookup, takes, playingChip, onPlayChip }: {
+export function Card({ current, settings, talking, veiled, running, shown, leftMs, listening, result, checkNote, status, source, lookup, takes, playingChip, onPlayChip, favorite, onFavorite, emptyMessage }: {
   current: Playable | undefined; settings: Settings; talking: boolean;
   /** The target is hidden until it has been spoken. */
   veiled: boolean;
   running: boolean; shown: number; leftMs: number | null; listening: Listening; result: CheckView | null; checkNote: string | null;
   status: string; source: ClipSource | null; lookup: (id: string) => Playable | undefined;
   takes: SetTakes; playingChip: string | null; onPlayChip: (e: Playable, lang: Lang, clip?: Clip | null) => void;
+  favorite: boolean; onFavorite: () => void; emptyMessage?: string;
 }) {
   const [audioOpen, setAudioOpen] = useState(false);
   const { reverse, showPinyin, maxPhrases } = settings;
@@ -35,7 +36,10 @@ export function Card({ current, settings, talking, veiled, running, shown, leftM
   const badge = (first: boolean) => first && current?.speaker && <SpeakerBadge speaker={current.speaker} />;
   return (
     <section className="card">
-      {current && <div className="card-tools"><IconButton label="Recordings and audio credits" icon={<SpeakerIcon />} onClick={() => setAudioOpen(true)} /></div>}
+      {current && <div className="card-tools">
+        <IconButton label={favorite ? 'Remove from favorites' : 'Add to favorites'} pressed={favorite} icon={<StarIcon filled={favorite} />} onClick={onFavorite} />
+        <IconButton label="Recordings and audio credits" icon={<SpeakerIcon />} onClick={() => setAudioOpen(true)} />
+      </div>}
       {current ? <>
         {(!reverse || !veiled) && <p lang="en" {...text(enRole, 'english')}>{badge(true)}{say(enLang, current.en, 'English')}</p>}
         {(reverse || !veiled) && <>
@@ -43,7 +47,7 @@ export function Card({ current, settings, talking, veiled, running, shown, leftM
           {showPinyin && <p lang="zh-Latn-pinyin" {...text('pinyin', 'pinyin')}>{say(zhLang, current.pinyin, 'Mandarin (pinyin)')}</p>}
         </>}
         {veiled && <p>Target hidden until it has been spoken.</p>}
-      </> : <p>No {talking ? 'conversations' : 'entries'} match these filters.</p>}
+      </> : <p>{emptyMessage ?? `No ${talking ? 'conversations' : 'entries'} match these filters.`}</p>}
       {running && <p className="progress">{current?.speaker ? 'Line' : 'Phrase'} {shown}{maxPhrases > 0 ? ` of ${maxPhrases}` : ''}{leftMs !== null ? ` - ${formatClock(leftMs)} left` : ''}</p>}
       {listening && <p className="listening" data-testid="listening"><span className="dot" aria-hidden="true" />{listening === 'phrase' ? 'Listening. Say the phrase aloud' : `Listening. Say: ${commandWords(settings.commandLangs).join(', ')}`}</p>}
       {result && (

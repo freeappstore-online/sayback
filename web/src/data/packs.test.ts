@@ -63,7 +63,7 @@ describe('the validator reports', () => {
 
 describe('the conversations', () => {
   const lines = pack.conversations.flatMap((c) => c.lines);
-  test('are about thirty dialogs of 6 to 20 lines, both speakers, at every difficulty', () => {
+  test('have 6 to 20 lines, both speakers, at every difficulty', () => {
     expect(pack.conversations.length).toBeGreaterThanOrEqual(30);
     for (const c of pack.conversations) {
       expect(c.lines.length, c.id).toBeGreaterThanOrEqual(6);

@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ProfilePage, Shell, type ShellNavContext } from '@freeappstore/sdk/ui';
 import { fas } from './fas';
 import PlayedHistory from './PlayedHistory';
@@ -7,6 +7,7 @@ import { loadPosition, savePosition } from './position';
 import { PracticeSettings } from './PracticeSettings';
 import { MyPhrases } from './MyPhrases';
 import { loadPhrases, savePhrases } from './phraseStore';
+import { loadFavorites, saveFavorites } from './favorites';
 import type { Entry } from './data/packLoader';
 import { usePhone } from './ui/phone';
 import { loadSettings, saveSettings, type Settings } from './session';
@@ -49,8 +50,11 @@ export default function App() {
   // The Shell top bar slot the Practice screen renders its playback buttons into.
   const [controls, setControls] = useState<HTMLElement | null>(null);
   const [phrases, setPhrases] = useState<Entry[]>(loadPhrases);
+  const [favorites, setFavorites] = useState(loadFavorites);
   // The filters and queue position: App owns them so they survive Profile and My phrases, and they are saved so the app reopens there (sayback#39).
   const [position, setPosition] = useState(loadPosition);
+  // A fresh page load can prepare a shuffled starting item once; route changes keep the current item.
+  const startup = useRef({ pending: true, picked: null as string | null });
   useEffect(() => { savePosition(position); }, [position]);
   // On a phone, Practice shows the status bar under its playback bar instead.
   const phonePractice = usePhone() && path !== '/settings' && path !== '/phrases' && path !== '/history';
@@ -74,6 +78,11 @@ export default function App() {
   };
 
   const changePhrases = (next: Entry[]) => { setPhrases(next); return savePhrases(next); };
+  const changeFavorites = (next: string[]) => {
+    if (!saveFavorites(next)) return false;
+    setFavorites(next);
+    return true;
+  };
 
   return (
     <Shell app={fas} appName="Sayback" nav={nav} renderNav={tabBar} onNavigate={navigate} profileHref="/settings" headerAppearance={false} statusBar={!phonePractice} headerActions={<div ref={setControls} className="topbar-slot" />}>
@@ -87,7 +96,7 @@ export default function App() {
       ) : path === '/phrases' ? (
         <MyPhrases phrases={phrases} onChange={changePhrases} />
       ) : (
-        <Practice settings={settings} mine={phrases} position={position} setPosition={setPosition} controls={controls} />
+        <Practice settings={settings} mine={phrases} position={position} setPosition={setPosition} controls={controls} startup={startup} favorites={favorites} onFavoritesChange={changeFavorites} />
       )}
       </div>
     </Shell>

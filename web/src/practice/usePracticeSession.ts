@@ -27,7 +27,7 @@ export const chipKey = (id: string, lang: Lang, clip: Clip | null | undefined) =
  * reports what the screen shows. Everything the player's event handlers read lives in refs, so they never see
  * a stale render.
  */
-export function usePracticeSession({ player, settings, queue, groups, index, setIndex }: {
+export function usePracticeSession({ player, settings, queue, groups, index, setIndex, settled, startup }: {
   player: Player;
   settings: Settings;
   queue: Playable[];
@@ -35,6 +35,8 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
   groups: (string | null)[];
   index: number;
   setIndex: (i: number) => void;
+  settled: boolean;
+  startup: { current: { pending: boolean; picked: string | null } };
 }) {
   const [status, setStatus] = useState('Ready');
   const [running, setRunning] = useState(false);
@@ -59,7 +61,6 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
   const select = useRef(setIndex); select.current = setIndex;
   const active = useRef(false), pausedRef = useRef(false);
   // The item the learner selected (tap, or Next/Previous outside a session): a shuffled Play leads with it (sayback#41).
-  const picked = useRef<number | null>(null);
   // The running session: play order (queue indices), position in it, phrases finished, time left.
   // `failed`: items skipped in a row because no recording would play (sayback#45).
   const session = useRef({ order: [] as number[], cursor: 0, completed: 0, plays: 0, leftMs: null as number | null, expired: false, failed: 0 });
@@ -76,19 +77,27 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
 
   // Shuffled orders play the never played first, then those played longer ago, then the most recent half of the
   // queue, random within each tier, so passes differ and what was just heard comes last (sayback#40, #41).
-  const order = (first?: number) => {
+  const order = (first?: number, avoidFirst?: number) => {
     const rank = new Map([...lastPlayed().keys()].map((id, r) => [id, r]));
     const recent = Math.ceil(items.current.length / 2);
     const tier = (i: number) => { const r = rank.get(items.current[i].id); return r === undefined ? 0 : r < recent ? 2 : 1; };
-    return buildOrder(blocks.current, { shuffle: live.current.shuffle, first, recency: tier });
+    return buildOrder(blocks.current, { shuffle: live.current.shuffle, first, avoidFirst, recency: tier });
   };
   // A session from `start`: shuffled, the block holding `start` first and the rest by recency; otherwise the whole
   // queue in order. Either way positioned at `start`, so Previous can go back before it (sayback#32). A shuffled
-  // session started with Play leads with the selection only if the learner picked it or it has never been played.
+  // session started with Play leads with the selection only if the learner picked it or it was prepared on open.
   const orderFrom = (start: number, lead = true) => {
-    const o = order(lead ? start : undefined);
+    const o = order(lead ? start : undefined, lead ? undefined : start);
     return { order: o, cursor: lead ? o.indexOf(start) : 0 };
   };
+  useEffect(() => {
+    if (!startup.current.pending || !settled) return;
+    startup.current.pending = false;
+    if (!settings.shuffle || !queue.length) return;
+    const first = order(undefined, index)[0];
+    startup.current.picked = queue[first].id;
+    select.current(first);
+  }, [settled, queue, index, settings.shuffle, startup]);
   // A new pass of a looping session: the whole queue, reshuffled when shuffling (no entry pinned first).
   const nextPass = () => order();
   const lastPhrase = () => live.current.maxPhrases > 0 && session.current.completed + 1 >= live.current.maxPhrases;
@@ -326,8 +335,8 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
     // A tapped item's preview or a recording chip may still be playing (sayback#32).
     player.stop(); chipToken.current++; setPlayingChip(null);
     const minutes = live.current.sessionMinutes;
-    const fresh = !live.current.shuffle || picked.current === index || !lastPlayed().has(items.current[index].id);
-    picked.current = null; setPreviewing(false);
+    const fresh = !live.current.shuffle || startup.current.picked === items.current[index].id;
+    startup.current.picked = null; setPreviewing(false);
     session.current = { ...orderFrom(index, fresh), completed: 0, plays: 0, leftMs: minutes > 0 ? minutes * 60000 : null, expired: false, failed: 0 };
     setProgress({ completed: 0, leftMs: session.current.leftMs }); setSummary(null); setResult(null); setCheckNote(null);
     check.current.records = new Map(); check.current.replayed = false;
@@ -339,7 +348,7 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
   function move(delta: number) {
     player.unlockSpeech();
     player.stop(); pausedRef.current = false; setPaused(false); setPreviewing(false);
-    if (!active.current) { const i = Math.max(0, Math.min(items.current.length - 1, index + delta)); picked.current = i; setIndex(i); return; }
+    if (!active.current) { const i = Math.max(0, Math.min(items.current.length - 1, index + delta)); startup.current.picked = items.current[i]?.id ?? null; setIndex(i); return; }
     const s = session.current;
     let c = s.cursor + delta;
     if (c >= s.order.length) {
@@ -353,7 +362,7 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
     player.unlockSpeech();
     player.stop(); pausedRef.current = false; setPaused(false);
     if (active.current) { Object.assign(session.current, orderFrom(i)); go(i); }
-    else { picked.current = i; setIndex(i); recordPlayed(items.current[i].id); setPreviewing(true); run(i, true); }
+    else { startup.current.picked = items.current[i].id; setIndex(i); recordPlayed(items.current[i].id); setPreviewing(true); run(i, true); }
   }
   /** Plays one recording of an entry once, outside a session (sayback#23); `clip` null is the browser voice, `undefined` the best of the selected sources. */
   function playChip(e: Playable, lang: Lang, clip?: Clip | null) {
