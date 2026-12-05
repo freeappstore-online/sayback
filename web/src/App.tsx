@@ -92,7 +92,7 @@ export default function App() {
           <PracticeSettings settings={settings} phrases={phrases} onChange={change} onOpenPhrases={() => navigate('/phrases')} />
         </ProfilePage>
       ) : path === '/history' ? (
-        <PlayedHistory mine={phrases} />
+        <PlayedHistory mine={phrases} favorites={favorites} onFavoritesChange={changeFavorites} />
       ) : path === '/phrases' ? (
         <MyPhrases phrases={phrases} onChange={changePhrases} />
       ) : (

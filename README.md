@@ -53,7 +53,7 @@ With Shuffle on, reopening or refreshing the app prepares a new starting item, a
 when another is available. Play starts with that prepared item; visiting Settings keeps your current place. Conversation
 lines still play together in order.
 
-Use the star on a practice card to add or remove it from Favorites. In Filters, choose Topic > Favorites to practise
+Use the star on a practice card or beside an item in History to add or remove it from Favorites. In Filters, choose Topic > Favorites to practise
 only those saved cards. Favorites are kept on this device and work with the other filters; saving a conversation line
 saves that individual card, while ordinary conversation practice still plays complete dialogs in order.
 
