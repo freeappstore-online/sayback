@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useToast } from '@freeappstore/sdk/ui';
 import { CARD_SIZE, cardFonts, type CardFont, type Settings } from './session';
 import { isRecognitionSupported, requestMicrophone } from './speech/recognizer';
@@ -21,12 +21,22 @@ export function PracticeSettings({ settings, phrases, onChange, onOpenPhrases }:
   const supported = isRecognitionSupported();
   const [asking, setAsking] = useState(false);
   const [history, setHistory] = useState(loadHistory);
+  const mounted = useRef(true), permissionPending = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
   // Both speech features share one microphone permission: it is requested when the first of them is turned on, and not before.
   const toggleSpeech = async (key: 'handsFree' | 'checkPronunciation', on: boolean, name: string) => {
+    if (permissionPending.current) return;
     if (!on) { update({ [key]: false }); return; }
     if (s.handsFree || s.checkPronunciation) { update({ [key]: true }); return; }
+    permissionPending.current = true;
     setAsking(true);
     const granted = await requestMicrophone();
+    permissionPending.current = false;
+    // The permission prompt can outlive Settings; requestMicrophone still releases any granted stream.
+    if (!mounted.current) return;
     setAsking(false);
     if (granted) update({ [key]: true });
     else toast.show(`Microphone access was refused, so ${name} stays off`, { variant: 'error' });
