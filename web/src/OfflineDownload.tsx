@@ -14,38 +14,46 @@ export function OfflineDownload() {
   const [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0);
   const mounted = useRef(true);
+  const download = useRef<AbortController | null>(null);
   const supported = typeof caches !== 'undefined';
 
   useEffect(() => {
     mounted.current = true;
-    return () => { mounted.current = false; };
+    return () => { mounted.current = false; download.current?.abort(); };
   }, []);
 
   useEffect(() => {
     if (!supported) return;
     let on = true;
+    const controller = new AbortController();
     setPhase('checking'); setError(''); setProgress(null);
     void (async () => {
       try {
         const list = wantedClips(await loadTakes());
-        const n = await countSaved(list);
+        if (!on) return;
+        const n = await countSaved(list, caches, controller.signal);
         if (on) { setWanted(list); setSaved(n); setPhase('ready'); }
       } catch {
         if (on) { setError('Could not check saved recordings on this device. Please try again.'); setPhase('error'); }
       }
     })();
-    return () => { on = false; };
+    return () => { on = false; controller.abort(); };
   }, [supported, attempt]);
 
   if (!supported) return null;
   const start = async () => {
+    if (download.current) return;
+    const controller = new AbortController();
+    download.current = controller;
     setBusy(true); setError(''); setProgress(null);
     try {
-      const result = await downloadAll(wanted, (next) => { if (mounted.current) setProgress(next); });
+      const result = await downloadAll(wanted, (next) => { if (mounted.current) setProgress(next); }, { signal: controller.signal });
       if (mounted.current) setSaved(result.done);
     } catch {
+      controller.abort();
       if (mounted.current) setError('Could not download recordings on this device. Please try again.');
     } finally {
+      if (download.current === controller) download.current = null;
       if (mounted.current) setBusy(false);
     }
   };
@@ -53,7 +61,7 @@ export function OfflineDownload() {
   return (
     <section aria-labelledby="offline-heading" data-testid="offline-download">
       <h3 id="offline-heading">Offline</h3>
-      <p className="hint">The most useful phrases are always available offline. Download all recordings to practise every phrase without a connection. They take about {megabytes(missing * __AVG_CLIP_BYTES__)} and stay on this device.</p>
+      <p className="hint">The most useful phrases are always available offline. Download all recordings to practise every phrase without a connection. They take about {megabytes(missing * __AVG_CLIP_BYTES__)} and stay on this device. Keep Settings open while downloading; recordings already saved are kept if you leave.</p>
       <p role="status" data-testid="offline-status">
         {phase === 'checking' ? 'Checking saved recordings...'
           : error ? error
