@@ -1,7 +1,7 @@
 import { expect, test, vi } from 'vitest';
 import { loadPack } from '../data/packLoader';
 import humanManifest from './human.json';
-import { audioSources, playableSources, bundledUrl, clipsFor, humanUrl, licenceUrl, matchesAudio, loadTakes, manifestUrls, takesFromManifest, warmTakes, type AudioSet, type Human } from './clips';
+import { audioSources, playableSources, bundledUrl, clipsFor, humanUrl, licenceUrl, matchesAudio, loadTakes, manifestUrls, takesFromManifest, warmTakes, needsPlatformTakes, MANIFEST_TIMEOUT_MS, type AudioSet, type Human } from './clips';
 
 const manifest = {
   artifacts: [
@@ -96,6 +96,50 @@ test('only sets with a platform set id have a manifest URL', () => {
 test('a manifest that cannot be fetched leaves no platform recordings', async () => {
   const fetcher = vi.fn().mockRejectedValue(new Error('offline'));
   expect((await loadTakes(fetcher as unknown as typeof fetch, [{ id: 'a', url: 'https://x.test/manifest' }])).size).toBe(0);
+});
+
+test('local recordings and browser speech do not wait for platform manifests', () => {
+  for (const sources of [[], ['human'], ['bundled'], ['human', 'bundled'], ['browser'], ['zh-best', 'browser']]) {
+    expect(needsPlatformTakes(sources, sets), sources.join(',')).toBe(false);
+  }
+  expect(needsPlatformTakes(['zh-best'], sets)).toBe(true);
+  expect(needsPlatformTakes(['zh-best', 'bundled'], sets)).toBe(true);
+});
+
+test('a stalled manifest is aborted without losing completed sources or accepting late results', async () => {
+  vi.useFakeTimers();
+  let finishLate!: (response: Response) => void;
+  let stalledSignal: AbortSignal | null | undefined;
+  const fetcher: typeof fetch = async (url, options) => {
+    if (url === 'https://x.test/slow') {
+      stalledSignal = options?.signal;
+      return new Promise<Response>((resolve) => { finishLate = resolve; });
+    }
+    return Response.json({ artifacts: [{ key: 'hello-en', url: '/complete' }] });
+  };
+  try {
+    const loading = loadTakes(fetcher, [{ id: 'slow', url: 'https://x.test/slow' }, { id: 'fast', url: 'https://x.test/fast' }]);
+    await vi.advanceTimersByTimeAsync(MANIFEST_TIMEOUT_MS);
+    const takes = await loading;
+    expect(stalledSignal?.aborted).toBe(true);
+    expect([...takes.keys()]).toEqual(['fast']);
+    expect(takes.get('fast')?.get('hello-en')).toBe('https://api.freeappstore.online/complete');
+    finishLate(Response.json({ artifacts: [{ key: 'hello-en', url: '/late' }] }));
+    await Promise.resolve();
+    expect(takes.has('slow')).toBe(false);
+    expect(vi.getTimerCount()).toBe(0);
+  } finally { vi.useRealTimers(); }
+});
+
+test('the manifest deadline also covers a response body that stalls after its headers', async () => {
+  vi.useFakeTimers();
+  try {
+    const fetcher = vi.fn(async () => ({ ok: true, json: () => new Promise(() => {}) })) as unknown as typeof fetch;
+    const loading = loadTakes(fetcher, [{ id: 'a', url: 'https://x.test/body' }]);
+    await vi.advanceTimersByTimeAsync(MANIFEST_TIMEOUT_MS);
+    expect((await loading).size).toBe(0);
+    expect(vi.getTimerCount()).toBe(0);
+  } finally { vi.useRealTimers(); }
 });
 
 test('verified repairs replace matching takes for the same voice and survive a missing primary manifest', async () => {

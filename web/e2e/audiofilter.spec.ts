@@ -86,3 +86,70 @@ test('only entries with a recording play when the setting is on (sayback#45)', a
   await page.getByRole('link', { name: 'Practice' }).click();
   await expect(page.getByTestId('topbar-progress')).toHaveText(`1/${lineCount}`);
 });
+
+for (const source of ['bundled', 'human', 'browser']) {
+  test(`the ${source} Audio filter is ready while platform manifests are still loading`, async ({ page }) => {
+    let release!: () => void;
+    const pending = new Promise<void>((resolve) => { release = resolve; });
+    await page.route('**/v1/apps/sayback/generation/sets/*/manifest', async (route) => {
+      await pending;
+      await route.fulfill({ headers: cors, json: { artifacts: [] } });
+    });
+    await page.addInitScript((audio) => localStorage.setItem('fas:sayback:position', JSON.stringify({ audio: [audio], type: ['phrase'] })), source);
+    try {
+      await page.goto('/');
+      await expect(page.locator('.card .english .say')).toHaveText('Hello');
+      // These sources can play without waiting for any platform response.
+      await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeEnabled({ timeout: 1500 });
+    } finally { release(); }
+  });
+}
+
+test('refreshed manifests wait for a recording chip to finish before replacing its filtered card', async ({ page }) => {
+  let refresh = false;
+  let release!: () => void;
+  const pending = new Promise<void>((resolve) => { release = resolve; });
+  await page.route('**/v1/apps/sayback/generation/sets/*/manifest', async (route) => {
+    const empty = refresh;
+    if (empty) await pending;
+    await route.fulfill({ headers: cors, json: { artifacts: empty ? [] : ['en', 'zh'].map((lang) => ({ key: `hello-${lang}`, url: `https://api.freeappstore.online/a/hello-${lang}?v=1` })) } });
+  });
+  await page.addInitScript(() => {
+    const state = window as unknown as { pendingManifests: number; finishClip?: () => void };
+    state.pendingManifests = 0;
+    const fetcher = window.fetch;
+    window.fetch = async (...args) => {
+      const manifest = String(args[0]).endsWith('/manifest');
+      if (manifest) state.pendingManifests++;
+      const response = await fetcher(...args);
+      if (manifest) {
+        const json = response.json.bind(response);
+        response.json = async () => { const value = await json(); state.pendingManifests--; return value; };
+      }
+      return response;
+    };
+    Object.defineProperty(window, 'speechSynthesis', { value: {
+      getVoices: () => [], cancel() {}, pause() {}, resume() {},
+      speak(u: SpeechSynthesisUtterance) { if (u.text) state.finishClip = () => u.onend?.(new Event('end') as SpeechSynthesisEvent); },
+    } });
+  });
+  await page.goto('/');
+  await applyFilters(page, { audio: [heart, yunxi] });
+  await expect(page.getByTestId('topbar-progress')).toHaveText('1/1');
+  refresh = true;
+  await page.locator('header').getByRole('link', { name: 'Settings', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Practice' }).click();
+  await page.getByRole('button', { name: 'Recordings and audio credits' }).click();
+  const chip = page.getByRole('button', { name: 'Play English recording: Browser voice', exact: true });
+  await chip.click();
+  await expect(chip).toHaveAttribute('aria-pressed', 'true');
+  release();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { pendingManifests: number }).pendingManifests)).toBe(0);
+  // Let the completed reads and their React effects commit before checking the playing card.
+  await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  await expect(page.locator('.card .english .say')).toHaveText('Hello');
+  await expect(chip).toHaveAttribute('aria-pressed', 'true');
+  await page.evaluate(() => (window as unknown as { finishClip?: () => void }).finishClip?.());
+  await expect(page.locator('.card')).toContainText('No entries match these filters.');
+  await expect(page.getByRole('dialog', { name: 'Recordings' })).toBeHidden();
+});

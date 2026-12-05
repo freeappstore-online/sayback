@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import { createPortal } from 'react-dom';
 import { StatusBar } from '@freeappstore/sdk/ui';
-import { coreKeys, loadTakes, matchesAudio, playableSources, warmTakes, type SetTakes } from './audio/clips';
+import { coreKeys, loadTakes, matchesAudio, needsPlatformTakes, playableSources, warmTakes, type SetTakes } from './audio/clips';
 import { Player } from './audio/player';
 import { findOwnOrPack, loadPack, type Conversation, type Entry, type Playable } from './data/packLoader';
 import { Card, CheckSummary } from './practice/Card';
@@ -37,7 +37,7 @@ export default function Practice({ settings, mine, position, setPosition, contro
   const [loaded, setLoaded] = useState(loadedTakes);
   const takes = loaded ?? noTakes;
   // With an Audio filter, the queue is only known once the manifests are in.
-  const settled = loaded !== null || audio.length === 0;
+  const settled = loaded !== null || !needsPlatformTakes(audio);
   const [sheet, setSheet] = useState(false);
   const [favoriteError, setFavoriteError] = useState('');
   const phone = usePhone();
@@ -88,9 +88,8 @@ export default function Practice({ settings, mine, position, setPosition, contro
     }
   };
 
-  // Manifests that arrive during a session wait for it to end: with an Audio filter they can change the queue, and the
-  // session's play order holds queue indices (sayback#41).
-  const running = useRef(false); running.current = session.running;
+  // Audio filters can change the queue. Keep the displayed item stable until its session, preview or chip ends.
+  const busy = useRef(false); busy.current = session.busy;
   const pending = useRef<SetTakes | null>(null);
   useEffect(() => {
     let on = true;
@@ -99,12 +98,12 @@ export default function Practice({ settings, mine, position, setPosition, contro
       loadedTakes = t;
       if (!on) return;
       player.takes = t;
-      if (running.current) pending.current = t; else setLoaded(t);
+      if (busy.current) pending.current = t; else setLoaded(t);
       void warmTakes(t, coreKeys);
     });
     return () => { on = false; };
   }, [player]);
-  useEffect(() => { if (!session.running && pending.current) { setLoaded(pending.current); pending.current = null; } }, [session.running]);
+  useEffect(() => { if (!session.busy && pending.current) { setLoaded(pending.current); pending.current = null; } }, [session.busy]);
   // Sessions play only the selected sources (sayback#33).
   useEffect(() => { player.sources = audio; }, [player, audio]);
 

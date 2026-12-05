@@ -95,6 +95,9 @@ export function allowedClips(clips: Clip[], sources: string[]): Clip[] {
 }
 /** Whether the browser voice may play. */
 export const browserAllowed = (sources: string[]) => !sources.length || sources.includes('browser');
+/** Only selected platform sources need manifests before the filtered queue can be played. */
+export const needsPlatformTakes = (sources: string[], sets: AudioSet[] = SETS) =>
+  !browserAllowed(sources) && sets.some((set) => sources.includes(set.id));
 /** Whether an entry passes the Audio filter: both languages have a recording from a selected source, or the browser voice is selected. */
 export function matchesAudio(id: string, sources: string[], takes: SetTakes, sets: AudioSet[] = SETS): boolean {
   return browserAllowed(sources) || (['en', 'zh'] as const).every((lang) => allowedClips(clipsFor(id, lang, takes, sets), sources).length > 0);
@@ -128,15 +131,29 @@ export function takesFromManifest(raw: unknown, into: Takes = new Map()): Takes 
   return into;
 }
 
+/** A stalled manifest must not keep a filtered practice queue or the offline checker waiting indefinitely. */
+export const MANIFEST_TIMEOUT_MS = 10_000;
+
 /** Fetch each source's manifests and prefer repaired takes for matching keys. */
 export async function loadTakes(fetcher: typeof fetch = fetch, manifests = manifestUrls()): Promise<SetTakes> {
   const takes: SetTakes = new Map();
   async function read(url: string): Promise<Takes | undefined> {
+    const controller = new AbortController();
+    let timer: ReturnType<typeof setTimeout> | undefined;
     try {
-      const response = await fetcher(url);
-      if (response.ok) return takesFromManifest(await response.json());
+      return await Promise.race([
+        (async () => {
+          const response = await fetcher(url, { signal: controller.signal });
+          if (response.ok) return takesFromManifest(await response.json());
+        })(),
+        new Promise<undefined>((resolve) => {
+          timer = setTimeout(() => { controller.abort(); resolve(undefined); }, MANIFEST_TIMEOUT_MS);
+        }),
+      ]);
     } catch {
       // If a manifest is unavailable its recordings fall back through the other sources.
+    } finally {
+      clearTimeout(timer);
     }
   }
   await Promise.all(manifests.map(async ({ id, url, repairUrls = [], skipPrimaryKeys = [] }) => {
