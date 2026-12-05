@@ -25,8 +25,8 @@ let loadedTakes: SetTakes | null = null;
 const noTakes: SetTakes = new Map();
 
 /** `controls` is the slot in the Shell top bar that the filters (and, above phone width, the playback buttons) are rendered into. */
-export default function Practice({ settings, mine, position, setPosition, controls, startup, favorites, onFavoritesChange }: {
-  settings: Settings; mine: Entry[]; position: Position; setPosition: Dispatch<SetStateAction<Position>>; controls: HTMLElement | null;
+export default function Practice({ settings, mine, position, positionSaved, setPosition, controls, startup, favorites, onFavoritesChange }: {
+  settings: Settings; mine: Entry[]; position: Position; positionSaved: boolean; setPosition: Dispatch<SetStateAction<Position>>; controls: HTMLElement | null;
   startup: { current: { pending: boolean; picked: string | null } }; favorites: string[]; onFavoritesChange: (ids: string[]) => boolean;
 }) {
   const { conversation, topic, difficulty, type } = position;
@@ -135,6 +135,7 @@ export default function Practice({ settings, mine, position, setPosition, contro
         listening={session.listening} result={session.result} checkNote={session.checkNote} status={session.status} source={session.source} lookup={lookup}
         takes={takes} playingChip={session.playingChip} onPlayChip={session.playChip} />
       {favoriteError && <p role="alert">{favoriteError}</p>}
+      {!positionSaved && <p role="alert" data-testid="position-save-error">Could not save your filters and place on this device. They still work for this visit.</p>}
       {session.summary && <CheckSummary summary={session.summary} lookup={lookup} />}
       <Queue headings={headings} queue={queue} index={index} ahead={session.ahead} reverse={settings.reverse} hideTarget={settings.hideTarget} onChoose={session.choose} />
       {/* The status bar links to the store page; no attribution here (sayback#51). */}

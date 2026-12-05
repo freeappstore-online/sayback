@@ -53,9 +53,10 @@ export default function App() {
   const [favorites, setFavorites] = useState(loadFavorites);
   // The filters and queue position: App owns them so they survive Profile and My phrases, and they are saved so the app reopens there (sayback#39).
   const [position, setPosition] = useState(loadPosition);
+  const [positionSaved, setPositionSaved] = useState(true);
   // A fresh page load can prepare a shuffled starting item once; route changes keep the current item.
   const startup = useRef({ pending: true, picked: null as string | null });
-  useEffect(() => { savePosition(position); }, [position]);
+  useEffect(() => { setPositionSaved(savePosition(position)); }, [position]);
   // On a phone, Practice shows the status bar under its playback bar instead.
   const phonePractice = usePhone() && path !== '/settings' && path !== '/phrases' && path !== '/history';
 
@@ -104,7 +105,7 @@ export default function App() {
       ) : path === '/phrases' ? (
         <MyPhrases phrases={phrases} onChange={changePhrases} />
       ) : (
-        <Practice settings={settings} mine={phrases} position={position} setPosition={setPosition} controls={controls} startup={startup} favorites={favorites} onFavoritesChange={changeFavorites} />
+        <Practice settings={settings} mine={phrases} position={position} positionSaved={positionSaved} setPosition={setPosition} controls={controls} startup={startup} favorites={favorites} onFavoritesChange={changeFavorites} />
       )}
       </div>
     </Shell>
