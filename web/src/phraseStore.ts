@@ -59,3 +59,23 @@ export function loadPhrases(): Entry[] {
 export function savePhrases(phrases: Entry[]): boolean {
   return setPreference('sayback', 'myPhrases', phrases).ok;
 }
+
+const EDITABLE = ['en', 'zh', 'pinyin', 'type', 'difficulty'] as const;
+
+/** Merge this tab's edits by id/field. A phrase deleted elsewhere cannot be silently recreated by a stale edit. */
+export function mergePhraseChanges(previous: Entry[], next: Entry[], saved: Entry[]): Entry[] | null {
+  const before = new Map(previous.map((entry) => [entry.id, entry]));
+  const after = new Set(next.map((entry) => entry.id));
+  const removed = new Set(previous.filter((entry) => !after.has(entry.id)).map((entry) => entry.id));
+  const merged = saved.filter((entry) => !removed.has(entry.id));
+  for (const entry of next) {
+    const old = before.get(entry.id);
+    const changed = EDITABLE.filter((key) => !old || entry[key] !== old[key]);
+    if (!changed.length) continue;
+    const at = merged.findIndex((item) => item.id === entry.id);
+    if (old && at < 0) return null;
+    if (at < 0) merged.push(entry);
+    else merged[at] = { ...merged[at], ...Object.fromEntries(changed.map((key) => [key, entry[key]])) };
+  }
+  return merged;
+}

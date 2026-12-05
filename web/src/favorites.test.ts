@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { beforeEach, expect, test } from 'vitest';
-import { favoriteCards, loadFavorites, normalizeFavorites, saveFavorites } from './favorites';
+import { favoriteCards, loadFavorites, mergeFavoriteChanges, normalizeFavorites, saveFavorites } from './favorites';
 import { loadPack, type Entry } from './data/packLoader';
 
 const pack = loadPack();
@@ -31,4 +31,10 @@ test('difficulty and type filter favorite conversation lines by their conversati
   expect(favoriteCards(ids, pack, [own], 'all', ['conversation']).map((e) => e.id)).toEqual(['doctor-2']);
   expect(favoriteCards(ids, pack, [own], 'all', ['word']).map((e) => e.id)).toEqual(['water']);
   expect(favoriteCards(ids, pack, [own], 'all', ['phrase']).map((e) => e.id)).toEqual(['hello', own.id]);
+});
+
+test('a stale tab applies only its own favorite changes without losing another tab additions or restoring removals', () => {
+  expect(mergeFavoriteChanges([], ['water'], ['hello'])).toEqual(['hello', 'water']);
+  expect(mergeFavoriteChanges(['hello'], ['hello', 'water'], [])).toEqual(['water']);
+  expect(mergeFavoriteChanges(['hello'], [], ['hello', 'water'])).toEqual(['water']);
 });

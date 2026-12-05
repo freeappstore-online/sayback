@@ -148,7 +148,7 @@ export function loadSettings(): Settings {
 
 /** False when the device refused the write, so the caller can say the change was not saved. */
 export function saveSettings(settings: Settings): boolean {
-  return setPreference('sayback', 'settings', settings).ok;
+  return setPreference('sayback', 'settings', normalizeSettings(settings)).ok;
 }
 
 export type StopReason = 'time' | 'max' | 'end' | 'conversation';

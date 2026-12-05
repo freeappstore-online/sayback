@@ -17,3 +17,11 @@ test('invalid saved values fall back field by field', () => {
   expect(normalizePosition({ conversation: 'gone', topic: 'nope', difficulty: 3, type: ['word', 'songs'], audio: 'human', index: -2, id: 4 }))
     .toEqual({ conversation: '', topic: 'all', difficulty: 'all', type: ['word'], audio: [], index: 0, id: '' });
 });
+
+test('an incompatible saved conversation cannot constrain a different topic, level or type after reload', () => {
+  const base = { conversation: 'doctor', topic: 'health', difficulty: 'intermediate', type: ['conversation'], index: 5, id: 'doctor-6' };
+  expect(normalizePosition(base)).toMatchObject(base);
+  for (const patch of [{ topic: 'food' }, { difficulty: 'beginner' }, { type: ['phrase'] }, { type: [] }, { topic: 'favorites' }]) {
+    expect(normalizePosition({ ...base, ...patch })).toMatchObject({ conversation: '', index: 0, id: '' });
+  }
+});

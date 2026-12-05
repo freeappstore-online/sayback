@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { beforeEach, expect, test } from 'vitest';
-import { loadPhrases, newId, normalizePhrases, pinyinFor, savePhrases, toEntry, validatePhrase } from './phraseStore';
+import { loadPhrases, mergePhraseChanges, newId, normalizePhrases, pinyinFor, savePhrases, toEntry, validatePhrase } from './phraseStore';
 
 beforeEach(() => localStorage.clear());
 
@@ -34,4 +34,20 @@ test('saved phrases survive a reload and invalid ones are dropped', () => {
 
 test('nothing saved gives no phrases', () => {
   expect(loadPhrases()).toEqual([]);
+});
+
+test('a stale tab preserves unrelated phrase additions, edits and deletions', () => {
+  const a = toEntry(draft, 'own_a'), b = toEntry({ ...draft, en: 'Water', zh: '水' }, 'own_b');
+  const c = toEntry({ ...draft, en: 'Tea', zh: '茶' }, 'own_c');
+  expect(mergePhraseChanges([], [b], [a])).toEqual([a, b]);
+  expect(mergePhraseChanges([a], [a, b], [c])).toEqual([c, b]);
+  expect(mergePhraseChanges([a], [], [a, c])).toEqual([c]);
+  // Editing only English must not overwrite Mandarin or pinyin changed by another tab.
+  const latest = { ...a, zh: '早上好', pinyin: 'zǎoshang hǎo' };
+  expect(mergePhraseChanges([a], [{ ...a, en: 'Good morning' }], [latest])).toEqual([{ ...latest, en: 'Good morning' }]);
+});
+
+test('editing a phrase deleted in another tab fails rather than recreating it', () => {
+  const a = toEntry(draft, 'own_a');
+  expect(mergePhraseChanges([a], [{ ...a, en: 'Changed draft' }], [])).toBeNull();
 });

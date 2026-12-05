@@ -83,6 +83,12 @@ test('saved settings are read back after a reload', () => {
   expect(loadSettings()).toEqual(saved);
 });
 
+test('the settings write boundary stores the same normalized limits used after reload', () => {
+  expect(saveSettings({ ...defaultSettings, maxPhrases: 99999, repeatCount: 42, sourceRate: 20 })).toBe(true);
+  expect(JSON.parse(localStorage.getItem('fas:sayback:settings')!)).toMatchObject({ maxPhrases: 999, repeatCount: 5, sourceRate: 2 });
+  expect(loadSettings()).toMatchObject({ maxPhrases: 999, repeatCount: 5, sourceRate: 2 });
+});
+
 test('invalid or missing saved values fall back field by field', () => {
   const settings = normalizeSettings({ thinkingSec: 99, practiceSec: 'x', maxPhrases: 4.7, repeatCount: 0, sourceRate: 3, targetRate: 1.85, defaultTopic: 'nope', defaultMode: 'songs', loop: 'yes', shuffle: true, extra: 1 });
   expect(settings).toEqual({ ...defaultSettings, thinkingSec: 5, maxPhrases: 4, repeatCount: 1, sourceRate: 2, targetRate: 1.85, shuffle: true });

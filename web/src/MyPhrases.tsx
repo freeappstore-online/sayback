@@ -102,12 +102,13 @@ function ConfirmDelete({ entry, onConfirm, onClose }: { entry: Entry; onConfirm:
 }
 
 /** The learner's own phrases and words, kept on this device (sayback#26). */
-export function MyPhrases({ phrases, onChange }: { phrases: Entry[]; onChange: (next: Entry[]) => boolean }) {
+export function MyPhrases({ phrases, onChange }: { phrases: Entry[]; onChange: (next: Entry[]) => boolean | string }) {
   const toast = useToast();
   const [editing, setEditing] = useState<Entry | 'new' | null>(null);
   const [deleting, setDeleting] = useState<Entry | null>(null);
   const commit = (next: Entry[]) => {
-    if (!onChange(next)) { toast.show('Could not save on this device', { variant: 'error' }); return false; }
+    const saved = onChange(next);
+    if (saved !== true) { toast.show(typeof saved === 'string' ? saved : 'Could not save on this device', { variant: 'error' }); return false; }
     return true;
   };
   const save = (entry: Entry) => {

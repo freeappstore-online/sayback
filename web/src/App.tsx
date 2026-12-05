@@ -6,11 +6,11 @@ import Practice from './Practice';
 import { loadPosition, savePosition } from './position';
 import { PracticeSettings } from './PracticeSettings';
 import { MyPhrases } from './MyPhrases';
-import { loadPhrases, savePhrases } from './phraseStore';
-import { loadFavorites, saveFavorites } from './favorites';
+import { loadPhrases, mergePhraseChanges, savePhrases } from './phraseStore';
+import { loadFavorites, mergeFavoriteChanges, saveFavorites } from './favorites';
 import type { Entry } from './data/packLoader';
 import { usePhone } from './ui/phone';
-import { loadSettings, saveSettings, type Settings } from './session';
+import { loadSettings, normalizeSettings, saveSettings, type Settings } from './session';
 
 const nav = [{ label: 'Practice', href: '/' }, { label: 'My phrases', href: '/phrases' }, { label: 'History', href: '/history' }];
 const Icon = ({ children }: { children: ReactNode }) => (
@@ -72,20 +72,23 @@ export default function App() {
   };
 
   const change = (patch: Partial<Settings>) => {
-    const next = { ...settings, ...patch };
+    const next = normalizeSettings({ ...loadSettings(), ...patch });
     if (!saveSettings(next)) return false;
     setSettings(next);
     return true;
   };
 
   const changePhrases = (next: Entry[]) => {
-    if (!savePhrases(next)) return false;
-    setPhrases(next);
+    const merged = mergePhraseChanges(phrases, next, loadPhrases());
+    if (!merged) return 'This phrase was deleted in another tab. Copy your draft into a new phrase.';
+    if (!savePhrases(merged)) return false;
+    setPhrases(merged);
     return true;
   };
   const changeFavorites = (next: string[]) => {
-    if (!saveFavorites(next)) return false;
-    setFavorites(next);
+    const merged = mergeFavoriteChanges(favorites, next, loadFavorites());
+    if (!saveFavorites(merged)) return false;
+    setFavorites(merged);
     return true;
   };
 
