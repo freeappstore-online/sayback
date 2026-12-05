@@ -19,6 +19,36 @@ test('a command word ends listening', () => {
   expect(MockRecognition.instances).toHaveLength(1);
 });
 
+test('an interim command cannot act before the final transcript corrects it', () => {
+  const h = handlers();
+  listenForCommand({ langs: 'en', timeoutMs: 5000, ...h });
+  const recognition = MockRecognition.last;
+  const interim = Object.assign([{ transcript: 'next', confidence: 0.9 }], { isFinal: false });
+  recognition.onresult?.({ resultIndex: 0, results: [interim] });
+  expect(h.onCommand).not.toHaveBeenCalled();
+  expect(recognition.abort).not.toHaveBeenCalled();
+  recognition.say('nextdoor');
+  expect(h.onCommand).not.toHaveBeenCalled();
+  recognition.say('stop');
+  expect(h.onCommand).toHaveBeenCalledExactlyOnceWith('stop');
+  vi.advanceTimersByTime(5000);
+  expect(h.onTimeout).not.toHaveBeenCalled();
+});
+
+test('an interim Mandarin command keeps the timeout and cancellation active', () => {
+  const h = handlers();
+  listenForCommand({ langs: 'zh', timeoutMs: 1000, ...h });
+  const recognition = MockRecognition.last;
+  const interim = Object.assign([{ transcript: '再来', confidence: 0.9 }], { isFinal: false });
+  recognition.onresult?.({ resultIndex: 0, results: [interim] });
+  expect(h.onCommand).not.toHaveBeenCalled();
+  vi.advanceTimersByTime(1000);
+  expect(h.onTimeout).toHaveBeenCalledOnce();
+  expect(recognition.abort).toHaveBeenCalledOnce();
+  recognition.say('再来');
+  expect(h.onCommand).not.toHaveBeenCalled();
+});
+
 test('no command within the timeout calls onTimeout once and stops listening', () => {
   const h = handlers();
   listenForCommand({ langs: 'en', timeoutMs: 3000, ...h });

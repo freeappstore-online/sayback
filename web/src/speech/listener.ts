@@ -14,7 +14,7 @@ export type ListenOptions = {
 const RESTART_MS = 200;
 
 /**
- * Listens until a command word is heard, the timeout passes or cancel() is called. The browser
+ * Listens until a final command word is heard, the timeout passes or cancel() is called. The browser
  * ends recognition after silence, so it is restarted; with both languages it alternates between
  * them on each restart, because one recognizer hears one language.
  */
@@ -35,8 +35,10 @@ export function listenForCommand(o: ListenOptions): { cancel: () => void } {
   };
   const begin = () => {
     if (done) return;
-    const r = new Recognizer({ lang: langs[turn++ % langs.length] }, {
+    const r = new Recognizer({ lang: langs[turn++ % langs.length], interimResults: false }, {
       onResult: (res) => {
+        // Interim words can be revised ("next" can become "nextdoor"); only final speech may steer playback.
+        if (!res.isFinal) return;
         for (const heard of res.alternatives) {
           const command = matchCommand(heard, o.langs);
           if (command) { cancel(); o.onCommand(command); return; }
