@@ -59,7 +59,12 @@ export class Player extends EventTarget {
  private elapse = () => {
   clearTimeout(this.timer);
   this.timer = undefined;
-  if (this.waiting && this.audio) { this.audio.onended = this.audio.onerror = null; this.clip = false; }
+  if (this.waiting && this.audio) {
+   this.audio.onended = this.audio.onerror = null;
+   const silencePlaying = this.clip;
+   this.clip = false;
+   if (silencePlaying) this.audio.pause();
+  }
   this.waiting = false;
   this.wake?.();
   this.wake = undefined;
@@ -78,6 +83,11 @@ export class Player extends EventTarget {
   * listens (sayback#56).
   */
  private keepAwake = () => {
+  // Returning to the foreground must leave the audio element quiet before microphone listening resumes.
+  if (this.waiting && this.clip && !hidden()) {
+   this.clip = false;
+   if (this.audio) { this.audio.onended = this.audio.onerror = null; this.audio.pause(); }
+  }
   const left = this.remaining - (Date.now() - this.started);
   // Rounded up to 100 ms, so the silences stay few (each is cached); the timer still ends the pause on time.
   if (this.waiting && !this.paused && !this.clip && hidden() && left > 50) this.playSilence(Math.ceil(left / 100) * 100);
@@ -119,8 +129,10 @@ export class Player extends EventTarget {
   utterance.rate = this.rate;
   onSource?.({ kind: 'browser', label: voice ? `browser voice ${voice.name}` : 'browser voice' });
   // Locking the screen mid-utterance would leave it hanging: cancel it and go on (sayback#52).
-  const lock = () => { if (hidden()) speechSynthesis.cancel(); };
+  let release = () => {};
+  const lock = () => { if (token === this.generation && hidden()) { speechSynthesis.cancel(); release(); } };
   try { await new Promise<void>((resolve, reject) => {
+   release = resolve;
    utterance.onend = () => resolve();
    // stop() cancels the utterance, which is not a failure.
    utterance.onerror = (e) => (e.error === 'interrupted' || e.error === 'canceled' ? resolve() : reject(new Error(`Browser voice failed: ${e.error}`)));

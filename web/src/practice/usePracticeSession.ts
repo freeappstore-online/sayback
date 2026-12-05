@@ -5,6 +5,7 @@ import { hidden, type Player } from '../audio/player';
 import type { Playable } from '../data/packLoader';
 import { addSession } from '../history';
 import { lastPlayed, recordPlayed } from '../played';
+import { pwa } from '../pwa';
 import { buildOrder, stopMessages, stopReason, type Settings } from '../session';
 import type { Command } from '../speech/commands';
 import type { CheckResult, Level } from '../speech/compare';
@@ -53,6 +54,11 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
   // A tapped queue item playing once, outside a session: Stop can end it (sayback#41).
   const [previewing, setPreviewing] = useState(false);
   const chipToken = useRef(0);
+  const busy = running || previewing || playingChip !== null;
+  const busyRef = useRef(busy); busyRef.current = busy;
+  useEffect(() => pwa.addBusyGuard(() => busyRef.current), []);
+  const currentId = queue[index]?.id;
+  useEffect(() => { setResult(null); setCheckNote(null); }, [currentId]);
 
   const live = useRef(settings); live.current = settings;
   const items = useRef(queue); items.current = queue;
@@ -60,7 +66,6 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
   // The player's handlers are registered once: they must select with this render's queue, not the first one's.
   const select = useRef(setIndex); select.current = setIndex;
   const active = useRef(false), pausedRef = useRef(false);
-  // The item the learner selected (tap, or Next/Previous outside a session): a shuffled Play leads with it (sayback#41).
   // The running session: play order (queue indices), position in it, phrases finished, time left.
   // `failed`: items skipped in a row because no recording would play (sayback#45).
   const session = useRef({ order: [] as number[], cursor: 0, completed: 0, plays: 0, leftMs: null as number | null, expired: false, failed: 0 });
@@ -70,7 +75,7 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
   const latest = useRef({ command: (_c: Command) => {}, timeout: () => {}, failed: () => {} });
   // The pronunciation check for the phrase being practised, and the phrases checked so far this session.
   const check = useRef({
-    evaluation: null as Promise<CheckView> | null, state: 'idle' as 'idle' | 'listening' | 'done' | 'failed',
+    evaluation: null as Promise<CheckView | null> | null, state: 'idle' as 'idle' | 'listening' | 'done' | 'failed',
     listener: null as PhraseListener | null, alts: [] as string[], atEnd: false,
     grace: undefined as ReturnType<typeof setTimeout> | undefined, token: 0, replayed: false, records: new Map<string, Level>(),
   });
@@ -132,9 +137,10 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
     const practiced = () => {
       if (!active.current) return;
       const c = check.current;
+      c.atEnd = true;
       // The check comes first; the command (hands-free) is listened for after it.
       if (c.state === 'listening') { c.atEnd = true; setStatus('Checking your phrase'); c.grace = setTimeout(settleCheck, CHECK_GRACE_MS); }
-      else if (c.state === 'done') { const t = c.token; void c.evaluation?.then((v) => { if (t === c.token && active.current) decide(v); }); }
+      else if (c.state === 'done') decideWhenReady();
       // A pattern without a practice pause: the check listens after the last step.
       else if (c.state === 'idle' && checkOn()) {
         startCheck(); c.atEnd = true; setStatus('Checking your phrase');
@@ -258,11 +264,19 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
     const e = items.current[session.current.order[session.current.cursor]];
     if (!e) return;
     const zh = !live.current.reverse, alts = c.alts, replayed = c.replayed;
-    c.evaluation = import('../speech/compare').then((m) => ({ id: e.id, replayed, ...m.checkPhrase(zh ? 'zh' : 'en', { text: zh ? e.zh : e.en, pinyin: e.pinyin }, alts) }));
-    void c.evaluation.then((v) => { if (t !== c.token) return; setResult(v); c.records.set(v.id, v.level); if (c.atEnd && active.current) decide(v); });
+    c.evaluation = import('../speech/compare')
+      .then((m) => ({ id: e.id, replayed, ...m.checkPhrase(zh ? 'zh' : 'en', { text: zh ? e.zh : e.en, pinyin: e.pinyin }, alts) }))
+      .catch(() => {
+        if (t === c.token) { c.state = 'failed'; setCheckNote('Pronunciation check unavailable: check skipped'); }
+        return null;
+      });
+    void c.evaluation.then((v) => { if (t !== c.token || !v) return; setResult(v); c.records.set(v.id, v.level); });
+    decideWhenReady();
   }
   function decide(v: CheckView) {
     const c = check.current;
+    // A comparison can finish loading while paused, or have more than one continuation awaiting it.
+    if (!active.current || pausedRef.current || !c.atEnd) return;
     c.atEnd = false;
     // A missed phrase is replayed once before moving on, when asked for.
     if (v.level === 'missed' && live.current.replayMissed && !c.replayed && !session.current.expired) {
@@ -270,8 +284,19 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
     }
     afterCheck();
   }
+  function decideWhenReady() {
+    const c = check.current, t = c.token;
+    void c.evaluation?.then((v) => {
+      if (t !== c.token || !active.current || pausedRef.current || !c.atEnd) return;
+      if (v) decide(v); else afterCheck();
+    });
+  }
   // Then the spoken command (hands-free), or on to the next phrase after the usual delay.
-  function afterCheck() { if (wantsCommand()) beginListening(); else { setStatus('Next phrase soon'); void player.endAfter(delayMs()); } }
+  function afterCheck() {
+    if (!active.current || pausedRef.current) return;
+    check.current.atEnd = false;
+    if (wantsCommand()) beginListening(); else { setStatus('Next phrase soon'); void player.endAfter(delayMs()); }
+  }
 
   function stopListening() { listener.current?.cancel(); listener.current = null; setListening((l) => (l === 'command' ? null : l)); }
   function beginListening() {
@@ -322,12 +347,15 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
   function resume() {
     player.unlockSpeech();
     player.resume();
+    pausedRef.current = false; setPaused(false);
     // Resumed from the lock screen: no listening there.
-    if (hidden() && active.current) { pausedRef.current = false; setPaused(false); dropListening(); return; }
+    if (hidden() && active.current) { dropListening(); return; }
+    // Resume an existing command wait before a check continuation can open a new one.
+    if (awaiting.current && active.current) { beginListening(); return; }
     const c = check.current;
     if (c.state === 'listening') { if (c.atEnd) settleCheck(); else openCheckListener(); }
-    if (awaiting.current && active.current) beginListening();
-    pausedRef.current = false; setPaused(false);
+    else if (c.state === 'done' && c.atEnd) decideWhenReady();
+    else if (c.state === 'failed' && c.atEnd) afterCheck();
   }
   function start() {
     player.unlockSpeech();
@@ -340,7 +368,7 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
     session.current = { ...orderFrom(index, fresh), completed: 0, plays: 0, leftMs: minutes > 0 ? minutes * 60000 : null, expired: false, failed: 0 };
     setProgress({ completed: 0, leftMs: session.current.leftMs }); setSummary(null); setResult(null); setCheckNote(null);
     check.current.records = new Map(); check.current.replayed = false;
-    if (live.current.checkPronunciation) void import('../speech/compare');
+    if (live.current.checkPronunciation) void import('../speech/compare').catch(() => {});
     active.current = true; pausedRef.current = false; setRunning(true); setPaused(false);
     go(session.current.order[session.current.cursor]);
   }
@@ -423,7 +451,7 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
     ahead: running ? session.current.order.slice(session.current.cursor) : null,
     status, running, paused, source, listening, result, summary, checkNote, progress, targetSpoken, playingChip,
     /** Something plays that Stop can end: the session, a preview or a recording chip. */
-    busy: running || previewing || playingChip !== null,
+    busy,
     start, pause, resume, stop, move, choose, replay, playChip,
   };
 }

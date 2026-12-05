@@ -334,3 +334,37 @@ test('a silence that fails to resume during a pause is not an error', async () =
   p.stop();
   lock.mockRestore();
 });
+
+test('locking during browser speech releases the sequence even when cancel emits no browser event', async () => {
+  const speak = vi.fn();
+  vi.stubGlobal('speechSynthesis', { getVoices: () => [], speak, cancel: vi.fn(), resume: vi.fn() });
+  vi.stubGlobal('SpeechSynthesisUtterance', class { text: string; lang = ''; rate = 1; constructor(text: string) { this.text = text; } });
+  const p = new Player(), ended = vi.fn();
+  p.sources = ['browser'];
+  p.addEventListener('ended', ended);
+  const done = p.playSequence(entry(), { reverse: false, steps: [{ side: 'source', rate: 1, pauseAfter: 'none' }], thinkingPauseMs: 0, practicePauseMs: 0 });
+  await vi.waitFor(() => expect(speak).toHaveBeenCalledOnce());
+  const visibility = lockScreen();
+  document.dispatchEvent(new Event('visibilitychange'));
+  await vi.waitFor(() => expect(ended).toHaveBeenCalledOnce());
+  await done;
+  visibility.mockRestore();
+  vi.unstubAllGlobals();
+});
+
+test('returning to the visible page stops keep-awake silence while its timer continues', async () => {
+  const visibility = lockScreen();
+  const p = new Player();
+  void p.playSequence(entry(), { reverse: false, thinkingPauseMs: 3000, practicePauseMs: 0 });
+  await vi.waitFor(() => expect(played).toHaveLength(1));
+  el().onended?.();
+  await vi.waitFor(() => expect(el().src.startsWith('blob:')).toBe(true));
+  const pauses = el().pause.mock.calls.length;
+  visibility.mockReturnValue('visible');
+  document.dispatchEvent(new Event('visibilitychange'));
+  expect(el().pause).toHaveBeenCalledTimes(pauses + 1);
+  await vi.advanceTimersByTimeAsync(3000);
+  expect(played).toHaveLength(2);
+  visibility.mockRestore();
+  p.stop();
+});

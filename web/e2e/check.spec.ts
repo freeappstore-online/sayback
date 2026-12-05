@@ -106,11 +106,13 @@ test('English target: normalized word match, in en-US', async ({ page }) => {
 
 test('nothing heard counts as missed once the grace period is over', async ({ page }) => {
   await fakeRecognizer(page);
-  await seed(page, base);
+  // Finish on this card so its result remains visible instead of becoming stale feedback on the next card.
+  await seed(page, { ...base, maxPhrases: 1 });
   await page.goto('/');
   await play(page);
   await expect(result(page)).toContainText('Nothing heard', { timeout: 15000 });
   await expect(result(page)).toHaveAttribute('data-level', 'missed');
+  await expect(page.getByTestId('check-summary')).toContainText('1 missed');
 });
 
 test('a missed phrase is replayed once, then the session moves on', async ({ page }) => {
@@ -156,4 +158,22 @@ test('390px: the practice screen with a badge', async ({ page }) => {
   await expect(result(page)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= 390)).toBe(true);
   await page.screenshot({ path: test.info().outputPath('practice-badge-390.png') });
+});
+
+test.describe('unavailable pronunciation check', () => {
+  test.use({ serviceWorkers: 'block' });
+  test('a missing comparison chunk skips the check and continues without an unhandled error', async ({ page }) => {
+    await fakeRecognizer(page);
+    await seed(page, { ...base, handsFree: true, commandLangs: 'en', commandTimeoutSec: 0 });
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.route('**/assets/compare-*.js', (route) => route.abort());
+    await page.goto('/');
+    await play(page);
+    await expect(listening(page)).toContainText('Say the phrase aloud', { timeout: 15000 });
+    await say(page, '你好');
+    await expect(page.getByText('Pronunciation check unavailable: check skipped', { exact: true })).toBeVisible();
+    await expect(listening(page)).toContainText('Say: next', { timeout: 15000 });
+    expect(errors).toEqual([]);
+  });
 });
