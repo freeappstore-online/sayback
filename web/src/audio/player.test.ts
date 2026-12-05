@@ -368,3 +368,23 @@ test('returning to the visible page stops keep-awake silence while its timer con
   visibility.mockRestore();
   p.stop();
 });
+
+test('browser speech prefers the requested locale over an earlier voice sharing only its language', async () => {
+  const voices = [
+    { name: 'Hong Kong', lang: 'zh-HK' }, { name: 'British', lang: 'en-GB' },
+    { name: 'Mandarin', lang: 'zh-CN' }, { name: 'American', lang: 'en-US' },
+  ];
+  const spoken: Array<{ voice?: unknown; onend?: () => void }> = [];
+  vi.stubGlobal('speechSynthesis', { getVoices: () => voices, speak: (u: (typeof spoken)[number]) => spoken.push(u), cancel: vi.fn(), resume: vi.fn() });
+  vi.stubGlobal('SpeechSynthesisUtterance', class { text: string; lang = ''; rate = 1; voice?: unknown; constructor(text: string) { this.text = text; } });
+  const p = new Player();
+  const zh = p.playOne(entry(), 'zh', null, 1);
+  expect(spoken[0].voice).toBe(voices[2]);
+  spoken[0].onend?.();
+  await zh;
+  const en = p.playOne(entry(), 'en', null, 1);
+  expect(spoken[1].voice).toBe(voices[3]);
+  spoken[1].onend?.();
+  await en;
+  vi.unstubAllGlobals();
+});

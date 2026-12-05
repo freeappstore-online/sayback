@@ -124,7 +124,9 @@ export class Player extends EventTarget {
  private async speak(text: string, lang: Lang, token: number, onSource?: (source: ClipSource) => void) {
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = lang === 'zh' ? 'zh-CN' : 'en-US';
-  const voice = speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith(lang));
+  const voices = speechSynthesis.getVoices();
+  const voice = voices.find((v) => v.lang.toLowerCase().replace(/_/g, '-') === utterance.lang.toLowerCase())
+   ?? voices.find((v) => v.lang.toLowerCase().split(/[-_]/)[0] === lang);
   if (voice) utterance.voice = voice;
   utterance.rate = this.rate;
   onSource?.({ kind: 'browser', label: voice ? `browser voice ${voice.name}` : 'browser voice' });

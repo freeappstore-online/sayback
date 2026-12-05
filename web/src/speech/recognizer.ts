@@ -96,15 +96,17 @@ export class Recognizer {
     r.continuous = this.options.continuous ?? true;
     r.interimResults = this.options.interimResults ?? true;
     r.maxAlternatives = this.options.maxAlternatives ?? 3;
-    r.onstart = () => this.handlers.onStart?.();
+    r.onstart = () => { if (this.recognition === r && this.active) this.handlers.onStart?.(); };
     r.onresult = (e) => {
       for (let i = e.resultIndex; i < e.results.length; i++) {
+        // A result handler can finish/abort recognition. Do not deliver the rest of that browser event afterwards.
+        if (this.recognition !== r || !this.active) return;
         const res = e.results[i];
         const alternatives = Array.from({ length: res.length }, (_, k) => res[k].transcript);
         if (alternatives.length) this.handlers.onResult?.({ transcript: alternatives[0], alternatives, isFinal: res.isFinal });
       }
     };
-    r.onerror = (e) => this.handlers.onError?.(e.error);
+    r.onerror = (e) => { if (this.recognition === r && this.active) this.handlers.onError?.(e.error); };
     r.onend = () => {
       // Ignore the end of a session that was replaced or released.
       if (this.recognition !== r) return;

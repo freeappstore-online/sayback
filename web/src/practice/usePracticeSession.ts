@@ -177,6 +177,7 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
       player.removeEventListener('error', error);
       // Leaving the screen ends the session: no listener, timer or later step may run on another screen (sayback#32).
       teardown();
+      chipToken.current++;
       player.stop();
     };
   }, [player]);
@@ -322,11 +323,12 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
     }
     setRunning(false); setPaused(false); setStatus(message);
   }
+  function clearChip() { chipToken.current++; setPlayingChip(null); }
   /** Stops the session, or outside one a tapped item's preview or a recording chip. */
   function stop() {
-    player.stop();
+    player.stop(); clearChip();
     if (active.current) { finish('Stopped'); return; }
-    chipToken.current++; setPlayingChip(null); setPreviewing(false); setStatus('Ready');
+    setPreviewing(false); setStatus('Ready');
   }
   function pause() {
     stopListening();
@@ -345,6 +347,7 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
     if (awaiting.current) { stopListening(); awaiting.current = false; advance.current(); }
   }
   function resume() {
+    if (!active.current || !pausedRef.current) return;
     player.unlockSpeech();
     player.resume();
     pausedRef.current = false; setPaused(false);
@@ -361,7 +364,7 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
     player.unlockSpeech();
     if (!items.current[index]) return;
     // A tapped item's preview or a recording chip may still be playing (sayback#32).
-    player.stop(); chipToken.current++; setPlayingChip(null);
+    player.stop(); clearChip();
     const minutes = live.current.sessionMinutes;
     const fresh = !live.current.shuffle || startup.current.picked === items.current[index].id;
     startup.current.picked = null; setPreviewing(false);
@@ -375,8 +378,11 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
   /** Jump within the running session by `delta` places in play order (0 replays the phrase); outside one, move the selection. */
   function move(delta: number) {
     player.unlockSpeech();
-    player.stop(); pausedRef.current = false; setPaused(false); setPreviewing(false);
-    if (!active.current) { const i = Math.max(0, Math.min(items.current.length - 1, index + delta)); startup.current.picked = items.current[i]?.id ?? null; setIndex(i); return; }
+    player.stop(); clearChip(); pausedRef.current = false; setPaused(false); setPreviewing(false);
+    if (!active.current) {
+      const i = Math.max(0, Math.min(items.current.length - 1, index + delta));
+      startup.current.picked = items.current[i]?.id ?? null; setStatus('Ready'); setSource(null); setIndex(i); return;
+    }
     const s = session.current;
     let c = s.cursor + delta;
     if (c >= s.order.length) {
@@ -388,7 +394,7 @@ export function usePracticeSession({ player, settings, queue, groups, index, set
   /** A tapped queue item: jump there in a running session, else select it and play it once. */
   function choose(i: number) {
     player.unlockSpeech();
-    player.stop(); pausedRef.current = false; setPaused(false);
+    player.stop(); clearChip(); pausedRef.current = false; setPaused(false);
     if (active.current) { Object.assign(session.current, orderFrom(i)); go(i); }
     else { startup.current.picked = items.current[i].id; setIndex(i); recordPlayed(items.current[i].id); setPreviewing(true); run(i, true); }
   }

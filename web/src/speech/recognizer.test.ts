@@ -59,3 +59,32 @@ test('requestMicrophone stops the stream and reports a refusal', async () => {
   expect(stop).toHaveBeenCalled();
   expect(await requestMicrophone()).toBe(false);
 });
+
+test('aborting from a result ignores the remaining results in the same browser event', () => {
+  vi.stubGlobal('SpeechRecognition', MockRecognition);
+  const onResult = vi.fn(() => r.abort());
+  const r = new Recognizer({ lang: 'en-US' }, { onResult });
+  r.start();
+  const result = (text: string) => Object.assign([{ transcript: text, confidence: 1 }], { isFinal: true });
+  MockRecognition.last.onresult?.({ resultIndex: 0, results: [result('next'), result('stop')] });
+  expect(onResult).toHaveBeenCalledOnce();
+});
+
+test('queued callbacks from a released recognizer cannot affect its replacement', () => {
+  vi.stubGlobal('SpeechRecognition', MockRecognition);
+  const onStart = vi.fn(), onResult = vi.fn(), onError = vi.fn();
+  const r = new Recognizer({ lang: 'en-US' }, { onStart, onResult, onError });
+  r.start();
+  const old = MockRecognition.last;
+  const lateStart = old.onstart!, lateResult = old.onresult!, lateError = old.onerror!;
+  old.end();
+  r.start();
+  onStart.mockClear();
+  lateStart();
+  lateError({ error: 'not-allowed' });
+  lateResult({ resultIndex: 0, results: [Object.assign([{ transcript: 'next', confidence: 1 }], { isFinal: true })] });
+  expect(onStart).not.toHaveBeenCalled();
+  expect(onResult).not.toHaveBeenCalled();
+  expect(onError).not.toHaveBeenCalled();
+  expect(r.listening).toBe(true);
+});

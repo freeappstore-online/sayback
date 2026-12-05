@@ -68,7 +68,7 @@ beforeEach(async () => {
   mocks.unregister.mockReset();
   mocks.guard.mockReset().mockReturnValue(mocks.unregister);
 });
-afterEach(async () => { await act(async () => { root.unmount(); mocks.release(); await mocks.comparisonReady.catch(() => {}); }); });
+afterEach(async () => { await act(async () => { root.unmount(); mocks.release(); await mocks.comparisonReady.catch(() => {}); }); vi.unstubAllGlobals(); });
 
 test('a pronunciation result arriving while paused waits for Resume before opening the command microphone', async () => {
   await mount({ checkPronunciation: true, handsFree: true });
@@ -124,4 +124,40 @@ test('PWA updates are guarded during sessions, previews and recording playback, 
   expect(guard!()).toBe(false);
   await act(async () => root.unmount());
   expect(mocks.unregister).toHaveBeenCalledOnce();
+});
+
+test('Resume is ignored while already running so duplicate Play actions cannot open another microphone', async () => {
+  const mediaActions = new Map<string, (() => void) | null>();
+  vi.stubGlobal('navigator', { mediaSession: { setActionHandler: (action: string, run: (() => void) | null) => mediaActions.set(action, run) } });
+  await mount({ checkPronunciation: true });
+  await act(async () => { session.start(); player.options!.onState!('Practice aloud'); });
+  expect(mocks.phrase).toHaveBeenCalledOnce();
+  await act(async () => { session.resume(); session.resume(); mediaActions.get('play')?.(); });
+  expect(mocks.phrase).toHaveBeenCalledOnce();
+  expect(player.resume).not.toHaveBeenCalled();
+  await act(async () => { session.pause(); session.resume(); });
+  expect(mocks.phrase).toHaveBeenCalledTimes(2);
+  expect(player.resume).toHaveBeenCalledOnce();
+});
+
+test('moving to another card clears a previous recording failure', async () => {
+  player.playBest.mockRejectedValueOnce(new Error('unavailable'));
+  await mount();
+  await act(async () => { session.playChip(cards[0], 'en'); });
+  await vi.waitFor(() => expect(session.status).toContain('Recording unavailable'));
+  await act(async () => { session.move(1); });
+  expect(session.status).toBe('Ready');
+  expect(session.playingChip).toBeNull();
+});
+
+test('a canceled recording chip cannot overwrite a new card preview with its late failure', async () => {
+  let reject!: (error: Error) => void;
+  player.playBest.mockReturnValueOnce(new Promise<void>((_resolve, fail) => { reject = fail; }));
+  await mount();
+  await act(async () => { session.playChip(cards[0], 'en'); });
+  await act(async () => { session.choose(1); player.options!.onState!('Speaking source'); });
+  await act(async () => { reject(new Error('old recording failed')); });
+  expect(session.status).toBe('Speaking source');
+  expect(session.playingChip).toBeNull();
+  expect(session.busy).toBe(true);
 });
