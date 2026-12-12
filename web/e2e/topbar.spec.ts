@@ -263,3 +263,24 @@ test('the installed status bar is 16px at every text size', async ({ page }) => 
     }
   }
 });
+
+// sayback#69: iOS zooms on focusing a field under 16px, and a page wider than the screen pans; both move the bars off screen.
+test('fields are at least 16px and no page pans sideways at any text size', async ({ page }) => {
+  for (const width of [320, 375]) {
+    await page.setViewportSize({ width, height: 812 });
+    for (const path of ['/settings', '/phrases']) {
+      await page.goto(path);
+      if (path === '/phrases') await page.getByRole('button', { name: 'Add phrase', exact: true }).first().click();
+      await expect(page.locator('main select').first()).toBeVisible();
+      for (const scale of ['87.5%', '100%', '175%']) {
+        const { small, overflow } = await page.evaluate((s) => {
+          document.documentElement.style.fontSize = s;
+          const fields = [...document.querySelectorAll('select, textarea, input:not([type=range], [type=checkbox], [type=radio])')];
+          return { small: fields.filter((f) => parseFloat(getComputedStyle(f).fontSize) < 16).length, overflow: document.documentElement.scrollWidth - innerWidth };
+        }, scale);
+        expect(small, `${path} ${width}px at ${scale}`).toBe(0);
+        expect(overflow, `${path} ${width}px at ${scale}`).toBeLessThanOrEqual(0);
+      }
+    }
+  }
+});
