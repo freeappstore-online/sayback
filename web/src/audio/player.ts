@@ -165,6 +165,8 @@ export class Player extends EventTarget {
    // A pause() or stop() while play() is still starting rejects it with AbortError: not a failure.
    void audio.play().catch((e) => { if (e?.name !== 'AbortError') reject(e); });
   });
+  // The audio element's Range request gets a 206, which a cache cannot store: fetch the whole file so the service worker keeps it for offline.
+  if (!url.startsWith('http') && navigator.serviceWorker?.controller) void fetch(url).catch(() => undefined);
   if (token !== this.generation) return;
   audio.onended = audio.onerror = null;
   this.clip = false;

@@ -100,6 +100,28 @@ test('Download all for offline saves the non-core recordings', async ({ page, co
   await context.setOffline(false);
 });
 
+// sayback#70: the audio element's Range request cannot be cached, so playing must also store the whole file.
+test('a bundled recording that was played is saved for offline', async ({ page, context }) => {
+  await page.goto('/');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  await applyFilters(page, { topic: 'Sayings and idioms' });
+  const saved = () => page.evaluate(async () => (await (await caches.open('sayback-audio-v1')).keys()).map((r) => r.url));
+  expect(await saved()).toEqual([]);
+  await page.locator('.card button.say').first().click();
+  await expect.poll(saved, { timeout: 15000 }).toHaveLength(1);
+  const [url] = await saved();
+  await context.setOffline(true);
+  const played = await page.evaluate((src) => new Promise<string>((resolve) => {
+    const audio = new Audio(src);
+    audio.onended = () => resolve('ended');
+    audio.onerror = () => resolve('error');
+    audio.play().catch((e) => resolve(String(e)));
+  }), url);
+  expect(played).toBe('ended');
+  await context.setOffline(false);
+});
+
 test('the filters list the topics of the pack', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: /^Filters/ }).click();
